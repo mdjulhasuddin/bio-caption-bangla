@@ -1,0 +1,325 @@
+import { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Helmet } from "react-helmet-async";
+import { ArrowLeft, Calendar, Clock, Tag, Eye } from "lucide-react";
+import PostReactions from "@/components/blog/PostReactions";
+import BookmarkButton from "@/components/blog/BookmarkButton";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import CommentSection from "@/components/blog/CommentSection";
+import ShareButtons from "@/components/blog/ShareButtons";
+import RelatedPosts from "@/components/blog/RelatedPosts";
+import TableOfContents from "@/components/blog/TableOfContents";
+import ReadingProgress from "@/components/blog/ReadingProgress";
+import StyledContent from "@/components/blog/StyledContent";
+
+interface Category {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+interface TagType {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+interface Post {
+  id: string;
+  title: string;
+  slug: string;
+  content: string;
+  excerpt: string | null;
+  featured_image: string | null;
+  published_at: string | null;
+  created_at: string;
+  category_id: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  focus_keyword: string | null;
+  view_count: number;
+  show_toc: boolean;
+}
+
+const BlogPost = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const [post, setPost] = useState<Post | null>(null);
+  const [category, setCategory] = useState<Category | null>(null);
+  const [tags, setTags] = useState<TagType[]>([]);
+  const [tagIds, setTagIds] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (slug) {
+      fetchPost();
+    }
+  }, [slug]);
+
+  const fetchPost = async () => {
+    try {
+      const { data: postData, error: postError } = await supabase
+        .from("posts")
+        .select("*")
+        .eq("slug", slug)
+        .eq("status", "published")
+        .maybeSingle();
+
+      if (postError) throw postError;
+      setPost(postData);
+
+      if (postData) {
+        // Increment view count
+        incrementViewCount(postData.id);
+
+        // Fetch category
+        if (postData.category_id) {
+          const { data: catData } = await supabase
+            .from("categories")
+            .select("*")
+            .eq("id", postData.category_id)
+            .maybeSingle();
+          setCategory(catData);
+        }
+
+        // Fetch tags
+        const { data: postTagsData } = await supabase
+          .from("post_tags")
+          .select("tag_id")
+          .eq("post_id", postData.id);
+
+        if (postTagsData && postTagsData.length > 0) {
+          const fetchedTagIds = postTagsData.map(pt => pt.tag_id);
+          setTagIds(fetchedTagIds);
+          const { data: tagsData } = await supabase
+            .from("tags")
+            .select("*")
+            .in("id", fetchedTagIds);
+          setTags(tagsData || []);
+        } else {
+          setTagIds([]);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching post:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const incrementViewCount = async (postId: string) => {
+    try {
+      await supabase.functions.invoke('increment-view', {
+        body: { postId }
+      });
+    } catch (error) {
+      console.error("Error incrementing view count:", error);
+    }
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString("bn-BD", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
+
+  const estimateReadTime = (content: string) => {
+    const wordsPerMinute = 200;
+    const words = content.split(/\s+/).length;
+    const minutes = Math.ceil(words / wordsPerMinute);
+    return `${minutes} মিনিট`;
+  };
+
+  const formatViewCount = (count: number) => {
+    if (count >= 1000) {
+      return `${(count / 1000).toFixed(1)}K`;
+    }
+    return count.toString();
+  };
+
+  // Get current page URL for OG tags
+  const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const siteUrl = typeof window !== 'undefined' ? window.location.origin : '';
+
+  if (loading) {
+    return (
+      <>
+        <Navbar />
+        <main className="min-h-screen bg-background pt-20 flex items-center justify-center">
+          <p className="text-muted-foreground">লোড হচ্ছে...</p>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (!post) {
+    return (
+      <>
+        <Navbar />
+        <main className="min-h-screen bg-background pt-20 flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-foreground mb-4">পোস্ট পাওয়া যায়নি</h1>
+            <Link to="/blog">
+              <Button variant="hero">
+                <ArrowLeft className="w-4 h-4" />
+                ব্লগে ফিরে যান
+              </Button>
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  const metaTitle = post.meta_title || post.title;
+  const metaDescription = post.meta_description || post.excerpt || post.content.substring(0, 160);
+  const ogImage = post.featured_image || `${siteUrl}/og-default.png`;
+
+  return (
+    <>
+      <Helmet>
+        {/* Basic Meta Tags */}
+        <title>{metaTitle} - Bio Caption Bangla</title>
+        <meta name="description" content={metaDescription} />
+        {post.focus_keyword && <meta name="keywords" content={post.focus_keyword} />}
+        <link rel="canonical" href={pageUrl} />
+        
+        {/* Open Graph Tags */}
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:alt" content={post.title} />
+        <meta property="og:site_name" content="Bio Caption Bangla" />
+        <meta property="og:locale" content="bn_BD" />
+        {post.published_at && (
+          <meta property="article:published_time" content={post.published_at} />
+        )}
+        {category && <meta property="article:section" content={category.name} />}
+        {tags.map(tag => (
+          <meta key={tag.id} property="article:tag" content={tag.name} />
+        ))}
+        
+        {/* Twitter Card Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={ogImage} />
+      </Helmet>
+
+      <ReadingProgress />
+      <Navbar />
+
+      <main className="min-h-screen bg-background pt-20">
+        <article className="container mx-auto px-4 py-12 max-w-3xl">
+          {/* Back Button */}
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            সব পোস্ট দেখুন
+          </Link>
+
+          {/* Featured Image */}
+          {post.featured_image && (
+            <div className="mb-8 rounded-2xl overflow-hidden">
+              <img
+                src={post.featured_image}
+                alt={post.title}
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          )}
+
+          {/* Post Header */}
+          <header className="mb-6 sm:mb-8">
+            {/* Category */}
+            {category && (
+              <Badge variant="secondary" className="mb-3 sm:mb-4 text-xs sm:text-sm">
+                {category.name}
+              </Badge>
+            )}
+
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground font-bengali leading-snug sm:leading-tight mb-3 sm:mb-4 break-words">
+              {post.title}
+            </h1>
+
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4 text-xs sm:text-sm text-muted-foreground">
+                <span className="flex items-center gap-1 whitespace-nowrap">
+                  <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                  <span className="truncate">{formatDate(post.published_at || post.created_at)}</span>
+                </span>
+                <span className="flex items-center gap-1 whitespace-nowrap">
+                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                  <span>{estimateReadTime(post.content)} পড়া</span>
+                </span>
+                <span className="flex items-center gap-1 whitespace-nowrap">
+                  <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                  <span>{formatViewCount(post.view_count || 0)} বার পড়া হয়েছে</span>
+                </span>
+              </div>
+              <div className="flex-shrink-0">
+                <BookmarkButton 
+                  postId={post.id} 
+                  postTitle={post.title} 
+                  postSlug={post.slug}
+                  postImage={post.featured_image}
+                />
+              </div>
+            </div>
+
+            {/* Tags */}
+            {tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3 sm:mt-4">
+                <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground flex-shrink-0" />
+                {tags.map(tag => (
+                  <Badge key={tag.id} variant="outline" className="text-xs sm:text-sm px-2 py-0.5 sm:px-2.5 sm:py-1">
+                    {tag.name}
+                  </Badge>
+                ))}
+              </div>
+            )}
+          </header>
+
+          {/* Table of Contents */}
+          {post.show_toc && <TableOfContents content={post.content} />}
+
+          {/* Post Content */}
+          <StyledContent content={post.content} />
+
+          {/* Post Reactions */}
+          <PostReactions postId={post.id} />
+
+          {/* Share Buttons */}
+          <div className="mt-8 pt-6 border-t border-border">
+            <ShareButtons title={post.title} />
+          </div>
+
+          {/* Related Posts */}
+          <RelatedPosts 
+            currentPostId={post.id} 
+            categoryId={post.category_id} 
+            tagIds={tagIds} 
+          />
+
+          {/* Comments Section */}
+          <CommentSection postId={post.id} />
+        </article>
+      </main>
+
+      <Footer />
+    </>
+  );
+};
+
+export default BlogPost;

@@ -1,0 +1,721 @@
+import { useState, useRef } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toast } from "sonner";
+import { Plus, Edit, Trash2, GripVertical, Layers, Palette, Upload, Link, ChevronUp, ChevronDown } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+
+interface Platform {
+  id: string;
+  name: string;
+  label: string;
+  icon: string | null;
+  is_active: boolean;
+  sort_order: number;
+}
+
+interface Mood {
+  id: string;
+  name: string;
+  label: string;
+  description: string | null;
+  emoji: string | null;
+  platform_id: string | null;
+  is_active: boolean;
+  sort_order: number;
+}
+
+export function PlatformMoodManager() {
+  const normalizeKey = (v: string) => v.trim().toLowerCase().replace(/\s+/g, "-");
+  const queryClient = useQueryClient();
+  const [activeTab, setActiveTab] = useState("platforms");
+  const [selectedPlatformId, setSelectedPlatformId] = useState<string | null>(null);
+  
+  // Platform state
+  const [platformDialogOpen, setPlatformDialogOpen] = useState(false);
+  const [editingPlatform, setEditingPlatform] = useState<Platform | null>(null);
+  const [platformForm, setPlatformForm] = useState({ name: "", label: "", icon: "" });
+  
+  // Mood state
+  const [moodDialogOpen, setMoodDialogOpen] = useState(false);
+  const [editingMood, setEditingMood] = useState<Mood | null>(null);
+  const [moodForm, setMoodForm] = useState({ name: "", label: "", emoji: "✨", description: "" });
+
+  // Fetch platforms
+  const { data: platforms, isLoading: platformsLoading } = useQuery({
+    queryKey: ["admin-platforms"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("platforms")
+        .select("*")
+        .order("sort_order", { ascending: true });
+      if (error) throw error;
+      return data as Platform[];
+    },
+  });
+
+  // Fetch moods for selected platform
+  const { data: moods, isLoading: moodsLoading } = useQuery({
+    queryKey: ["admin-moods", selectedPlatformId],
+    queryFn: async () => {
+      let query = supabase.from("moods").select("*").order("sort_order", { ascending: true });
+      
+      if (selectedPlatformId) {
+        query = query.eq("platform_id", selectedPlatformId);
+      }
+      
+      const { data, error } = await query;
+      if (error) throw error;
+      return data as Mood[];
+    },
+  });
+
+  // Platform mutations
+  const createPlatformMutation = useMutation({
+    mutationFn: async (data: { name: string; label: string; icon?: string }) => {
+      const maxOrder = platforms?.reduce((max, p) => Math.max(max, p.sort_order), 0) || 0;
+      const payload = { ...data, name: normalizeKey(data.name), sort_order: maxOrder + 1 };
+      const { error } = await supabase.from("platforms").insert([payload]);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-platforms"] });
+      queryClient.invalidateQueries({ queryKey: ["platforms"] });
+      toast.success("প্ল্যাটফর্ম যোগ হয়েছে!");
+      closePlatformDialog();
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  const updatePlatformMutation = useMutation({
+    mutationFn: async ({ id, previousName, ...data }: { id: string; previousName: string; name: string; label: string; icon?: string }) => {
+      const nextName = normalizeKey(data.name);
+      const { error } = await supabase.from("platforms").update({ ...data, name: nextName }).eq("id", id);
+      if (error) throw error;
+
+      // Keep fallback bios in sync with platform key changes
+      if (previousName && normalizeKey(previousName) !== nextName) {
+        await supabase
+          .from("fallback_bios")
+          .update({ platform: nextName })
+          .ilike("platform", previousName);
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-platforms"] });
+      queryClient.invalidateQueries({ queryKey: ["platforms"] });
+      toast.success("প্ল্যাটফর্ম আপডেট হয়েছে!");
+      closePlatformDialog();
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  const togglePlatformMutation = useMutation({
+    mutationFn: async ({ id, is_active }: { id: string; is_active: boolean }) => {
+      const { error } = await supabase.from("platforms").update({ is_active }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-platforms"] });
+      queryClient.invalidateQueries({ queryKey: ["platforms"] });
+      toast.success("স্ট্যাটাস আপডেট হয়েছে!");
+    },
+  });
+
+  const deletePlatformMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("platforms").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-platforms"] });
+      queryClient.invalidateQueries({ queryKey: ["platforms"] });
+      toast.success("প্ল্যাটফর্ম মুছে ফেলা হয়েছে!");
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  // Platform reorder mutation
+  const reorderPlatformMutation = useMutation({
+    mutationFn: async ({ id, direction }: { id: string; direction: "up" | "down" }) => {
+      if (!platforms) return;
+      
+      const currentIndex = platforms.findIndex(p => p.id === id);
+      if (currentIndex === -1) return;
+      
+      const targetIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
+      if (targetIndex < 0 || targetIndex >= platforms.length) return;
+      
+      const currentPlatform = platforms[currentIndex];
+      const targetPlatform = platforms[targetIndex];
+      
+      // Swap sort_order values
+      const { error: error1 } = await supabase
+        .from("platforms")
+        .update({ sort_order: targetPlatform.sort_order })
+        .eq("id", currentPlatform.id);
+      if (error1) throw error1;
+      
+      const { error: error2 } = await supabase
+        .from("platforms")
+        .update({ sort_order: currentPlatform.sort_order })
+        .eq("id", targetPlatform.id);
+      if (error2) throw error2;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-platforms"] });
+      queryClient.invalidateQueries({ queryKey: ["platforms"] });
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  // Mood mutations
+  const createMoodMutation = useMutation({
+    mutationFn: async (data: { name: string; label: string; emoji?: string; description?: string; platform_id: string }) => {
+      const platformMoods = moods?.filter(m => m.platform_id === data.platform_id) || [];
+      const maxOrder = platformMoods.reduce((max, m) => Math.max(max, m.sort_order), 0);
+      const payload = { ...data, name: normalizeKey(data.name), sort_order: maxOrder + 1 };
+      const { error } = await supabase.from("moods").insert([payload]);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-moods"] });
+      queryClient.invalidateQueries({ queryKey: ["moods"] });
+      toast.success("মুড/টাইপ যোগ হয়েছে!");
+      closeMoodDialog();
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  const updateMoodMutation = useMutation({
+    mutationFn: async ({ id, previousName, platform_id, ...data }: { id: string; previousName: string; platform_id: string | null; name: string; label: string; emoji?: string; description?: string }) => {
+      const nextName = normalizeKey(data.name);
+      const { error } = await supabase.from("moods").update({ ...data, name: nextName }).eq("id", id);
+      if (error) throw error;
+
+      // Keep fallback bios in sync with mood key changes (scoped to this platform)
+      if (platform_id && previousName && normalizeKey(previousName) !== nextName) {
+        const { data: p } = await supabase
+          .from("platforms")
+          .select("name")
+          .eq("id", platform_id)
+          .maybeSingle();
+
+        const platformName = normalizeKey(p?.name || "");
+        if (platformName) {
+          await supabase
+            .from("fallback_bios")
+            .update({ topic: nextName })
+            .ilike("platform", platformName)
+            .ilike("topic", previousName);
+        }
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-moods"] });
+      queryClient.invalidateQueries({ queryKey: ["moods"] });
+      toast.success("মুড/টাইপ আপডেট হয়েছে!");
+      closeMoodDialog();
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  const toggleMoodMutation = useMutation({
+    mutationFn: async ({ id, is_active }: { id: string; is_active: boolean }) => {
+      const { error } = await supabase.from("moods").update({ is_active }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-moods"] });
+      queryClient.invalidateQueries({ queryKey: ["moods"] });
+      toast.success("স্ট্যাটাস আপডেট হয়েছে!");
+    },
+  });
+
+  const deleteMoodMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("moods").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-moods"] });
+      queryClient.invalidateQueries({ queryKey: ["moods"] });
+      toast.success("মুড/টাইপ মুছে ফেলা হয়েছে!");
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  // Mood reorder mutation
+  const reorderMoodMutation = useMutation({
+    mutationFn: async ({ id, direction }: { id: string; direction: "up" | "down" }) => {
+      if (!moods) return;
+      
+      const currentIndex = moods.findIndex(m => m.id === id);
+      if (currentIndex === -1) return;
+      
+      const targetIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
+      if (targetIndex < 0 || targetIndex >= moods.length) return;
+      
+      const currentMood = moods[currentIndex];
+      const targetMood = moods[targetIndex];
+      
+      // Swap sort_order values
+      const { error: error1 } = await supabase
+        .from("moods")
+        .update({ sort_order: targetMood.sort_order })
+        .eq("id", currentMood.id);
+      if (error1) throw error1;
+      
+      const { error: error2 } = await supabase
+        .from("moods")
+        .update({ sort_order: currentMood.sort_order })
+        .eq("id", targetMood.id);
+      if (error2) throw error2;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-moods"] });
+      queryClient.invalidateQueries({ queryKey: ["moods"] });
+    },
+    onError: (error) => toast.error("ত্রুটি: " + error.message),
+  });
+
+  // Dialog handlers
+  const openPlatformDialog = (platform?: Platform) => {
+    if (platform) {
+      setEditingPlatform(platform);
+      setPlatformForm({ name: platform.name, label: platform.label, icon: platform.icon || "" });
+    } else {
+      setEditingPlatform(null);
+      setPlatformForm({ name: "", label: "", icon: "" });
+    }
+    setPlatformDialogOpen(true);
+  };
+
+  const closePlatformDialog = () => {
+    setPlatformDialogOpen(false);
+    setEditingPlatform(null);
+    setPlatformForm({ name: "", label: "", icon: "" });
+  };
+
+  const openMoodDialog = (mood?: Mood) => {
+    if (mood) {
+      setEditingMood(mood);
+      setMoodForm({ 
+        name: mood.name, 
+        label: mood.label, 
+        emoji: mood.emoji || "✨",
+        description: mood.description || "" 
+      });
+    } else {
+      setEditingMood(null);
+      setMoodForm({ name: "", label: "", emoji: "✨", description: "" });
+    }
+    setMoodDialogOpen(true);
+  };
+
+  const closeMoodDialog = () => {
+    setMoodDialogOpen(false);
+    setEditingMood(null);
+    setMoodForm({ name: "", label: "", emoji: "✨", description: "" });
+  };
+
+  const handlePlatformSubmit = () => {
+    if (!platformForm.name || !platformForm.label) {
+      toast.error("নাম ও লেবেল আবশ্যক");
+      return;
+    }
+    if (editingPlatform) {
+      updatePlatformMutation.mutate({
+        id: editingPlatform.id,
+        previousName: editingPlatform.name,
+        ...platformForm,
+      });
+    } else {
+      createPlatformMutation.mutate(platformForm);
+    }
+  };
+
+  const handleMoodSubmit = () => {
+    if (!moodForm.name || !moodForm.label) {
+      toast.error("নাম ও লেবেল আবশ্যক");
+      return;
+    }
+    if (!selectedPlatformId && !editingMood) {
+      toast.error("প্রথমে একটি প্ল্যাটফর্ম সিলেক্ট করুন");
+      return;
+    }
+    if (editingMood) {
+      updateMoodMutation.mutate({
+        id: editingMood.id,
+        previousName: editingMood.name,
+        platform_id: editingMood.platform_id,
+        ...moodForm,
+      });
+    } else {
+      createMoodMutation.mutate({ ...moodForm, platform_id: selectedPlatformId! });
+    }
+  };
+
+  const selectedPlatform = platforms?.find(p => p.id === selectedPlatformId);
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Layers className="h-5 w-5" />
+          প্ল্যাটফর্ম ও মুড/টাইপ ম্যানেজার
+        </CardTitle>
+        <CardDescription>
+          প্ল্যাটফর্ম অনুযায়ী মুড/টাইপ যোগ, এডিট ও ডিলিট করুন
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="mb-4">
+            <TabsTrigger value="platforms">প্ল্যাটফর্ম ({platforms?.length || 0})</TabsTrigger>
+            <TabsTrigger value="moods">মুড/টাইপ</TabsTrigger>
+          </TabsList>
+
+          {/* Platforms Tab */}
+          <TabsContent value="platforms">
+            <div className="flex justify-end mb-4">
+              <Button onClick={() => openPlatformDialog()}>
+                <Plus className="h-4 w-4 mr-2" />
+                নতুন প্ল্যাটফর্ম
+              </Button>
+            </div>
+            
+            {platformsLoading ? (
+              <p className="text-center py-8 text-muted-foreground">লোড হচ্ছে...</p>
+            ) : (
+              <div className="space-y-2">
+                {platforms?.map((platform, index) => (
+                  <div
+                    key={platform.id}
+                    className={`flex items-center justify-between p-3 rounded-lg border ${
+                      !platform.is_active ? "opacity-50 bg-muted" : "bg-card"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      {/* Reorder buttons */}
+                      <div className="flex flex-col gap-0.5">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6"
+                          disabled={index === 0}
+                          onClick={() => reorderPlatformMutation.mutate({ id: platform.id, direction: "up" })}
+                        >
+                          <ChevronUp className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6"
+                          disabled={index === platforms.length - 1}
+                          onClick={() => reorderPlatformMutation.mutate({ id: platform.id, direction: "down" })}
+                        >
+                          <ChevronDown className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      {platform.icon && (
+                        <img 
+                          src={platform.icon} 
+                          alt={platform.name} 
+                          className="w-8 h-8 object-contain rounded"
+                        />
+                      )}
+                      <div>
+                        <p className="font-medium">{platform.label}</p>
+                        <p className="text-sm text-muted-foreground">{platform.name}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge variant={platform.is_active ? "default" : "secondary"}>
+                        {platform.is_active ? "সক্রিয়" : "নিষ্ক্রিয়"}
+                      </Badge>
+                      <Switch
+                        checked={platform.is_active}
+                        onCheckedChange={(checked) =>
+                          togglePlatformMutation.mutate({ id: platform.id, is_active: checked })
+                        }
+                      />
+                      <Button variant="ghost" size="icon" onClick={() => openPlatformDialog(platform)}>
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive hover:text-destructive"
+                        onClick={() => {
+                          if (confirm("এই প্ল্যাটফর্ম এবং এর সমস্ত মুড মুছে যাবে। আপনি কি নিশ্চিত?")) {
+                            deletePlatformMutation.mutate(platform.id);
+                          }
+                        }}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </TabsContent>
+
+          {/* Moods Tab */}
+          <TabsContent value="moods">
+            <div className="flex flex-col sm:flex-row justify-between gap-4 mb-4">
+              <Select value={selectedPlatformId || ""} onValueChange={setSelectedPlatformId}>
+                <SelectTrigger className="w-full sm:w-64">
+                  <SelectValue placeholder="প্ল্যাটফর্ম সিলেক্ট করুন" />
+                </SelectTrigger>
+                <SelectContent>
+                  {platforms?.map((platform) => (
+                    <SelectItem key={platform.id} value={platform.id}>
+                      {platform.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              
+              <Button onClick={() => openMoodDialog()} disabled={!selectedPlatformId}>
+                <Plus className="h-4 w-4 mr-2" />
+                নতুন মুড/টাইপ
+              </Button>
+            </div>
+
+            {!selectedPlatformId ? (
+              <p className="text-center py-8 text-muted-foreground">
+                মুড/টাইপ দেখতে একটি প্ল্যাটফর্ম সিলেক্ট করুন
+              </p>
+            ) : moodsLoading ? (
+              <p className="text-center py-8 text-muted-foreground">লোড হচ্ছে...</p>
+            ) : moods?.length === 0 ? (
+              <p className="text-center py-8 text-muted-foreground">
+                এই প্ল্যাটফর্মে কোনো মুড/টাইপ নেই। নতুন যোগ করুন।
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {moods?.map((mood, index) => (
+                  <div
+                    key={mood.id}
+                    className={`flex items-center justify-between p-3 rounded-lg border ${
+                      !mood.is_active ? "opacity-50 bg-muted" : "bg-card"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      {/* Reorder buttons */}
+                      <div className="flex flex-col gap-0.5">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6"
+                          disabled={index === 0}
+                          onClick={() => reorderMoodMutation.mutate({ id: mood.id, direction: "up" })}
+                        >
+                          <ChevronUp className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6"
+                          disabled={index === moods.length - 1}
+                          onClick={() => reorderMoodMutation.mutate({ id: mood.id, direction: "down" })}
+                        >
+                          <ChevronDown className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <span className="text-xl">{mood.emoji || "✨"}</span>
+                      <div>
+                        <p className="font-medium">{mood.label}</p>
+                        <p className="text-sm text-muted-foreground">{mood.name}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge variant={mood.is_active ? "default" : "secondary"}>
+                        {mood.is_active ? "সক্রিয়" : "নিষ্ক্রিয়"}
+                      </Badge>
+                      <Switch
+                        checked={mood.is_active}
+                        onCheckedChange={(checked) =>
+                          toggleMoodMutation.mutate({ id: mood.id, is_active: checked })
+                        }
+                      />
+                      <Button variant="ghost" size="icon" onClick={() => openMoodDialog(mood)}>
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive hover:text-destructive"
+                        onClick={() => {
+                          if (confirm("আপনি কি এই মুড/টাইপ মুছে ফেলতে চান?")) {
+                            deleteMoodMutation.mutate(mood.id);
+                          }
+                        }}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+
+        {/* Platform Dialog */}
+        <Dialog open={platformDialogOpen} onOpenChange={setPlatformDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>
+                {editingPlatform ? "প্ল্যাটফর্ম এডিট করুন" : "নতুন প্ল্যাটফর্ম যোগ করুন"}
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4 pt-4">
+              <div>
+                <Label>নাম (ইংরেজি) *</Label>
+                <Input
+                  value={platformForm.name}
+                  onChange={(e) => setPlatformForm({ ...platformForm, name: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
+                  placeholder="facebook"
+                />
+              </div>
+              <div>
+                <Label>লেবেল (বাংলা) *</Label>
+                <Input
+                  value={platformForm.label}
+                  onChange={(e) => setPlatformForm({ ...platformForm, label: e.target.value })}
+                  placeholder="ফেসবুক"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>আইকন (URL বা ফাইল আপলোড)</Label>
+                <div className="flex gap-2">
+                  <Input
+                    value={platformForm.icon}
+                    onChange={(e) => setPlatformForm({ ...platformForm, icon: e.target.value })}
+                    placeholder="https://example.com/icon.png"
+                    className="flex-1"
+                  />
+                  <label className="cursor-pointer">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        
+                        // Convert to base64 data URL
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                          const dataUrl = event.target?.result as string;
+                          setPlatformForm({ ...platformForm, icon: dataUrl });
+                          toast.success("আইকন আপলোড হয়েছে!");
+                        };
+                        reader.readAsDataURL(file);
+                      }}
+                    />
+                    <Button type="button" variant="outline" asChild>
+                      <span>
+                        <Upload className="h-4 w-4 mr-1" />
+                        আপলোড
+                      </span>
+                    </Button>
+                  </label>
+                </div>
+                {platformForm.icon && (
+                  <div className="flex items-center gap-2 p-2 border rounded-lg bg-muted/50">
+                    <img 
+                      src={platformForm.icon} 
+                      alt="Preview" 
+                      className="w-10 h-10 object-contain rounded"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                    <span className="text-sm text-muted-foreground truncate flex-1">আইকন প্রিভিউ</span>
+                    <Button 
+                      type="button" 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => setPlatformForm({ ...platformForm, icon: "" })}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                )}
+              </div>
+              <div className="flex gap-2 justify-end">
+                <Button variant="outline" onClick={closePlatformDialog}>বাতিল</Button>
+                <Button onClick={handlePlatformSubmit}>
+                  {editingPlatform ? "আপডেট" : "যোগ করুন"}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Mood Dialog */}
+        <Dialog open={moodDialogOpen} onOpenChange={setMoodDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>
+                {editingMood ? "মুড/টাইপ এডিট করুন" : `${selectedPlatform?.label || ""} - নতুন মুড/টাইপ যোগ করুন`}
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4 pt-4">
+              <div>
+                <Label>নাম (ইংরেজি) *</Label>
+                <Input
+                  value={moodForm.name}
+                  onChange={(e) => setMoodForm({ ...moodForm, name: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
+                  placeholder="motivation"
+                />
+              </div>
+              <div>
+                <Label>লেবেল (বাংলা) *</Label>
+                <Input
+                  value={moodForm.label}
+                  onChange={(e) => setMoodForm({ ...moodForm, label: e.target.value })}
+                  placeholder="মোটিভেশনাল"
+                />
+              </div>
+              <div>
+                <Label>ইমোজি</Label>
+                <Input
+                  value={moodForm.emoji}
+                  onChange={(e) => setMoodForm({ ...moodForm, emoji: e.target.value })}
+                  placeholder="💪"
+                />
+              </div>
+              <div>
+                <Label>বিবরণ (ঐচ্ছিক)</Label>
+                <Input
+                  value={moodForm.description}
+                  onChange={(e) => setMoodForm({ ...moodForm, description: e.target.value })}
+                  placeholder="সংক্ষিপ্ত বিবরণ..."
+                />
+              </div>
+              <div className="flex gap-2 justify-end">
+                <Button variant="outline" onClick={closeMoodDialog}>বাতিল</Button>
+                <Button onClick={handleMoodSubmit}>
+                  {editingMood ? "আপডেট" : "যোগ করুন"}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </CardContent>
+    </Card>
+  );
+}
