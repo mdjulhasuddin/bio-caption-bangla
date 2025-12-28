@@ -576,7 +576,7 @@ const PlatformBio = () => {
 
     setIsSavingImage(true);
     try {
-      // Upload image to storage
+      // Upload image to storage (use the complete composed image with text)
       const imageData = generatedImage.startsWith("data:") 
         ? generatedImage 
         : await fetch(generatedImage).then(r => r.blob()).then(b => {
@@ -599,8 +599,9 @@ const PlatformBio = () => {
 
       const fileName = `${user.id}/${Date.now()}-bio-image.png`;
       
+      // Upload to bio-images bucket (correct bucket for bio images)
       const { error: uploadError } = await supabase.storage
-        .from("blog-images")
+        .from("bio-images")
         .upload(fileName, blob, {
           contentType: "image/png",
         });
@@ -610,17 +611,22 @@ const PlatformBio = () => {
       }
 
       const { data: { publicUrl } } = supabase.storage
-        .from("blog-images")
+        .from("bio-images")
         .getPublicUrl(fileName);
 
-      // Update the image_generations record with the saved URL
-      await supabase
+      // Insert a new record with the complete image (with text)
+      const { error: insertError } = await supabase
         .from("image_generations")
-        .update({ image_url: publicUrl })
-        .eq("user_id", user.id)
-        .eq("bio_text", generatedBio)
-        .order("created_at", { ascending: false })
-        .limit(1);
+        .insert({
+          user_id: user.id,
+          bio_text: generatedBio,
+          platform: platform?.name || null,
+          image_url: publicUrl,
+        });
+
+      if (insertError) {
+        throw insertError;
+      }
 
       toast({
         title: "সেভ হয়েছে!",
