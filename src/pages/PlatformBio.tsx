@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Sparkles, Copy, Check, RefreshCw, ArrowLeft, Bookmark, Loader2, ImageIcon, Download, Save, Type, AlignCenter, AlignVerticalJustifyStart, AlignVerticalJustifyEnd, Palette, Share2, Info } from "lucide-react";
+import { Sparkles, Copy, Check, RefreshCw, ArrowLeft, Bookmark, Loader2, ImageIcon, Download, Save, AlignCenter, AlignVerticalJustifyStart, AlignVerticalJustifyEnd, Palette, Share2, Info } from "lucide-react";
 import { Facebook, Twitter } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Slider } from "@/components/ui/slider";
+
 import {
   Select,
   SelectContent,
@@ -66,8 +66,6 @@ const PlatformBio = () => {
   const [isSavingImage, setIsSavingImage] = useState(false);
   
   // Image customization options
-  const [fontSize, setFontSize] = useState(58);
-  const [lineSpacing, setLineSpacing] = useState(1.35);
   const [textPosition, setTextPosition] = useState<"center" | "top" | "bottom">("center");
   const [selectedTheme, setSelectedTheme] = useState<"dark" | "neon" | "pastel" | "minimal" | "gemini-ai">("neon");
   
@@ -336,6 +334,36 @@ const PlatformBio = () => {
     let fontFamily = '"Kalpurush"';
     let customFontName = "";
 
+    // Text block area
+    const paddingX = 80;
+    const paddingY = 100;
+    const maxWidth = size - paddingX * 2;
+    const maxHeight = size - paddingY * 2;
+
+    const normalizeText = (s: string) => s.replace(/\r\n/g, "\n").trim();
+    const baseLines = normalizeText(text).split("\n");
+    const totalChars = text.length;
+
+    // Auto-calculate optimal font size based on text length
+    const calculateOptimalFontSize = (): number => {
+      // Base font size range: 36px to 72px
+      const minFontSize = 36;
+      const maxFontSize = 72;
+      
+      // Calculate based on character count
+      if (totalChars <= 50) return maxFontSize;
+      if (totalChars <= 100) return 64;
+      if (totalChars <= 150) return 56;
+      if (totalChars <= 200) return 50;
+      if (totalChars <= 300) return 44;
+      if (totalChars <= 400) return 40;
+      return minFontSize;
+    };
+
+    let fontSize = calculateOptimalFontSize();
+    const lineSpacing = 1.4; // Fixed optimal line spacing
+
+    // Load custom font if available
     if (randomFont) {
       try {
         const loadedFont = await loadCustomFont(randomFont);
@@ -344,7 +372,7 @@ const PlatformBio = () => {
           fontFamily = `"${customFontName}", "Kalpurush"`;
           console.log("Using custom font:", randomFont.name, "Font family:", customFontName);
 
-          // IMPORTANT: Use weight 400 to match the loaded single-weight TTFs
+          // Load font with calculated size
           await document.fonts.load(`400 ${fontSize}px "${customFontName}"`);
         }
       } catch (error) {
@@ -356,7 +384,6 @@ const PlatformBio = () => {
     if (document.fonts?.load) {
       await document.fonts.load(`400 ${fontSize}px "Kalpurush"`);
       await document.fonts.load('400 30px "Kalpurush"');
-      // Wait for all fonts to be completely ready
       await document.fonts.ready;
     }
 
@@ -380,12 +407,6 @@ const PlatformBio = () => {
     ctx.fillStyle = theme.overlay;
     ctx.fillRect(0, 0, size, size);
 
-    // Text block area
-    const paddingX = 80;
-    const maxWidth = size - paddingX * 2;
-
-    const normalizeText = (s: string) => s.replace(/\r\n/g, "\n").trim();
-
     const wrapLine = (line: string, font: string) => {
       ctx.font = font;
       const words = line.split(/(\s+)/).filter(Boolean);
@@ -405,28 +426,43 @@ const PlatformBio = () => {
       return out;
     };
 
-    const baseLines = normalizeText(text).split("\n");
-    // IMPORTANT: use weight 400 so it matches uploaded single-weight TTFs
-    const font = `400 ${fontSize}px ${fontFamily}`;
-    const lines: string[] = [];
-    
-    for (const ln of baseLines) {
-      if (ln.trim().length === 0) {
-        lines.push("");
-        continue;
+    // Auto-fit: reduce font size if text doesn't fit
+    let font = `400 ${fontSize}px ${fontFamily}`;
+    let lines: string[] = [];
+    let lineHeight = Math.round(fontSize * lineSpacing);
+    let totalTextH = 0;
+
+    // Try to fit text, reduce font size if needed
+    while (fontSize >= 32) {
+      font = `400 ${fontSize}px ${fontFamily}`;
+      lines = [];
+      
+      for (const ln of baseLines) {
+        if (ln.trim().length === 0) {
+          lines.push("");
+          continue;
+        }
+        lines.push(...wrapLine(ln, font));
       }
-      lines.push(...wrapLine(ln, font));
+      
+      lineHeight = Math.round(fontSize * lineSpacing);
+      totalTextH = lines.length * lineHeight;
+
+      // Check if text fits within available height
+      if (totalTextH <= maxHeight) {
+        break;
+      }
+
+      // Reduce font size and try again
+      fontSize -= 2;
     }
-    
-    const lineHeight = Math.round(fontSize * lineSpacing);
-    const totalTextH = lines.length * lineHeight;
 
     // Calculate startY based on position
     let startY: number;
     if (textPosition === "top") {
-      startY = 100 + lineHeight / 2;
+      startY = paddingY + lineHeight / 2;
     } else if (textPosition === "bottom") {
-      startY = size - 100 - totalTextH + lineHeight / 2;
+      startY = size - paddingY - totalTextH + lineHeight / 2;
     } else {
       startY = size / 2 - totalTextH / 2 + lineHeight / 2;
     }
@@ -993,7 +1029,7 @@ const PlatformBio = () => {
                     )}
 
                     {/* Customization Options */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4 p-4 bg-secondary/30 rounded-lg">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 p-4 bg-secondary/30 rounded-lg">
                       {/* Theme Selection */}
                       <div className="space-y-2">
                         <label className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -1017,39 +1053,6 @@ const PlatformBio = () => {
                             Gemini AI নিজেই সুন্দর টাইপোগ্রাফি করবে
                           </p>
                         )}
-                      </div>
-
-                      {/* Font Size - disabled for Gemini AI */}
-                      <div className="space-y-2">
-                        <label className={`flex items-center gap-2 text-sm font-medium ${isGeminiTypography ? 'text-muted-foreground' : 'text-foreground'}`}>
-                          <Type className="w-4 h-4" />
-                          ফন্ট সাইজ: {fontSize}px
-                        </label>
-                        <Slider
-                          value={[fontSize]}
-                          onValueChange={(v) => setFontSize(v[0])}
-                          min={36}
-                          max={80}
-                          step={2}
-                          className="w-full"
-                          disabled={isGeminiTypography}
-                        />
-                      </div>
-
-                      {/* Line Spacing - disabled for Gemini AI */}
-                      <div className="space-y-2">
-                        <label className={`flex items-center gap-2 text-sm font-medium ${isGeminiTypography ? 'text-muted-foreground' : 'text-foreground'}`}>
-                          লাইন স্পেসিং: {lineSpacing.toFixed(2)}
-                        </label>
-                        <Slider
-                          value={[lineSpacing * 100]}
-                          onValueChange={(v) => setLineSpacing(v[0] / 100)}
-                          min={100}
-                          max={200}
-                          step={5}
-                          className="w-full"
-                          disabled={isGeminiTypography}
-                        />
                       </div>
 
                       {/* Text Position - disabled for Gemini AI */}
