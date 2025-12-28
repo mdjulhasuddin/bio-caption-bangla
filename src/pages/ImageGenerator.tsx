@@ -402,27 +402,27 @@ const ImageGenerator = () => {
       {/* Hidden canvas for composing images */}
       <canvas ref={canvasRef} style={{ display: "none" }} />
 
-      <main className="min-h-screen pt-20 pb-12 bg-gradient-to-br from-background via-secondary/20 to-background">
+      <main className="min-h-screen pt-16 sm:pt-20 pb-8 sm:pb-12 bg-gradient-to-br from-background via-secondary/20 to-background">
         {/* Hero Section */}
-        <section className="container mx-auto px-4 py-8 md:py-12">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-              <Wand2 className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">AI পাওয়ারড ইমেজ জেনারেটর</span>
+        <section className="container mx-auto px-3 sm:px-4 py-6 sm:py-8 md:py-12">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 border border-primary/20 mb-4 sm:mb-6">
+              <Wand2 className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
+              <span className="text-xs sm:text-sm font-medium text-primary">AI পাওয়ারড ইমেজ জেনারেটর</span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer">
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer">
               বায়ো দিয়ে সুন্দর ইমেজ তৈরি করুন
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-sm sm:text-lg text-muted-foreground px-2">
               আপনার বায়ো, ক্যাপশন বা স্ট্যাটাস লিখুন - AI স্বয়ংক্রিয়ভাবে সুন্দর ব্যাকগ্রাউন্ড সহ ইমেজ তৈরি করে দেবে
             </p>
           </div>
 
           {/* Main Content */}
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 max-w-6xl mx-auto">
             {/* Left: Input Form */}
             <Card className="border-2 border-primary/10 shadow-xl bg-card/80 backdrop-blur">
-              <CardContent className="p-6 md:p-8 space-y-6">
+              <CardContent className="p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6">
                 {/* Bio Text Input */}
                 <div className="space-y-3">
                   <Label className="text-base font-semibold flex items-center gap-2">
@@ -528,13 +528,12 @@ const ImageGenerator = () => {
                 )}
 
                 {/* Tips */}
-                <div className="p-4 rounded-xl bg-secondary/50 border border-border">
+                <div className="p-3 sm:p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="font-semibold mb-2 text-sm">💡 টিপস</h4>
                   <ul className="text-xs text-muted-foreground space-y-1">
                     <li>• সংক্ষিপ্ত ও অর্থবহ বায়ো লিখুন (২-৩ লাইন সেরা)</li>
-                    <li>• থিম পরিবর্তন করে বিভিন্ন স্টাইল দেখুন</li>
-                    <li>• টেক্সট পজিশন পরিবর্তন করুন</li>
-                    <li>• AI থিম ব্যবহার করলে AI সরাসরি টেক্সট ডিজাইন করে</li>
+                    <li>• প্ল্যাটফর্ম সিলেক্ট করলে সেই অনুযায়ী ব্যাকগ্রাউন্ড আসবে</li>
+                    <li>• না করলে র‍্যান্ডম সুন্দর ব্যাকগ্রাউন্ড দেওয়া হবে</li>
                   </ul>
                 </div>
               </CardContent>
@@ -542,34 +541,34 @@ const ImageGenerator = () => {
 
             {/* Right: Preview */}
             <Card className="border-2 border-primary/10 shadow-xl bg-card/80 backdrop-blur">
-              <CardContent className="p-6 md:p-8 flex flex-col h-full">
+              <CardContent className="p-4 sm:p-6 md:p-8 flex flex-col">
                 <Label className="text-base font-semibold flex items-center gap-2 mb-4">
                   <ImageIcon className="w-4 h-4 text-primary" />
                   প্রিভিউ
                 </Label>
 
                 {/* Image Preview Area */}
-                <div className="flex-1 flex items-center justify-center min-h-[400px] rounded-xl border-2 border-dashed border-border bg-secondary/30 overflow-hidden">
+                <div className="flex items-center justify-center min-h-[250px] sm:min-h-[300px] md:min-h-[400px] max-h-[350px] sm:max-h-[400px] md:max-h-[500px] rounded-xl border-2 border-dashed border-border bg-secondary/30 overflow-hidden">
                   {generating ? (
-                    <div className="text-center p-8">
-                      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center animate-pulse">
-                        <Wand2 className="w-8 h-8 text-primary animate-bounce" />
+                    <div className="text-center p-4 sm:p-8">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center animate-pulse">
+                        <Wand2 className="w-6 h-6 sm:w-8 sm:h-8 text-primary animate-bounce" />
                       </div>
-                      <p className="text-muted-foreground">AI ইমেজ তৈরি করছে...</p>
+                      <p className="text-sm sm:text-base text-muted-foreground">AI ইমেজ তৈরি করছে...</p>
                       <p className="text-xs text-muted-foreground mt-1">এটি কয়েক সেকেন্ড সময় নিতে পারে</p>
                     </div>
                   ) : generatedImage ? (
                     <img
                       src={generatedImage}
                       alt="Generated Bio Image"
-                      className="w-full h-full object-contain rounded-lg"
+                      className="max-w-full max-h-[300px] sm:max-h-[350px] md:max-h-[450px] object-contain rounded-lg"
                     />
                   ) : (
-                    <div className="text-center p-8">
-                      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary flex items-center justify-center">
-                        <ImageIcon className="w-8 h-8 text-muted-foreground" />
+                    <div className="text-center p-4 sm:p-8">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 rounded-full bg-secondary flex items-center justify-center">
+                        <ImageIcon className="w-6 h-6 sm:w-8 sm:h-8 text-muted-foreground" />
                       </div>
-                      <p className="text-muted-foreground">
+                      <p className="text-sm sm:text-base text-muted-foreground">
                         বায়ো লিখে "ইমেজ তৈরি করুন" বাটনে ক্লিক করুন
                       </p>
                     </div>
@@ -579,24 +578,25 @@ const ImageGenerator = () => {
                 {/* Action Buttons */}
                 {generatedImage && (
                   <div className="mt-4 space-y-3">
-                    <div className="flex gap-3">
-                      <Button onClick={handleDownload} className="flex-1" variant="default">
+                    <div className="flex flex-wrap gap-2 sm:gap-3">
+                      <Button onClick={handleDownload} className="flex-1 min-w-[80px]" variant="default" size="sm">
                         <Download className="w-4 h-4" />
-                        ডাউনলোড
+                        <span className="hidden sm:inline ml-1">ডাউনলোড</span>
                       </Button>
-                      <Button onClick={handleCopy} variant="outline" className="flex-1">
+                      <Button onClick={handleCopy} variant="outline" className="flex-1 min-w-[80px]" size="sm">
                         <Copy className="w-4 h-4" />
-                        কপি
+                        <span className="hidden sm:inline ml-1">কপি</span>
                       </Button>
-                      <Button onClick={handleShare} variant="outline" className="flex-1">
+                      <Button onClick={handleShare} variant="outline" className="flex-1 min-w-[80px]" size="sm">
                         <Share2 className="w-4 h-4" />
-                        শেয়ার
+                        <span className="hidden sm:inline ml-1">শেয়ার</span>
                       </Button>
                     </div>
                     <Button
                       onClick={handleGenerate}
                       variant="secondary"
                       className="w-full"
+                      size="sm"
                       disabled={generating}
                     >
                       <RefreshCw className="w-4 h-4" />
