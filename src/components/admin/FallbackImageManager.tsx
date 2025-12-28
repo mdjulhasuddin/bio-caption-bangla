@@ -9,54 +9,16 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
-import { Image, Plus, Trash2, Upload, Eye, Palette } from "lucide-react";
+import { Image, Plus, Trash2, Upload, Eye } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 interface ImageTemplate {
   id: string;
   platform: string;
   mood: string;
   background_image_url: string;
-  text_color: string;
-  text_shadow: string;
-  font_family: string;
-  font_size: string;
-  text_position: string;
-  overlay_color: string;
   is_active: boolean;
   created_at: string;
 }
-const textPositions = [{
-  value: "center",
-  label: "মাঝখানে"
-}, {
-  value: "top",
-  label: "উপরে"
-}, {
-  value: "bottom",
-  label: "নিচে"
-}, {
-  value: "left",
-  label: "বামে"
-}, {
-  value: "right",
-  label: "ডানে"
-}];
-const fontFamilies = [{
-  value: "Arial, sans-serif",
-  label: "Arial"
-}, {
-  value: "'Noto Sans Bengali', sans-serif",
-  label: "Noto Sans Bengali"
-}, {
-  value: "'Hind Siliguri', sans-serif",
-  label: "Hind Siliguri"
-}, {
-  value: "Georgia, serif",
-  label: "Georgia"
-}, {
-  value: "'Courier New', monospace",
-  label: "Courier New"
-}];
 export function FallbackImageManager() {
   const queryClient = useQueryClient();
   const {
@@ -79,13 +41,7 @@ export function FallbackImageManager() {
   const [newTemplate, setNewTemplate] = useState({
     platform: "",
     mood: "",
-    background_image_url: "",
-    text_color: "#FFFFFF",
-    text_shadow: "2px 2px 4px rgba(0,0,0,0.5)",
-    font_family: "Arial, sans-serif",
-    font_size: "24px",
-    text_position: "center",
-    overlay_color: "rgba(0,0,0,0.3)"
+    background_image_url: ""
   });
   const {
     data: templates,
@@ -205,13 +161,7 @@ export function FallbackImageManager() {
     setNewTemplate({
       platform: "",
       mood: "",
-      background_image_url: "",
-      text_color: "#FFFFFF",
-      text_shadow: "2px 2px 4px rgba(0,0,0,0.5)",
-      font_family: "Arial, sans-serif",
-      font_size: "24px",
-      text_position: "center",
-      overlay_color: "rgba(0,0,0,0.3)"
+      background_image_url: ""
     });
   };
   const handleSubmit = () => {
@@ -344,18 +294,6 @@ export function FallbackImageManager() {
             {templates.map(template => <Card key={template.id} className={`overflow-hidden ${!template.is_active ? 'opacity-50' : ''}`}>
                 <div className="relative h-32">
                   <img src={template.background_image_url} alt={`${template.platform} - ${template.mood}`} className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 flex items-center justify-center" style={{
-              backgroundColor: template.overlay_color
-            }}>
-                    <span style={{
-                color: template.text_color,
-                fontFamily: template.font_family,
-                fontSize: template.font_size,
-                textShadow: template.text_shadow
-              }}>
-                      Sample Text
-                    </span>
-                  </div>
                 </div>
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between mb-2">
@@ -393,18 +331,6 @@ export function FallbackImageManager() {
             </DialogHeader>
             {previewTemplate && <div className="relative aspect-video rounded-lg overflow-hidden">
                 <img src={previewTemplate.background_image_url} alt="Preview" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 flex items-center justify-center p-4" style={{
-              backgroundColor: previewTemplate.overlay_color
-            }}>
-                  <p className="text-center max-w-[80%]" style={{
-                color: previewTemplate.text_color,
-                fontFamily: previewTemplate.font_family,
-                fontSize: previewTemplate.font_size,
-                textShadow: previewTemplate.text_shadow
-              }}>
-                    এটি একটি স্যাম্পল বায়ো টেক্সট যা ইমেজে দেখানো হবে।
-                  </p>
-                </div>
               </div>}
           </DialogContent>
         </Dialog>
