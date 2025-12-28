@@ -170,8 +170,8 @@ const ImageGenerator = () => {
       const { data, error } = await supabase.functions.invoke("generate-bio-image", {
         body: {
           bioText: bioText.trim(),
-          platform: platform || undefined,
-          mood: mood || undefined,
+          platform: platform && platform !== "any" ? platform : undefined,
+          mood: mood && mood !== "any" ? mood : undefined,
         },
       });
 
@@ -246,7 +246,7 @@ const ImageGenerator = () => {
     }
   };
 
-  const filteredMoods = platform
+  const filteredMoods = platform && platform !== "any"
     ? moods.filter((m) => m.platform_id === platform || !m.platform_id)
     : moods;
 
@@ -316,7 +316,7 @@ const ImageGenerator = () => {
                         <SelectValue placeholder="প্ল্যাটফর্ম বেছে নিন" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">যেকোনো</SelectItem>
+                        <SelectItem value="any">যেকোনো</SelectItem>
                         {platforms.map((p) => (
                           <SelectItem key={p.id} value={p.name}>
                             {p.label}
@@ -336,7 +336,7 @@ const ImageGenerator = () => {
                         <SelectValue placeholder="মুড বেছে নিন" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">যেকোনো</SelectItem>
+                        <SelectItem value="any">যেকোনো</SelectItem>
                         {filteredMoods.map((m) => (
                           <SelectItem key={m.id} value={m.name}>
                             {m.emoji} {m.label}
