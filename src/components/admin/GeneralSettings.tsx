@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { useSiteSettings, useUpdateSiteSetting, SiteSetting } from '@/hooks/useSiteSettings';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { Settings, Palette, Layout, Globe, Upload, Save, Image, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, Linkedin } from 'lucide-react';
+import { Settings, Palette, Layout, Globe, Upload, Save, Image, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, Linkedin, Bell } from 'lucide-react';
 
 const GeneralSettings = () => {
   const { data: settings, isLoading } = useSiteSettings();
@@ -85,7 +85,7 @@ const GeneralSettings = () => {
       </div>
 
       <Tabs defaultValue="general" className="w-full">
-        <TabsList className="grid w-full grid-cols-5 mb-6">
+        <TabsList className="grid w-full grid-cols-6 mb-6">
           <TabsTrigger value="general" className="flex items-center gap-2">
             <Globe className="h-4 w-4" />
             <span className="hidden sm:inline">সাধারণ</span>
@@ -105,6 +105,10 @@ const GeneralSettings = () => {
           <TabsTrigger value="social" className="flex items-center gap-2">
             <Globe className="h-4 w-4" />
             <span className="hidden sm:inline">সোশ্যাল</span>
+          </TabsTrigger>
+          <TabsTrigger value="integrations" className="flex items-center gap-2">
+            <Settings className="h-4 w-4" />
+            <span className="hidden sm:inline">ইন্টিগ্রেশন</span>
           </TabsTrigger>
         </TabsList>
 
@@ -378,6 +382,85 @@ const GeneralSettings = () => {
                   </div>
                 );
               })}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Integrations Settings */}
+        <TabsContent value="integrations">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Bell className="h-5 w-5" />
+                পুশ নোটিফিকেশন (PushAlert)
+              </CardTitle>
+              <CardDescription>
+                PushAlert ব্যবহার করে ওয়েব পুশ নোটিফিকেশন পাঠান।{' '}
+                <a href="https://pushalert.co" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  PushAlert.co
+                </a> থেকে Website ID নিন।
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {getSettingsByGroup('integrations').map((setting) => {
+                if (setting.setting_type === 'boolean') {
+                  return (
+                    <div key={setting.setting_key} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div>
+                        <Label htmlFor={setting.setting_key}>{setting.label}</Label>
+                        {setting.description && (
+                          <p className="text-sm text-muted-foreground">{setting.description}</p>
+                        )}
+                      </div>
+                      <Switch
+                        checked={localSettings[setting.setting_key] === 'true'}
+                        onCheckedChange={(checked) => {
+                          handleChange(setting.setting_key, checked ? 'true' : 'false');
+                          updateSetting.mutate({ key: setting.setting_key, value: checked ? 'true' : 'false' });
+                        }}
+                      />
+                    </div>
+                  );
+                }
+                
+                return (
+                  <div key={setting.setting_key} className="space-y-2">
+                    <Label htmlFor={setting.setting_key}>{setting.label}</Label>
+                    {setting.description && (
+                      <p className="text-sm text-muted-foreground">{setting.description}</p>
+                    )}
+                    <div className="flex gap-2">
+                      <Input
+                        id={setting.setting_key}
+                        value={localSettings[setting.setting_key] || ''}
+                        onChange={(e) => handleChange(setting.setting_key, e.target.value)}
+                        placeholder="আপনার PushAlert Website ID"
+                      />
+                      <Button 
+                        onClick={() => handleSave(setting.setting_key)}
+                        disabled={updateSetting.isPending}
+                        size="sm"
+                      >
+                        <Save className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
+              
+              <div className="p-4 bg-muted rounded-lg space-y-3">
+                <h4 className="font-medium flex items-center gap-2">
+                  <Bell className="h-4 w-4" />
+                  সেটআপ গাইড
+                </h4>
+                <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
+                  <li><a href="https://pushalert.co" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">PushAlert.co</a> এ গিয়ে ফ্রি অ্যাকাউন্ট তৈরি করুন</li>
+                  <li>আপনার ওয়েবসাইট যোগ করুন এবং Website ID কপি করুন</li>
+                  <li>উপরের ফিল্ডে Website ID পেস্ট করুন</li>
+                  <li>"পুশ নোটিফিকেশন সক্রিয়" অন করুন</li>
+                  <li>PushAlert Dashboard থেকে নোটিফিকেশন পাঠান</li>
+                </ol>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
