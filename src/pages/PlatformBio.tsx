@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -26,7 +26,8 @@ import { socialIconMap } from "@/components/SocialIcons";
 import { useAuth } from "@/hooks/useAuth";
 import { useMoodsByPlatform } from "@/hooks/usePlatformsAndMoods";
 import { useQuery } from "@tanstack/react-query";
-import { useCustomFonts, getRandomFont, loadCustomFont, getFontFamily } from "@/hooks/useCustomFonts";
+import { useCustomFonts, loadCustomFont } from "@/hooks/useCustomFonts";
+import type { CustomFont } from "@/hooks/useCustomFonts";
 
 // Platform colors for styling
 const platformColors: Record<string, string> = {
@@ -98,6 +99,7 @@ const PlatformBio = () => {
 
   // Fetch custom fonts
   const { data: customFonts } = useCustomFonts();
+  const lastFontIdRef = useRef<string | null>(null);
 
   const platformColor = platformColors[platformId || ""] || "#6366f1";
   const IconComponent = platformId ? socialIconMap[platformId] : null;
@@ -320,7 +322,7 @@ const PlatformBio = () => {
   }: {
     backgroundSrc: string;
     text: string;
-  }): Promise<string> => {
+  }): Promise<{ dataUrl: string; usedFontName: string }> => {
     const size = 1024;
     const canvas = document.createElement("canvas");
     canvas.width = size;
@@ -331,32 +333,57 @@ const PlatformBio = () => {
 
     const theme = themeConfigs[selectedTheme];
 
-    // Select a random custom font if available
-    const randomFont = getRandomFont(customFonts);
+    // Pick a font (avoid repeating the previous choice so users can SEE it changing)
+    const availableFonts: CustomFont[] = (customFonts ?? []).filter((f) => f.is_active);
+    let selectedFont: CustomFont | null = null;
+    if (availableFonts.length > 0) {
+      if (availableFonts.length === 1) {
+        selectedFont = availableFonts[0];
+      } else {
+        const lastId = lastFontIdRef.current;
+        let next = availableFonts[Math.floor(Math.random() * availableFonts.length)];
+        if (lastId) {
+          for (let i = 0; i < 5 && next.id === lastId; i++) {
+            next = availableFonts[Math.floor(Math.random() * availableFonts.length)];
+          }
+          if (next.id === lastId) {
+            next = availableFonts.find((f) => f.id !== lastId) ?? next;
+          }
+        }
+        selectedFont = next;
+      }
+      lastFontIdRef.current = selectedFont.id;
+    }
+
+    let usedFontName = "Kalpurush";
     let fontFamily = '"Kalpurush"';
-    let customFontName = "";
 
-    if (randomFont) {
+    if (selectedFont) {
       try {
-        const loadedFont = await loadCustomFont(randomFont);
+        const loadedFont = await loadCustomFont(selectedFont);
         if (loadedFont) {
-          customFontName = `CustomFont-${randomFont.id}`;
-          fontFamily = `"${customFontName}", "Kalpurush"`;
-          console.log("Using custom font:", randomFont.name, "Font family:", customFontName);
+          const customFontFamily = `CustomFont-${selectedFont.id}`;
 
-          // IMPORTANT: Use weight 400 to match the loaded single-weight TTFs
-          await document.fonts.load(`400 ${fontSize}px "${customFontName}"`);
+          // Wait until the browser confirms it can actually use the font
+          await document.fonts.load(`400 ${fontSize}px "${customFontFamily}"`);
+          const ok = document.fonts.check(`400 ${fontSize}px "${customFontFamily}"`);
+
+          if (ok) {
+            fontFamily = `"${customFontFamily}", "Kalpurush"`;
+            usedFontName = selectedFont.name;
+          } else {
+            console.warn("Custom font loaded but not available for canvas:", selectedFont.name);
+          }
         }
       } catch (error) {
         console.error("Failed to load custom font, using default:", error);
       }
     }
 
-    // Ensure all fonts are ready before drawing
+    // Ensure fallback fonts are ready before drawing
     if (document.fonts?.load) {
       await document.fonts.load(`400 ${fontSize}px "Kalpurush"`);
-      await document.fonts.load('400 30px "Kalpurush"');
-      // Wait for all fonts to be completely ready
+      await document.fonts.load('400 28px "Kalpurush"');
       await document.fonts.ready;
     }
 
@@ -406,10 +433,9 @@ const PlatformBio = () => {
     };
 
     const baseLines = normalizeText(text).split("\n");
-    // IMPORTANT: use weight 400 so it matches uploaded single-weight TTFs
     const font = `400 ${fontSize}px ${fontFamily}`;
     const lines: string[] = [];
-    
+
     for (const ln of baseLines) {
       if (ln.trim().length === 0) {
         lines.push("");
@@ -417,7 +443,7 @@ const PlatformBio = () => {
       }
       lines.push(...wrapLine(ln, font));
     }
-    
+
     const lineHeight = Math.round(fontSize * lineSpacing);
     const totalTextH = lines.length * lineHeight;
 
@@ -449,11 +475,11 @@ const PlatformBio = () => {
     // Watermark (bottom-left)
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    ctx.font = '600 28px "Kalpurush"';
+    ctx.font = '400 28px "Kalpurush"';
     ctx.fillStyle = theme.watermarkColor;
     ctx.fillText("biocaptionbangla.com", 32, size - 32);
 
-    return canvas.toDataURL("image/png");
+    return { dataUrl: canvas.toDataURL("image/png"), usedFontName };
   };
 
   const handleGenerateImage = async () => {
@@ -523,15 +549,19 @@ const PlatformBio = () => {
       // If Gemini AI Typography is selected, use the image directly (Gemini handles text)
       // Otherwise compose the image locally with Bengali typography
       let finalImage: string;
+      let usedFontName = isGeminiTypography ? "Gemini AI" : "Kalpurush";
+
       if (isGeminiTypography) {
         // For Gemini AI Typography, the image already contains the text
         finalImage = backgroundSrc;
       } else {
         // Compose final image locally to guarantee perfect Bengali typography
-        finalImage = await composeBioImage({
+        const composed = await composeBioImage({
           backgroundSrc,
           text: generatedBio,
         });
+        finalImage = composed.dataUrl;
+        usedFontName = composed.usedFontName;
       }
 
       setGeneratedImage(finalImage);
@@ -543,8 +573,8 @@ const PlatformBio = () => {
         title: "ইমেজ তৈরি সম্পন্ন! 🎨",
         description:
           data.remainingToday !== undefined
-            ? `আজ আরো ${data.remainingToday}টি ইমেজ তৈরি করতে পারবেন`
-            : "ইমেজ ডাউনলোড বা সেভ করুন",
+            ? `আজ আরো ${data.remainingToday}টি ইমেজ তৈরি করতে পারবেন • ফন্ট: ${usedFontName}`
+            : `ইমেজ ডাউনলোড বা সেভ করুন • ফন্ট: ${usedFontName}`,
       });
     } catch (error) {
       console.error("Error generating image:", error);
