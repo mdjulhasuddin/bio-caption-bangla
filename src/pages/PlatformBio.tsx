@@ -68,7 +68,7 @@ const PlatformBio = () => {
   const [fontSize, setFontSize] = useState(58);
   const [lineSpacing, setLineSpacing] = useState(1.35);
   const [textPosition, setTextPosition] = useState<"center" | "top" | "bottom">("center");
-  const [selectedTheme, setSelectedTheme] = useState<"dark" | "neon" | "pastel" | "minimal" | "gemini-ai">("dark");
+  const [selectedTheme, setSelectedTheme] = useState<"dark" | "neon" | "pastel" | "minimal" | "gemini-ai">("neon");
   
   // Check if Gemini AI typography is selected
   const isGeminiTypography = selectedTheme === "gemini-ai";
