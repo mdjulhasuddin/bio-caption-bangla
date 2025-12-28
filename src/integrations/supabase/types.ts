@@ -116,6 +116,33 @@ export type Database = {
           },
         ]
       }
+      custom_fonts: {
+        Row: {
+          created_at: string
+          font_file_url: string
+          id: string
+          is_active: boolean
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          font_file_url: string
+          id?: string
+          is_active?: boolean
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          font_file_url?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       fallback_bios: {
         Row: {
           content: string

@@ -26,6 +26,7 @@ import { socialIconMap } from "@/components/SocialIcons";
 import { useAuth } from "@/hooks/useAuth";
 import { useMoodsByPlatform } from "@/hooks/usePlatformsAndMoods";
 import { useQuery } from "@tanstack/react-query";
+import { useCustomFonts, getRandomFont, loadCustomFont, getFontFamily } from "@/hooks/useCustomFonts";
 
 // Platform colors for styling
 const platformColors: Record<string, string> = {
@@ -94,6 +95,9 @@ const PlatformBio = () => {
 
   // Fetch moods for this platform from database
   const { data: moods, isLoading: moodsLoading } = useMoodsByPlatform(platformId || "");
+
+  // Fetch custom fonts
+  const { data: customFonts } = useCustomFonts();
 
   const platformColor = platformColors[platformId || ""] || "#6366f1";
   const IconComponent = platformId ? socialIconMap[platformId] : null;
@@ -327,7 +331,21 @@ const PlatformBio = () => {
 
     const theme = themeConfigs[selectedTheme];
 
-    // Ensure font is loaded
+    // Select a random custom font if available
+    const randomFont = getRandomFont(customFonts);
+    let fontFamily = '"Kalpurush"';
+    
+    if (randomFont) {
+      try {
+        await loadCustomFont(randomFont);
+        fontFamily = getFontFamily(randomFont);
+        console.log("Using custom font:", randomFont.name);
+      } catch (error) {
+        console.error("Failed to load custom font, using default:", error);
+      }
+    }
+
+    // Ensure fallback font is loaded
     if (document.fonts?.load) {
       await document.fonts.load(`700 ${fontSize}px "Kalpurush"`);
       await document.fonts.load('600 30px "Kalpurush"');
@@ -380,7 +398,7 @@ const PlatformBio = () => {
     };
 
     const baseLines = normalizeText(text).split("\n");
-    const font = `700 ${fontSize}px "Kalpurush"`;
+    const font = `700 ${fontSize}px ${fontFamily}`;
     const lines: string[] = [];
     
     for (const ln of baseLines) {

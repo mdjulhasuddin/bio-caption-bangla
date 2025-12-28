@@ -27,6 +27,7 @@ import DataBackupRestore from "@/components/admin/DataBackupRestore";
 import FallbackBioManager from "@/components/admin/FallbackBioManager";
 import FallbackAnalytics from "@/components/admin/FallbackAnalytics";
 import { FallbackImageManager } from "@/components/admin/FallbackImageManager";
+import { FontManager } from "@/components/admin/FontManager";
 import { PlatformMoodManager } from "@/components/admin/PlatformMoodManager";
 import StatOffsetManager from "@/components/admin/StatOffsetManager";
 import GeneralSettings from "@/components/admin/GeneralSettings";
@@ -639,6 +640,11 @@ const Admin = () => {
           {/* Fallback Image Templates */}
           <div className="grid md:grid-cols-1 gap-6 mb-8">
             <FallbackImageManager />
+          </div>
+
+          {/* Font Manager */}
+          <div className="grid md:grid-cols-1 gap-6 mb-8">
+            <FontManager />
           </div>
 
           {/* Posts Header */}
