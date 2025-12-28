@@ -333,51 +333,77 @@ const PlatformBio = () => {
 
     const theme = themeConfigs[selectedTheme];
 
-    // Pick a font (avoid repeating the previous choice so users can SEE it changing)
+    // Pick & verify a font (skip fonts that can't render this Bengali Unicode text)
     const availableFonts: CustomFont[] = (customFonts ?? []).filter((f) => f.is_active);
-    let selectedFont: CustomFont | null = null;
-    if (availableFonts.length > 0) {
-      if (availableFonts.length === 1) {
-        selectedFont = availableFonts[0];
-      } else {
-        const lastId = lastFontIdRef.current;
-        let next = availableFonts[Math.floor(Math.random() * availableFonts.length)];
-        if (lastId) {
-          for (let i = 0; i < 5 && next.id === lastId; i++) {
-            next = availableFonts[Math.floor(Math.random() * availableFonts.length)];
-          }
-          if (next.id === lastId) {
-            next = availableFonts.find((f) => f.id !== lastId) ?? next;
-          }
-        }
-        selectedFont = next;
+
+    const fingerprint = (family: string) => {
+      const c = document.createElement("canvas");
+      c.width = 520;
+      c.height = 140;
+      const cctx = c.getContext("2d");
+      if (!cctx) return 0;
+      cctx.clearRect(0, 0, c.width, c.height);
+      cctx.fillStyle = "#000";
+      cctx.textBaseline = "top";
+      cctx.font = `400 64px ${family}`;
+      // Use a few Bengali glyphs + punctuation to make fallback detection more reliable
+      cctx.fillText("বাংলা, ক খ গ ঙ", 10, 10);
+      const img = cctx.getImageData(0, 0, c.width, c.height).data;
+      let hash = 2166136261;
+      // Sample alpha channel every ~4 pixels
+      for (let i = 3; i < img.length; i += 16) {
+        hash ^= img[i];
+        hash = Math.imul(hash, 16777619);
       }
-      lastFontIdRef.current = selectedFont.id;
-    }
+      return hash >>> 0;
+    };
 
     let usedFontName = "Kalpurush";
     let fontFamily = '"Kalpurush"';
 
-    if (selectedFont) {
+    const baseHash = fingerprint('"Kalpurush"');
+    const candidates = [...availableFonts];
+    // shuffle
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+
+    // Try to avoid repeating the last successful id
+    const lastId = lastFontIdRef.current;
+    if (lastId && candidates.length > 1 && candidates[0]?.id === lastId) {
+      const swapIndex = candidates.findIndex((f) => f.id !== lastId);
+      if (swapIndex > 0) [candidates[0], candidates[swapIndex]] = [candidates[swapIndex], candidates[0]];
+    }
+
+    for (const candidate of candidates) {
       try {
-        const loadedFont = await loadCustomFont(selectedFont);
-        if (loadedFont) {
-          const customFontFamily = `CustomFont-${selectedFont.id}`;
+        const loadedFont = await loadCustomFont(candidate);
+        if (!loadedFont) continue;
 
-          // Wait until the browser confirms it can actually use the font
-          await document.fonts.load(`400 ${fontSize}px "${customFontFamily}"`);
-          const ok = document.fonts.check(`400 ${fontSize}px "${customFontFamily}"`);
+        const customFamily = `CustomFont-${candidate.id}`;
+        await document.fonts.load(`400 ${fontSize}px "${customFamily}"`);
 
-          if (ok) {
-            fontFamily = `"${customFontFamily}", "Kalpurush"`;
-            usedFontName = selectedFont.name;
-          } else {
-            console.warn("Custom font loaded but not available for canvas:", selectedFont.name);
-          }
+        const ok = document.fonts.check(`400 ${fontSize}px "${customFamily}"`);
+        if (!ok) continue;
+
+        const testFamily = `"${customFamily}", "Kalpurush"`;
+        const testHash = fingerprint(testFamily);
+
+        // If hash matches Kalpurush, the browser is effectively falling back
+        if (testHash !== baseHash) {
+          fontFamily = testFamily;
+          usedFontName = candidate.name;
+          lastFontIdRef.current = candidate.id;
+          break;
         }
       } catch (error) {
-        console.error("Failed to load custom font, using default:", error);
+        console.error("Failed to load custom font candidate:", candidate?.name, error);
       }
+    }
+
+    if (availableFonts.length > 0 && usedFontName === "Kalpurush") {
+      usedFontName = "Kalpurush (fallback)";
     }
 
     // Ensure fallback fonts are ready before drawing
