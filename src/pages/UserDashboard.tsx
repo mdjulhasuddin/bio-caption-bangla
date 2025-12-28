@@ -170,7 +170,18 @@ const fetchStatuses = async () => {
         return;
       }
       
-      setGeneratedImages(data || []);
+      // Filter only valid image URLs (not truncated base64 or placeholder text)
+      const validImages = (data || []).filter((img) => {
+        if (!img.image_url) return false;
+        // Valid if it's a proper URL (http/https) or a complete base64 data URL
+        const isHttpUrl = img.image_url.startsWith("http://") || img.image_url.startsWith("https://");
+        const isCompleteBase64 = img.image_url.startsWith("data:image/") && img.image_url.length > 1000;
+        // Exclude placeholder values like "fallback-template" or "random-color"
+        const isPlaceholder = img.image_url === "fallback-template" || img.image_url === "random-color";
+        return (isHttpUrl || isCompleteBase64) && !isPlaceholder;
+      });
+      
+      setGeneratedImages(validImages);
     } catch (error) {
       console.error("Error:", error);
     } finally {
