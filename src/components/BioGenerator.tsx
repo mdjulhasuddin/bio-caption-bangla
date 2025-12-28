@@ -70,7 +70,7 @@ const BioGenerator = () => {
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
           </div> : platforms.length === 0 ? <div className="text-center py-12">
             <p className="text-muted-foreground">কোনো প্ল্যাটফর্ম পাওয়া যায়নি। অ্যাডমিন প্যানেল থেকে প্ল্যাটফর্ম যোগ করুন।</p>
-          </div> : <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-5">
+          </div> : <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6">
             {platforms.map((platform, index) => {
           const IconComponent = socialIconMap[platform.name.toLowerCase()];
           const color = platformColors[platform.name.toLowerCase()] || "#6366F1";
