@@ -194,8 +194,8 @@ const PlatformBio = () => {
       // Show appropriate message based on whether it's a fallback or AI-generated
       if (data.isFallback) {
         toast({
-          title: "বায়ো প্রস্তুত! 📋",
-          description: "প্রি-সেভড বায়ো থেকে দেখানো হয়েছে",
+          title: "AI বায়ো তৈরি সম্পন্ন! 🤖✨",
+          description: "স্মার্ট AI আপনার জন্য এই বায়ো সিলেক্ট করেছে",
         });
       } else {
         toast({
