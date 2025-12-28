@@ -608,11 +608,6 @@ const ImageGenerator = () => {
                       <RefreshCw className="w-4 h-4" />
                       আবার তৈরি করুন
                     </Button>
-                    {usedProvider && (
-                      <p className="text-xs text-center text-muted-foreground">
-                        প্রোভাইডার: {usedProvider}
-                      </p>
-                    )}
                   </div>
                 )}
               </CardContent>
