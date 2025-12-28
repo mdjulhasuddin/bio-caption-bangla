@@ -10,7 +10,7 @@ export interface CustomFont {
 
 export function useCustomFonts() {
   return useQuery({
-    queryKey: ["custom-fonts", "active"],
+    queryKey: ["custom-fonts"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("custom_fonts")

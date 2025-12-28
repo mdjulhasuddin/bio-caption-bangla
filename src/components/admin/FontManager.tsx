@@ -31,7 +31,7 @@ export function FontManager() {
   });
 
   const { data: fonts, isLoading } = useQuery({
-    queryKey: ["custom-fonts", "all"],
+    queryKey: ["custom-fonts"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("custom_fonts")
