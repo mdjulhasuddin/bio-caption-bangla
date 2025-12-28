@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { encode } from "https://deno.land/std@0.168.0/encoding/base64.ts";
+import { encode, decode } from "https://deno.land/std@0.168.0/encoding/base64.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const corsHeaders = {
@@ -56,9 +56,6 @@ async function fetchImageAsBase64(imageUrl: string): Promise<string | null> {
     return null;
   }
 }
-
-// Hardcoded watermark as base64 - Bio Caption বাংলা logo (green rounded square with star icon)
-const WATERMARK_BASE64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4yLWMwMDAgNzkuMWI2NWE3OWI0LCAyMDIyLzA2LzEzLTIyOjAxOjAxICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjQuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI0LTEyLTI0VDIxOjAwOjAwKzA2OjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDI0LTEyLTI0VDIxOjAwOjAwKzA2OjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNC0xMi0yNFQyMTowMDowMCswNjowMCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDoxMjM0NTY3OC0xMjM0LTEyMzQtMTIzNC0xMjM0NTY3ODkwYWIiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MTIzNDU2NzgtMTIzNC0xMjM0LTEyMzQtMTIzNDU2Nzg5MGFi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";
 
 // Generate random color gradient
 function getRandomColorGradient(): { color1: string; color2: string } {
@@ -170,8 +167,6 @@ async function generateFallbackImage(template: FallbackTemplate, bioText: string
     </text>`
   ).join('\n');
 
-  // Watermark removed
-
   // Create SVG with embedded image
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
@@ -242,8 +237,6 @@ async function generateRandomColorImage(bioText: string): Promise<string> {
     </text>`
   ).join('\n');
 
-  // Watermark removed
-
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
       <defs>
@@ -279,6 +272,55 @@ async function generateFallbackImageWithOptions(
     return await generateRandomColorImage(bioText);
   }
   return await generateFallbackImage(template, bioText);
+}
+
+// Helper function to upload base64 image to storage
+async function uploadImageToStorage(
+  supabase: any,
+  userId: string,
+  base64Data: string
+): Promise<string | null> {
+  try {
+    // Extract the actual base64 content
+    const matches = base64Data.match(/^data:image\/(\w+);base64,(.+)$/);
+    if (!matches) {
+      console.error("Invalid base64 image format");
+      return null;
+    }
+    
+    const imageType = matches[1];
+    const base64Content = matches[2];
+    
+    // Decode base64 to binary
+    const binaryData = decode(base64Content);
+    
+    // Generate unique filename
+    const fileName = `${userId}/${Date.now()}-${Math.random().toString(36).substring(7)}.${imageType}`;
+    
+    // Upload to storage
+    const { data, error } = await supabase.storage
+      .from("bio-images")
+      .upload(fileName, binaryData, {
+        contentType: `image/${imageType}`,
+        upsert: false
+      });
+    
+    if (error) {
+      console.error("Storage upload error:", error);
+      return null;
+    }
+    
+    // Get public URL
+    const { data: urlData } = supabase.storage
+      .from("bio-images")
+      .getPublicUrl(fileName);
+    
+    console.log("Image uploaded successfully:", urlData.publicUrl);
+    return urlData.publicUrl;
+  } catch (err) {
+    console.error("Error uploading image:", err);
+    return null;
+  }
 }
 
 // Helper function to try Lovable AI Gateway for image
@@ -352,9 +394,10 @@ async function tryGeminiImage(prompt: string, apiKey: string): Promise<ProviderR
     const parts = data.candidates?.[0]?.content?.parts || [];
     for (const part of parts) {
       if (part.inlineData?.mimeType?.startsWith("image/")) {
-        const imageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+        const b64 = part.inlineData.data;
+        const mimeType = part.inlineData.mimeType;
         console.log("Gemini image success!");
-        return { success: true, imageUrl, provider: "gemini" };
+        return { success: true, imageUrl: `data:${mimeType};base64,${b64}`, provider: "gemini" };
       }
     }
     return { success: false, error: "No image in response", provider: "gemini" };
@@ -370,7 +413,7 @@ async function tryOpenAIImage(prompt: string, apiKey: string, quality: string): 
     return { success: false, error: "No OpenAI API key", provider: "openai" };
   }
 
-  console.log("Trying OpenAI DALL-E for image...");
+  console.log("Trying OpenAI DALL-E...");
   try {
     const response = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
@@ -542,17 +585,20 @@ serve(async (req) => {
         useRandomColor
       );
       
-      // Log generation
+      // Upload to storage and get public URL
+      const storedUrl = await uploadImageToStorage(supabase, user.id, fallbackImageUrl);
+      
+      // Log generation with proper URL
       await supabase.from("image_generations").insert({
         user_id: user.id,
         bio_text: bioText,
         platform: platform || null,
-        image_url: selectedTemplate ? "fallback-template" : "random-color",
+        image_url: storedUrl || null,
       });
       
       return new Response(
         JSON.stringify({ 
-          imageUrl: fallbackImageUrl,
+          imageUrl: storedUrl || fallbackImageUrl,
           message: selectedTemplate 
             ? "ফলব্যাক টেমপ্লেট ব্যবহার করে ইমেজ তৈরি হয়েছে"
             : "র‍্যান্ডম কালার ব্যবহার করে ইমেজ তৈরি হয়েছে",
@@ -675,16 +721,19 @@ Return only the background artwork.`;
     // 1. Try Lovable Gateway first
     result = await tryLovableGatewayImage(imagePrompt);
     if (result.success && result.imageUrl) {
+      // Upload to storage instead of saving base64 to DB
+      const storedUrl = await uploadImageToStorage(supabase, user.id, result.imageUrl);
+      
       await supabase.from("image_generations").insert({
         user_id: user.id,
         bio_text: bioText,
         platform: platform || null,
-        image_url: result.imageUrl.substring(0, 500),
+        image_url: storedUrl || null,
       });
 
       return new Response(
         JSON.stringify({ 
-          imageUrl: result.imageUrl,
+          imageUrl: storedUrl || result.imageUrl,
           message: "ইমেজ সফলভাবে তৈরি হয়েছে",
           remainingToday: dailyLimit - (count || 0) - 1,
           provider: result.provider,
@@ -697,16 +746,19 @@ Return only the background artwork.`;
     // 2. Try Gemini
     result = await tryGeminiImage(imagePrompt, aiSettings.geminiApiKey);
     if (result.success && result.imageUrl) {
+      // Upload to storage instead of saving base64 to DB
+      const storedUrl = await uploadImageToStorage(supabase, user.id, result.imageUrl);
+      
       await supabase.from("image_generations").insert({
         user_id: user.id,
         bio_text: bioText,
         platform: platform || null,
-        image_url: result.imageUrl.substring(0, 500),
+        image_url: storedUrl || null,
       });
 
       return new Response(
         JSON.stringify({ 
-          imageUrl: result.imageUrl,
+          imageUrl: storedUrl || result.imageUrl,
           message: "ইমেজ সফলভাবে তৈরি হয়েছে",
           remainingToday: dailyLimit - (count || 0) - 1,
           provider: result.provider,
@@ -719,16 +771,19 @@ Return only the background artwork.`;
     // 3. Try OpenAI DALL-E
     result = await tryOpenAIImage(imagePrompt, aiSettings.openaiApiKey, imageQuality);
     if (result.success && result.imageUrl) {
+      // Upload to storage instead of saving base64 to DB
+      const storedUrl = await uploadImageToStorage(supabase, user.id, result.imageUrl);
+      
       await supabase.from("image_generations").insert({
         user_id: user.id,
         bio_text: bioText,
         platform: platform || null,
-        image_url: result.imageUrl.substring(0, 500),
+        image_url: storedUrl || null,
       });
 
       return new Response(
         JSON.stringify({ 
-          imageUrl: result.imageUrl,
+          imageUrl: storedUrl || result.imageUrl,
           message: "ইমেজ সফলভাবে তৈরি হয়েছে",
           remainingToday: dailyLimit - (count || 0) - 1,
           provider: result.provider,
