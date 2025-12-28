@@ -39,6 +39,23 @@
   animation: glow-pulse 2s ease-in-out infinite;
 }
 
+/* Animated green border glow effect */
+@keyframes border-glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px hsl(142 76% 36% / 0.4), 0 0 10px hsl(142 76% 36% / 0.2), inset 0 0 3px hsl(142 76% 36% / 0.1);
+    border-color: hsl(142 76% 36% / 0.5);
+  }
+  50% { 
+    box-shadow: 0 0 12px hsl(142 76% 36% / 0.6), 0 0 24px hsl(142 76% 36% / 0.3), inset 0 0 6px hsl(142 76% 36% / 0.15);
+    border-color: hsl(142 76% 36% / 0.8);
+  }
+}
+
+.animate-border-glow {
+  animation: border-glow 2s ease-in-out infinite;
+  border-color: hsl(142 76% 36% / 0.5);
+}
+
 /* Fonts loaded via index.html */
 
 @layer base {
