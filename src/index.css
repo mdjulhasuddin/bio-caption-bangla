@@ -39,22 +39,6 @@
   animation: glow-pulse 2s ease-in-out infinite;
 }
 
-@keyframes border-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-border-flow {
-  animation: border-flow 3s linear infinite;
-}
-
 /* Fonts loaded via index.html */
 
 @layer base {
