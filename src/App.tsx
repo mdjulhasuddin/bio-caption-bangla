@@ -23,6 +23,7 @@ import UserDashboard from "./pages/UserDashboard";
 import Profile from "./pages/Profile";
 import PublicStatuses from "./pages/PublicStatuses";
 import NotFound from "./pages/NotFound";
+import ImageGenerator from "./pages/ImageGenerator";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -60,7 +61,9 @@ const App = () => (
                 <Route path="/dashboard" element={<UserDashboard />} />
                 <Route path="/profile/:userId" element={<Profile />} />
                 <Route path="/statuses" element={<PublicStatuses />} />
+                <Route path="/image-generator" element={<ImageGenerator />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                <Route path="*" element={<NotFound />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </BrowserRouter>

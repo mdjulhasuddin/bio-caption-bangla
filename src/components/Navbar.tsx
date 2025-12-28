@@ -46,6 +46,9 @@ const Navbar = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
             <Link to="/" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
               হোম
             </Link>
+            <Link to="/image-generator" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
+              ইমেজ তৈরি
+            </Link>
             <Link to="/blog" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
               ব্লগ পোস্ট 
             </Link>
@@ -95,6 +98,9 @@ const Navbar = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
             <div className="flex flex-col gap-3">
               <Link to="/" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
                 হোম
+              </Link>
+              <Link to="/image-generator" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
+                ইমেজ তৈরি
               </Link>
               <Link to="/blog" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
                 ব্লগ
