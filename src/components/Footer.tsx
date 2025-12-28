@@ -1,9 +1,11 @@
-import React, { forwardRef, useMemo } from "react";
+import React, { forwardRef, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Facebook, Instagram, Twitter, Youtube, Linkedin, Heart, Mail, MapPin, Phone, ArrowRight, Send } from "lucide-react";
+import { Sparkles, Facebook, Instagram, Twitter, Youtube, Linkedin, Heart, Mail, MapPin, Phone, ArrowRight, Send, Loader2, CheckCircle } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useSiteSettingsMap } from "@/hooks/useSiteSettings";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface QuickLink {
   id: string;
@@ -49,6 +51,10 @@ const getPlatformIcon = (iconName: string) => {
 
 const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props, ref) => {
   const { settings, isLoading } = useSiteSettingsMap();
+  const { toast } = useToast();
+  const [email, setEmail] = useState("");
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
   
   // Get settings with defaults
   const siteName = settings.site_name || "Bio Caption Bangla";
@@ -58,6 +64,10 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
   const footerPhone = settings.footer_phone || "+880 1700-000000";
   const footerAddress = settings.footer_address || "ঢাকা, বাংলাদেশ";
   const footerCopyright = settings.footer_copyright || `© ${new Date().getFullYear()} ${siteName}. সর্বস্বত্ব সংরক্ষিত।`;
+  
+  // Newsletter settings
+  const newsletterTitle = settings.newsletter_title || "আমাদের নিউজলেটারে সাবস্ক্রাইব করুন";
+  const newsletterDescription = settings.newsletter_description || "সর্বশেষ বায়ো ও ক্যাপশন আইডিয়া সরাসরি আপনার ইনবক্সে পান";
   
   // Social links
   const socialFacebook = settings.social_facebook;
@@ -90,6 +100,68 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
     }
     return defaultPlatforms;
   }, [settings.footer_platforms]);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!email.trim()) {
+      toast({
+        title: "ইমেইল দিন",
+        description: "অনুগ্রহ করে আপনার ইমেইল ঠিকানা দিন",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      toast({
+        title: "সঠিক ইমেইল দিন",
+        description: "অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setSubscribing(true);
+
+    try {
+      const { error } = await supabase
+        .from("newsletter_subscribers")
+        .insert([{ email: email.trim().toLowerCase() }]);
+
+      if (error) {
+        if (error.code === "23505") {
+          toast({
+            title: "ইতিমধ্যে সাবস্ক্রাইব করা আছে",
+            description: "এই ইমেইল দিয়ে আগেই সাবস্ক্রাইব করা হয়েছে",
+          });
+        } else {
+          throw error;
+        }
+      } else {
+        setSubscribed(true);
+        setEmail("");
+        toast({
+          title: "সাবস্ক্রিপশন সফল! 🎉",
+          description: "নিউজলেটারে সাবস্ক্রাইব করার জন্য ধন্যবাদ",
+        });
+        
+        // Reset success state after 5 seconds
+        setTimeout(() => setSubscribed(false), 5000);
+      }
+    } catch (error) {
+      console.error("Error subscribing:", error);
+      toast({
+        title: "সমস্যা হয়েছে",
+        description: "সাবস্ক্রাইব করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+        variant: "destructive",
+      });
+    } finally {
+      setSubscribing(false);
+    }
+  };
   
   return (
     <footer ref={ref} className="relative overflow-hidden" {...props}>
@@ -108,23 +180,40 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="text-center md:text-left">
                   <h3 className="text-2xl md:text-3xl font-bold text-primary-foreground font-bengali mb-2">
-                    আমাদের নিউজলেটারে সাবস্ক্রাইব করুন
+                    {newsletterTitle}
                   </h3>
                   <p className="text-primary-foreground/80 font-bengali">
-                    সর্বশেষ বায়ো ও ক্যাপশন আইডিয়া সরাসরি আপনার ইনবক্সে পান
+                    {newsletterDescription}
                   </p>
                 </div>
-                <div className="flex w-full md:w-auto gap-2">
+                <form onSubmit={handleSubscribe} className="flex w-full md:w-auto gap-2">
                   <Input 
                     type="email" 
                     placeholder="আপনার ইমেইল দিন" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    disabled={subscribing || subscribed}
                     className="bg-white/20 border-white/30 text-primary-foreground placeholder:text-primary-foreground/60 min-w-[200px] md:min-w-[280px]"
                   />
-                  <Button size="lg" variant="secondary" className="shrink-0 gap-2">
-                    <Send className="w-4 h-4" />
-                    <span className="hidden sm:inline">সাবস্ক্রাইব</span>
+                  <Button 
+                    type="submit" 
+                    size="lg" 
+                    variant="secondary" 
+                    className="shrink-0 gap-2"
+                    disabled={subscribing || subscribed}
+                  >
+                    {subscribing ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : subscribed ? (
+                      <CheckCircle className="w-4 h-4" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                    <span className="hidden sm:inline">
+                      {subscribed ? "সাবস্ক্রাইব হয়েছে" : "সাবস্ক্রাইব"}
+                    </span>
                   </Button>
-                </div>
+                </form>
               </div>
             </div>
           </div>
