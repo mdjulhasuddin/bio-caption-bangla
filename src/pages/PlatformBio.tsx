@@ -2,14 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Sparkles, Copy, Check, RefreshCw, ArrowLeft, Bookmark, Loader2, ImageIcon, Download, Save, Type, AlignCenter, AlignVerticalJustifyStart, AlignVerticalJustifyEnd, Palette, Share2, Info } from "lucide-react";
+import { Sparkles, Copy, Check, RefreshCw, ArrowLeft, Bookmark, Loader2, ImageIcon, Download, Save, AlignCenter, AlignVerticalJustifyStart, AlignVerticalJustifyEnd, Palette, Share2, Info } from "lucide-react";
 import { Facebook, Twitter } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Slider } from "@/components/ui/slider";
 import {
   Select,
   SelectContent,
@@ -74,8 +73,6 @@ const PlatformBio = () => {
   const [isSavingImage, setIsSavingImage] = useState(false);
   
   // Image customization options
-  const [fontSize, setFontSize] = useState(58);
-  const [lineSpacing, setLineSpacing] = useState(1.35);
   const [textPosition, setTextPosition] = useState<"center" | "top" | "bottom">("center");
   const [selectedTheme, setSelectedTheme] = useState<"dark" | "neon" | "pastel" | "minimal" | "gemini-ai">("neon");
   
@@ -409,8 +406,41 @@ const PlatformBio = () => {
     // Text block area
     const paddingX = 80;
     const maxWidth = size - paddingX * 2;
-    const lineHeightPx = Math.round(fontSize * lineSpacing);
     const normalizedText = text.replace(/\r\n/g, "\n").trim();
+
+    // ===== AUTO-CALCULATE OPTIMAL FONT SIZE =====
+    // Base calculations on text length and line count
+    const textLength = normalizedText.length;
+    const lineCount = normalizedText.split("\n").length;
+    
+    // Calculate optimal font size based on content
+    let fontSize: number;
+    if (textLength <= 50) {
+      fontSize = 72; // Very short text - large font
+    } else if (textLength <= 100) {
+      fontSize = 64;
+    } else if (textLength <= 150) {
+      fontSize = 56;
+    } else if (textLength <= 200) {
+      fontSize = 50;
+    } else if (textLength <= 300) {
+      fontSize = 44;
+    } else if (textLength <= 400) {
+      fontSize = 40;
+    } else {
+      fontSize = 36; // Long text - smaller font
+    }
+    
+    // Adjust for multi-line content
+    if (lineCount > 5) {
+      fontSize = Math.max(36, fontSize - 6);
+    } else if (lineCount > 3) {
+      fontSize = Math.max(38, fontSize - 4);
+    }
+    
+    // Auto line spacing based on font size
+    const lineSpacing = fontSize >= 56 ? 1.4 : fontSize >= 44 ? 1.35 : 1.3;
+    const lineHeightPx = Math.round(fontSize * lineSpacing);
 
     if (selectedOpentypeFont) {
       // ===== OPENTYPE.JS RENDERING (100% RELIABLE) =====
@@ -1070,7 +1100,7 @@ const PlatformBio = () => {
                     )}
 
                     {/* Customization Options */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4 p-4 bg-secondary/30 rounded-lg">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 p-4 bg-secondary/30 rounded-lg">
                       {/* Theme Selection */}
                       <div className="space-y-2">
                         <label className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -1094,39 +1124,6 @@ const PlatformBio = () => {
                             Gemini AI নিজেই সুন্দর টাইপোগ্রাফি করবে
                           </p>
                         )}
-                      </div>
-
-                      {/* Font Size - disabled for Gemini AI */}
-                      <div className="space-y-2">
-                        <label className={`flex items-center gap-2 text-sm font-medium ${isGeminiTypography ? 'text-muted-foreground' : 'text-foreground'}`}>
-                          <Type className="w-4 h-4" />
-                          ফন্ট সাইজ: {fontSize}px
-                        </label>
-                        <Slider
-                          value={[fontSize]}
-                          onValueChange={(v) => setFontSize(v[0])}
-                          min={36}
-                          max={80}
-                          step={2}
-                          className="w-full"
-                          disabled={isGeminiTypography}
-                        />
-                      </div>
-
-                      {/* Line Spacing - disabled for Gemini AI */}
-                      <div className="space-y-2">
-                        <label className={`flex items-center gap-2 text-sm font-medium ${isGeminiTypography ? 'text-muted-foreground' : 'text-foreground'}`}>
-                          লাইন স্পেসিং: {lineSpacing.toFixed(2)}
-                        </label>
-                        <Slider
-                          value={[lineSpacing * 100]}
-                          onValueChange={(v) => setLineSpacing(v[0] / 100)}
-                          min={100}
-                          max={200}
-                          step={5}
-                          className="w-full"
-                          disabled={isGeminiTypography}
-                        />
                       </div>
 
                       {/* Text Position - disabled for Gemini AI */}
