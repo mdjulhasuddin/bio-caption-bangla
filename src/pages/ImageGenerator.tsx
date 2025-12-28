@@ -406,15 +406,21 @@ const ImageGenerator = () => {
         {/* Hero Section */}
         <section className="container mx-auto px-3 sm:px-4 py-6 sm:py-8 md:py-12">
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 border border-primary/20 mb-4 sm:mb-6">
-              <Wand2 className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
-              <span className="text-xs sm:text-sm font-medium text-primary">AI পাওয়ারড ইমেজ জেনারেটর</span>
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 border border-primary/20 mb-4 sm:mb-6 backdrop-blur-sm">
+              <Wand2 className="w-3 h-3 sm:w-4 sm:h-4 text-primary animate-pulse" />
+              <span className="text-xs sm:text-sm font-medium text-primary font-bengali-modern">AI পাওয়ারড ইমেজ জেনারেটর</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer">
-              বায়ো দিয়ে সুন্দর ইমেজ তৈরি করুন
+            <h1 className="font-bengali-serif text-3xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-5 leading-tight">
+              <span className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer">
+                বায়ো দিয়ে সুন্দর
+              </span>
+              <br className="hidden sm:block" />
+              <span className="bg-gradient-to-r from-accent via-primary to-accent bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer" style={{ animationDelay: '0.5s' }}>
+                ইমেজ তৈরি করুন
+              </span>
             </h1>
-            <p className="text-sm sm:text-lg text-muted-foreground px-2">
-              আপনার বায়ো, ক্যাপশন বা স্ট্যাটাস লিখুন - AI স্বয়ংক্রিয়ভাবে সুন্দর ব্যাকগ্রাউন্ড সহ ইমেজ তৈরি করে দেবে
+            <p className="font-bengali-modern text-sm sm:text-base md:text-lg text-muted-foreground px-2 max-w-2xl mx-auto leading-relaxed">
+              আপনার বায়ো, ক্যাপশন বা স্ট্যাটাস লিখুন — AI স্বয়ংক্রিয়ভাবে সুন্দর ব্যাকগ্রাউন্ড সহ ইমেজ তৈরি করে দেবে
             </p>
           </div>
 
