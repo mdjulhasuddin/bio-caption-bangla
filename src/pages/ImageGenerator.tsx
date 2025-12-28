@@ -12,11 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -37,9 +32,6 @@ import {
   ArrowRight,
   LogIn,
   RefreshCw,
-  AlignCenter,
-  AlignVerticalJustifyStart,
-  AlignVerticalJustifyEnd,
 } from "lucide-react";
 
 const ImageGenerator = () => {
@@ -56,11 +48,10 @@ const ImageGenerator = () => {
   const [usedProvider, setUsedProvider] = useState<string | null>(null);
   const [remainingImages, setRemainingImages] = useState<number | null>(null);
 
-  // Image customization options (same as PlatformBio)
-  const [textPosition, setTextPosition] = useState<"center" | "top" | "bottom">("center");
-  const [selectedTheme, setSelectedTheme] = useState<"dark" | "neon" | "pastel" | "minimal" | "gemini-ai">("neon");
-
-  const isGeminiTypography = selectedTheme === "gemini-ai";
+  // Default image customization values (functionality preserved without UI)
+  const textPosition: "center" | "top" | "bottom" = "center";
+  const selectedTheme: "dark" | "neon" | "pastel" | "minimal" | "gemini-ai" = "neon";
+  const isGeminiTypography = false;
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -236,15 +227,8 @@ const ImageGenerator = () => {
       fontSize -= 2;
     }
 
-    // Calculate startY based on position
-    let startY: number;
-    if (textPosition === "top") {
-      startY = paddingY + lineHeight / 2;
-    } else if (textPosition === "bottom") {
-      startY = size - paddingY - totalTextH + lineHeight / 2;
-    } else {
-      startY = size / 2 - totalTextH / 2 + lineHeight / 2;
-    }
+    // Calculate startY based on position (using center as default)
+    const startY = size / 2 - totalTextH / 2 + lineHeight / 2;
 
     // Draw text
     ctx.textAlign = "center";
@@ -500,87 +484,7 @@ const ImageGenerator = () => {
                   </div>
                 </div>
 
-                {/* Image Customization - Same as PlatformBio */}
-                <div className="space-y-4 p-4 rounded-xl bg-secondary/50 border border-border">
-                  <h4 className="font-semibold flex items-center gap-2">
-                    <Palette className="w-4 h-4 text-primary" />
-                    ইমেজ কাস্টমাইজেশন
-                  </h4>
-
-                  {/* Text Position */}
-                  <div className="space-y-2">
-                    <Label className="text-sm">টেক্সট পজিশন</Label>
-                    <div className="flex gap-2">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant={textPosition === "top" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setTextPosition("top")}
-                          >
-                            <AlignVerticalJustifyStart className="w-4 h-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>উপরে</TooltipContent>
-                      </Tooltip>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant={textPosition === "center" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setTextPosition("center")}
-                          >
-                            <AlignCenter className="w-4 h-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>মাঝখানে</TooltipContent>
-                      </Tooltip>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant={textPosition === "bottom" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setTextPosition("bottom")}
-                          >
-                            <AlignVerticalJustifyEnd className="w-4 h-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>নিচে</TooltipContent>
-                      </Tooltip>
-                    </div>
-                  </div>
-
-                  {/* Theme Selection */}
-                  <div className="space-y-2">
-                    <Label className="text-sm">থিম স্টাইল</Label>
-                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                      {[
-                        { value: "dark", label: "ডার্ক", color: "bg-gray-900" },
-                        { value: "neon", label: "নিওন", color: "bg-gradient-to-r from-cyan-500 to-pink-500" },
-                        { value: "pastel", label: "প্যাস্টেল", color: "bg-gradient-to-r from-pink-200 to-purple-200" },
-                        { value: "minimal", label: "মিনিমাল", color: "bg-gray-100" },
-                        { value: "gemini-ai", label: "AI", color: "bg-gradient-to-r from-blue-500 to-purple-500" },
-                      ].map((t) => (
-                        <Button
-                          key={t.value}
-                          variant={selectedTheme === t.value ? "default" : "outline"}
-                          size="sm"
-                          className="flex items-center gap-1 text-xs"
-                          onClick={() => setSelectedTheme(t.value as typeof selectedTheme)}
-                        >
-                          <span className={`w-3 h-3 rounded-full ${t.color} shrink-0`} />
-                          {t.label}
-                        </Button>
-                      ))}
-                    </div>
-                    {isGeminiTypography && (
-                      <p className="text-xs text-muted-foreground flex items-center gap-1">
-                        <Sparkles className="w-3 h-3" />
-                        AI সরাসরি ইমেজে টেক্সট যোগ করবে
-                      </p>
-                    )}
-                  </div>
-                </div>
+                {/* Image customization removed from UI - using defaults */}
 
                 {/* Generate Button */}
                 {authLoading ? (
