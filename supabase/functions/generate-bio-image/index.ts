@@ -73,190 +73,31 @@ function getRandomColorGradient(): { color1: string; color2: string } {
   return gradients[Math.floor(Math.random() * gradients.length)];
 }
 
-// Helper function to generate image with text overlay using Canvas-like SVG
+// Helper function to generate background-only image (no text - frontend will add text)
 async function generateFallbackImage(template: FallbackTemplate, bioText: string): Promise<string> {
-  const width = 1080;
-  const height = 1080;
-  
-  // Default styling values (since we removed them from template)
-  const textColor = "#FFFFFF";
-  const textShadow = "2px 2px 4px rgba(0,0,0,0.5)";
-  const fontFamily = "'Noto Sans Bengali', 'Hind Siliguri', Arial, sans-serif";
-  const fontSize = "36px";
-  const textPosition: string = "center";
-  const overlayColor = "rgba(0,0,0,0.3)";
-  
-  // Escape special characters for SVG
-  const escapeXml = (text: string) => {
-    return text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;');
-  };
-
-  // Try to fetch and embed the background image as base64
-  let backgroundImageData = await fetchImageAsBase64(template.background_image_url);
-  
-  // If fetch fails, create a gradient background as fallback
-  let backgroundElement: string;
-  if (backgroundImageData) {
-    console.log("Successfully embedded background image as base64");
-    backgroundElement = `<image href="${backgroundImageData}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid slice"/>`;
-  } else {
-    console.log("Using gradient fallback for background");
-    const gradient = getRandomColorGradient();
-    backgroundElement = `
-      <defs>
-        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:${gradient.color1};stop-opacity:1" />
-          <stop offset="100%" style="stop-color:${gradient.color2};stop-opacity:1" />
-        </linearGradient>
-      </defs>
-      <rect width="${width}" height="${height}" fill="url(#bgGradient)"/>`;
-  }
-
-  // Calculate text position
-  let textY = height / 2;
-  let textAnchor = 'middle';
-  let textX = width / 2;
-  
-  switch (textPosition) {
-    case 'top':
-      textY = 150;
-      break;
-    case 'bottom':
-      textY = height - 150;
-      break;
-    case 'left':
-      textX = 100;
-      textAnchor = 'start';
-      break;
-    case 'right':
-      textX = width - 100;
-      textAnchor = 'end';
-      break;
-  }
-
-  // Word wrap the text (approximate)
-  const maxCharsPerLine = 25;
-  const words = bioText.split(' ');
-  const lines: string[] = [];
-  let currentLine = '';
-  
-  for (const word of words) {
-    if ((currentLine + ' ' + word).length > maxCharsPerLine) {
-      if (currentLine) lines.push(currentLine.trim());
-      currentLine = word;
-    } else {
-      currentLine += ' ' + word;
-    }
-  }
-  if (currentLine.trim()) lines.push(currentLine.trim());
-
-  const lineHeight = parseInt(fontSize) * 1.4;
-  const startY = textY - ((lines.length - 1) * lineHeight) / 2;
-
-  const textElements = lines.map((line, i) => 
-    `<text x="${textX}" y="${startY + i * lineHeight}" 
-      font-family="${fontFamily}" 
-      font-size="${fontSize}" 
-      fill="${textColor}" 
-      text-anchor="${textAnchor}"
-      style="filter: drop-shadow(${textShadow});">
-      ${escapeXml(line)}
-    </text>`
-  ).join('\n');
-
-  // Create SVG with embedded image
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-      <defs>
-        <style>
-          @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&amp;family=Hind+Siliguri:wght@400;700&amp;display=swap');
-        </style>
-      </defs>
-      ${backgroundElement}
-      <rect width="${width}" height="${height}" fill="${overlayColor}"/>
-      ${textElements}
-      <text x="20" y="${height - 20}" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)">
-        biocaptionbangla.com
-      </text>
-    </svg>
-  `;
-
-  // Return as data URL
-  const base64Svg = btoa(unescape(encodeURIComponent(svg)));
-  return `data:image/svg+xml;base64,${base64Svg}`;
+  // Simply return the background image URL - frontend composeBioImage will handle text
+  // This prevents double text rendering
+  return template.background_image_url;
 }
 
-// Generate image with random color (no template)
+// Generate background image with random color gradient (no text - frontend will add text)
 async function generateRandomColorImage(bioText: string): Promise<string> {
   const width = 1080;
   const height = 1080;
-  
-  const escapeXml = (text: string) => {
-    return text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;');
-  };
 
   const gradient = getRandomColorGradient();
   console.log("Using random color gradient:", gradient);
 
-  // Word wrap the text
-  const maxCharsPerLine = 25;
-  const words = bioText.split(' ');
-  const lines: string[] = [];
-  let currentLine = '';
-  
-  for (const word of words) {
-    if ((currentLine + ' ' + word).length > maxCharsPerLine) {
-      if (currentLine) lines.push(currentLine.trim());
-      currentLine = word;
-    } else {
-      currentLine += ' ' + word;
-    }
-  }
-  if (currentLine.trim()) lines.push(currentLine.trim());
-
-  const lineHeight = 50;
-  const textY = height / 2;
-  const startY = textY - ((lines.length - 1) * lineHeight) / 2;
-
-  const textElements = lines.map((line, i) => 
-    `<text x="${width / 2}" y="${startY + i * lineHeight}" 
-      font-family="'Noto Sans Bengali', 'Hind Siliguri', Arial, sans-serif" 
-      font-size="36px" 
-      fill="#FFFFFF" 
-      text-anchor="middle"
-      style="filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));">
-      ${escapeXml(line)}
-    </text>`
-  ).join('\n');
-
+  // Create SVG with just the gradient background (no text)
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
       <defs>
-        <style>
-          @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&amp;family=Hind+Siliguri:wght@400;700&amp;display=swap');
-        </style>
         <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" style="stop-color:${gradient.color1};stop-opacity:1" />
           <stop offset="100%" style="stop-color:${gradient.color2};stop-opacity:1" />
         </linearGradient>
       </defs>
       <rect width="${width}" height="${height}" fill="url(#bgGradient)"/>
-      <rect width="${width}" height="${height}" fill="rgba(0,0,0,0.2)"/>
-      
-      ${textElements}
-      <text x="20" y="${height - 20}" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)">
-        biocaptionbangla.com
-      </text>
     </svg>
   `;
 
