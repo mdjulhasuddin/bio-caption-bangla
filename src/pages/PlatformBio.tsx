@@ -26,8 +26,15 @@ import { socialIconMap } from "@/components/SocialIcons";
 import { useAuth } from "@/hooks/useAuth";
 import { useMoodsByPlatform } from "@/hooks/usePlatformsAndMoods";
 import { useQuery } from "@tanstack/react-query";
-import { useCustomFonts, loadCustomFont } from "@/hooks/useCustomFonts";
+import { useCustomFonts } from "@/hooks/useCustomFonts";
 import type { CustomFont } from "@/hooks/useCustomFonts";
+import {
+  loadOpentypeFont,
+  supportsBengali,
+  drawTextWithOpentype,
+  calculateTextHeight,
+  wrapText,
+} from "@/lib/opentypeFontRenderer";
 
 // Platform colors for styling
 const platformColors: Record<string, string> = {
@@ -333,86 +340,52 @@ const PlatformBio = () => {
 
     const theme = themeConfigs[selectedTheme];
 
-    // Pick & verify a font (skip fonts that can't render this Bengali Unicode text)
+    // ========= 100% RELIABLE FONT RENDERING USING opentype.js =========
+    // This bypasses browser font fallback completely by drawing glyph paths directly
     const availableFonts: CustomFont[] = (customFonts ?? []).filter((f) => f.is_active);
 
-    const fingerprint = (family: string) => {
-      const c = document.createElement("canvas");
-      c.width = 520;
-      c.height = 140;
-      const cctx = c.getContext("2d");
-      if (!cctx) return 0;
-      cctx.clearRect(0, 0, c.width, c.height);
-      cctx.fillStyle = "#000";
-      cctx.textBaseline = "top";
-      cctx.font = `400 64px ${family}`;
-      // Use a few Bengali glyphs + punctuation to make fallback detection more reliable
-      cctx.fillText("বাংলা, ক খ গ ঙ", 10, 10);
-      const img = cctx.getImageData(0, 0, c.width, c.height).data;
-      let hash = 2166136261;
-      // Sample alpha channel every ~4 pixels
-      for (let i = 3; i < img.length; i += 16) {
-        hash ^= img[i];
-        hash = Math.imul(hash, 16777619);
-      }
-      return hash >>> 0;
-    };
-
-    let usedFontName = "Kalpurush";
-    let fontFamily = '"Kalpurush"';
-
-    const baseHash = fingerprint('"Kalpurush"');
+    // Shuffle fonts and try to avoid repeating the last one
     const candidates = [...availableFonts];
-    // shuffle
     for (let i = candidates.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
     }
 
-    // Try to avoid repeating the last successful id
     const lastId = lastFontIdRef.current;
     if (lastId && candidates.length > 1 && candidates[0]?.id === lastId) {
       const swapIndex = candidates.findIndex((f) => f.id !== lastId);
       if (swapIndex > 0) [candidates[0], candidates[swapIndex]] = [candidates[swapIndex], candidates[0]];
     }
 
+    let usedFontName = "Kalpurush";
+    let selectedOpentypeFont: Awaited<ReturnType<typeof loadOpentypeFont>> = null;
+
+    // Try each candidate font with opentype.js
     for (const candidate of candidates) {
       try {
-        const loadedFont = await loadCustomFont(candidate);
-        if (!loadedFont) continue;
+        const otFont = await loadOpentypeFont(candidate.font_file_url);
+        if (!otFont) continue;
 
-        const customFamily = `CustomFont-${candidate.id}`;
-        await document.fonts.load(`400 ${fontSize}px "${customFamily}"`);
-
-        const ok = document.fonts.check(`400 ${fontSize}px "${customFamily}"`);
-        if (!ok) continue;
-
-        const testFamily = `"${customFamily}", "Kalpurush"`;
-        const testHash = fingerprint(testFamily);
-
-        // If hash matches Kalpurush, the browser is effectively falling back
-        if (testHash !== baseHash) {
-          fontFamily = testFamily;
+        // Check if font actually supports Bengali Unicode
+        if (supportsBengali(otFont)) {
+          selectedOpentypeFont = otFont;
           usedFontName = candidate.name;
           lastFontIdRef.current = candidate.id;
+          console.log("✅ OpenType font loaded with Bengali support:", candidate.name);
           break;
+        } else {
+          console.warn("⚠️ Font does not support Bengali Unicode:", candidate.name);
         }
       } catch (error) {
-        console.error("Failed to load custom font candidate:", candidate?.name, error);
+        console.error("Failed to load OpenType font:", candidate?.name, error);
       }
     }
 
-    if (availableFonts.length > 0 && usedFontName === "Kalpurush") {
-      usedFontName = "Kalpurush (fallback)";
+    if (availableFonts.length > 0 && !selectedOpentypeFont) {
+      usedFontName = "Kalpurush (fallback - no Bengali Unicode fonts)";
     }
 
-    // Ensure fallback fonts are ready before drawing
-    if (document.fonts?.load) {
-      await document.fonts.load(`400 ${fontSize}px "Kalpurush"`);
-      await document.fonts.load('400 28px "Kalpurush"');
-      await document.fonts.ready;
-    }
-
+    // Load background image
     const bgImg = await new Promise<HTMLImageElement>((resolve, reject) => {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -421,7 +394,7 @@ const PlatformBio = () => {
       img.src = backgroundSrc;
     });
 
-    // Cover draw
+    // Cover draw background
     const scale = Math.max(size / bgImg.width, size / bgImg.height);
     const drawW = bgImg.width * scale;
     const drawH = bgImg.height * scale;
@@ -436,69 +409,117 @@ const PlatformBio = () => {
     // Text block area
     const paddingX = 80;
     const maxWidth = size - paddingX * 2;
+    const lineHeightPx = Math.round(fontSize * lineSpacing);
+    const normalizedText = text.replace(/\r\n/g, "\n").trim();
 
-    const normalizeText = (s: string) => s.replace(/\r\n/g, "\n").trim();
+    if (selectedOpentypeFont) {
+      // ===== OPENTYPE.JS RENDERING (100% RELIABLE) =====
+      const totalHeight = calculateTextHeight(
+        selectedOpentypeFont,
+        normalizedText,
+        fontSize,
+        maxWidth,
+        lineHeightPx
+      );
 
-    const wrapLine = (line: string, font: string) => {
-      ctx.font = font;
-      const words = line.split(/(\s+)/).filter(Boolean);
-      const out: string[] = [];
-      let current = "";
-
-      for (const w of words) {
-        const next = current + w;
-        if (ctx.measureText(next).width <= maxWidth || current.trim().length === 0) {
-          current = next;
-        } else {
-          out.push(current.trimEnd());
-          current = w.trimStart();
-        }
+      // Calculate startY based on position
+      let startY: number;
+      if (textPosition === "top") {
+        startY = 100 + fontSize;
+      } else if (textPosition === "bottom") {
+        startY = size - 100 - totalHeight + fontSize;
+      } else {
+        startY = size / 2 - totalHeight / 2 + fontSize;
       }
-      if (current.trim().length) out.push(current.trimEnd());
-      return out;
-    };
 
-    const baseLines = normalizeText(text).split("\n");
-    const font = `400 ${fontSize}px ${fontFamily}`;
-    const lines: string[] = [];
+      // Draw text using opentype.js glyph paths
+      const wrappedLines = wrapText(selectedOpentypeFont, normalizedText, fontSize, maxWidth);
+      
+      for (let i = 0; i < wrappedLines.length; i++) {
+        const line = wrappedLines[i];
+        if (!line) continue;
 
-    for (const ln of baseLines) {
-      if (ln.trim().length === 0) {
-        lines.push("");
-        continue;
+        const lineY = startY + i * lineHeightPx;
+        
+        drawTextWithOpentype(ctx, selectedOpentypeFont, {
+          text: line,
+          x: size / 2,
+          y: lineY,
+          fontSize,
+          fillColor: theme.textColor,
+          strokeColor: theme.strokeColor,
+          strokeWidth: Math.max(3, Math.round(fontSize / 16)),
+          textAlign: "center",
+        });
       }
-      lines.push(...wrapLine(ln, font));
-    }
-
-    const lineHeight = Math.round(fontSize * lineSpacing);
-    const totalTextH = lines.length * lineHeight;
-
-    // Calculate startY based on position
-    let startY: number;
-    if (textPosition === "top") {
-      startY = 100 + lineHeight / 2;
-    } else if (textPosition === "bottom") {
-      startY = size - 100 - totalTextH + lineHeight / 2;
     } else {
-      startY = size / 2 - totalTextH / 2 + lineHeight / 2;
+      // ===== FALLBACK: Use browser canvas font (Kalpurush) =====
+      // Ensure fallback fonts are ready before drawing
+      if (document.fonts?.load) {
+        await document.fonts.load(`400 ${fontSize}px "Kalpurush"`);
+        await document.fonts.ready;
+      }
+
+      const fontFamily = '"Kalpurush"';
+      const font = `400 ${fontSize}px ${fontFamily}`;
+
+      const wrapLine = (line: string) => {
+        ctx.font = font;
+        const words = line.split(/(\s+)/).filter(Boolean);
+        const out: string[] = [];
+        let current = "";
+
+        for (const w of words) {
+          const next = current + w;
+          if (ctx.measureText(next).width <= maxWidth || current.trim() === "") {
+            current = next;
+          } else {
+            out.push(current.trimEnd());
+            current = w.trimStart();
+          }
+        }
+        if (current.trim()) out.push(current.trimEnd());
+        return out;
+      };
+
+      const baseLines = normalizedText.split("\n");
+      const lines: string[] = [];
+
+      for (const ln of baseLines) {
+        if (ln.trim() === "") {
+          lines.push("");
+          continue;
+        }
+        lines.push(...wrapLine(ln));
+      }
+
+      const totalTextH = lines.length * lineHeightPx;
+
+      let startY: number;
+      if (textPosition === "top") {
+        startY = 100 + lineHeightPx / 2;
+      } else if (textPosition === "bottom") {
+        startY = size - 100 - totalTextH + lineHeightPx / 2;
+      } else {
+        startY = size / 2 - totalTextH / 2 + lineHeightPx / 2;
+      }
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = theme.textColor;
+      ctx.strokeStyle = theme.strokeColor;
+      ctx.lineWidth = Math.max(3, Math.round(fontSize / 16));
+      ctx.font = font;
+
+      lines.forEach((ln, i) => {
+        const y = startY + i * lineHeightPx;
+        if (!ln) return;
+        ctx.strokeText(ln, size / 2, y);
+        ctx.fillText(ln, size / 2, y);
+      });
     }
 
-    // Draw text
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = theme.textColor;
-    ctx.strokeStyle = theme.strokeColor;
-    ctx.lineWidth = Math.max(3, Math.round(fontSize / 16));
-    ctx.font = font;
-
-    lines.forEach((ln, i) => {
-      const y = startY + i * lineHeight;
-      if (!ln) return;
-      ctx.strokeText(ln, size / 2, y);
-      ctx.fillText(ln, size / 2, y);
-    });
-
-    // Watermark (bottom-left)
+    // Watermark (bottom-left) - always use browser font for simple Latin text
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.font = '400 28px "Kalpurush"';
