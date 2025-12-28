@@ -12,7 +12,7 @@ import { useAutoSave } from "@/hooks/useAutoSave";
 import { Helmet } from "react-helmet-async";
 import { 
   Plus, Edit, Trash2, Eye, LogOut, Save, X, 
-  FileText, CheckCircle, Clock, ArrowLeft, Image, RotateCcw
+  FileText, CheckCircle, Clock, ArrowLeft, Image, RotateCcw, Bell
 } from "lucide-react";
 import CategoryManager from "@/components/admin/CategoryManager";
 import TagManager from "@/components/admin/TagManager";
@@ -33,6 +33,7 @@ import StatOffsetManager from "@/components/admin/StatOffsetManager";
 import GeneralSettings from "@/components/admin/GeneralSettings";
 import FooterSettings from "@/components/admin/FooterSettings";
 import NewsletterManager from "@/components/admin/NewsletterManager";
+import PushNotificationManager from "@/components/admin/PushNotificationManager";
 import {
   Dialog,
   DialogContent,
@@ -114,6 +115,7 @@ const Admin = () => {
   const [focusKeyword, setFocusKeyword] = useState("");
   const [seoScore, setSeoScore] = useState(0);
   const [showToc, setShowToc] = useState(false);
+  const [sendPushOnPublish, setSendPushOnPublish] = useState(false);
 
   // Auto-save
   const draftData = { title, content, excerpt, customSlug, metaTitle, metaDescription, focusKeyword };
@@ -336,6 +338,7 @@ const Admin = () => {
     setFocusKeyword("");
     setSeoScore(0);
     setShowToc(false);
+    setSendPushOnPublish(false);
   };
   
   const handleSeoScoreChange = useCallback((score: number) => {
@@ -420,6 +423,27 @@ const Admin = () => {
           title: "সফল!",
           description: "নতুন পোস্ট তৈরি হয়েছে",
         });
+
+        // Send push notification if enabled and post is published
+        if (status === "published" && sendPushOnPublish) {
+          try {
+            const siteUrl = window.location.origin;
+            await supabase.functions.invoke('send-push-notification', {
+              body: {
+                title: `নতুন পোস্ট: ${title.trim()}`,
+                message: excerpt.trim() || title.trim(),
+                url: `${siteUrl}/blog/${finalSlug}`,
+                image: featuredImage || undefined,
+              },
+            });
+            toast({
+              title: "নোটিফিকেশন পাঠানো হয়েছে!",
+              description: "সব সাবস্ক্রাইবারদের কাছে নোটিফিকেশন পাঠানো হয়েছে",
+            });
+          } catch (pushError) {
+            console.error("Error sending push notification:", pushError);
+          }
+        }
       }
 
       if (selectedTags.length > 0) {
@@ -595,6 +619,11 @@ const Admin = () => {
               📧 নিউজলেটার সাবস্ক্রাইবার
             </h3>
             <NewsletterManager />
+          </div>
+
+          {/* Push Notification Manager */}
+          <div className="grid md:grid-cols-1 gap-6 mb-8">
+            <PushNotificationManager />
           </div>
 
           {/* Stat Offset Management */}
@@ -1044,6 +1073,31 @@ const Admin = () => {
                         </SelectContent>
                       </Select>
                     </div>
+
+                    {/* Push Notification Toggle - Only for new posts */}
+                    {!editingPost && status === "published" && (
+                      <div className="flex items-center justify-between p-3 bg-primary/10 rounded-lg border border-primary/20">
+                        <div>
+                          <Label className="text-sm font-medium">পুশ নোটিফিকেশন পাঠান</Label>
+                          <p className="text-xs text-muted-foreground mt-0.5">
+                            পাবলিশ হলে সব সাবস্ক্রাইবারকে নোটিফিকেশন পাঠাবে
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setSendPushOnPublish(!sendPushOnPublish)}
+                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                            sendPushOnPublish ? 'bg-primary' : 'bg-muted'
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                              sendPushOnPublish ? 'translate-x-6' : 'translate-x-1'
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </AccordionContent>
               </AccordionItem>
