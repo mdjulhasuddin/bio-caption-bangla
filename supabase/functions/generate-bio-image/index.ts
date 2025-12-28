@@ -394,31 +394,44 @@ serve(async (req) => {
     if (!aiSettings.isEnabled) {
       console.log("AI is disabled - trying fallback image templates...");
       
-      // Use resolved names (not labels)
-      const moodQuery = moodName || "professional";
-      const platformQuery = platformName || "facebook";
-      
-      console.log(`Looking for templates: platform="${platformQuery}", mood="${moodQuery}"`);
-      
-      // Get ALL templates matching platform AND mood
-      const { data: matchingTemplates } = await supabase
-        .from("fallback_image_templates")
-        .select("*")
-        .eq("platform", platformQuery)
-        .eq("mood", moodQuery)
-        .eq("is_active", true);
-      
       let selectedTemplate: FallbackTemplate | null = null;
       let useRandomColor = false;
       
-      if (matchingTemplates && matchingTemplates.length > 0) {
-        // Pick a random template from matching ones
-        const randomIndex = Math.floor(Math.random() * matchingTemplates.length);
-        selectedTemplate = matchingTemplates[randomIndex] as FallbackTemplate;
-        console.log(`Found ${matchingTemplates.length} templates for ${platformQuery}/${moodQuery}, selected index ${randomIndex}`);
-      } else {
-        console.log(`No templates found for ${platformQuery}/${moodQuery} - will use random color`);
-        useRandomColor = true;
+      // If platform and mood are selected, try to find matching templates
+      if (platformName && moodName) {
+        console.log(`Looking for templates: platform="${platformName}", mood="${moodName}"`);
+        
+        const { data: matchingTemplates } = await supabase
+          .from("fallback_image_templates")
+          .select("*")
+          .eq("platform", platformName)
+          .eq("mood", moodName)
+          .eq("is_active", true);
+        
+        if (matchingTemplates && matchingTemplates.length > 0) {
+          const randomIndex = Math.floor(Math.random() * matchingTemplates.length);
+          selectedTemplate = matchingTemplates[randomIndex] as FallbackTemplate;
+          console.log(`Found ${matchingTemplates.length} templates for ${platformName}/${moodName}, selected index ${randomIndex}`);
+        }
+      }
+      
+      // If no match or no platform/mood selected, get random template from all active templates
+      if (!selectedTemplate) {
+        console.log("No specific match - getting random template from all active templates");
+        
+        const { data: allTemplates } = await supabase
+          .from("fallback_image_templates")
+          .select("*")
+          .eq("is_active", true);
+        
+        if (allTemplates && allTemplates.length > 0) {
+          const randomIndex = Math.floor(Math.random() * allTemplates.length);
+          selectedTemplate = allTemplates[randomIndex] as FallbackTemplate;
+          console.log(`Using random template from ${allTemplates.length} total, selected index ${randomIndex}`);
+        } else {
+          console.log("No templates found - will use random color");
+          useRandomColor = true;
+        }
       }
       
       // Generate image with template or random color
