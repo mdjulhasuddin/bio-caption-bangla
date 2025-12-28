@@ -51,19 +51,25 @@ export async function loadOpentypeFont(fontUrl: string): Promise<opentype.Font |
 }
 
 /**
- * Check if a font supports Bengali Unicode characters
+ * Check if a font supports Bengali Unicode characters.
+ *
+ * NOTE: Some Bengali fonts may miss a few glyphs; we use a coverage-based check
+ * instead of a strict all-or-nothing list.
  */
 export function supportsBengali(font: opentype.Font): boolean {
-  // Check for common Bengali characters
-  const bengaliChars = ["ক", "খ", "গ", "বা", "ং", "ল", "া"];
-  for (const char of bengaliChars) {
-    const glyph = font.charToGlyph(char);
-    // If glyph index is 0 (.notdef), the character is not supported
-    if (!glyph || glyph.index === 0) {
-      return false;
-    }
+  try {
+    const sample = "বাংলাকখগচজটডঢণতদনপফবমযরলশসহংঃঁািুেো্";
+    const glyphs = font.stringToGlyphs(sample);
+    if (!glyphs || glyphs.length === 0) return false;
+
+    const supported = glyphs.filter((g) => g && g.index !== 0).length;
+    const coverage = supported / glyphs.length;
+
+    // Require strong coverage; ANSI/non-Unicode fonts will fail hard here.
+    return coverage >= 0.85 && supported >= 10;
+  } catch {
+    return false;
   }
-  return true;
 }
 
 /**
