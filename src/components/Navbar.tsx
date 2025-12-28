@@ -46,14 +46,14 @@ const Navbar = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
             <Link to="/" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
               হোম
             </Link>
+            <Link to="/blog" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
+              ব্লগ পোস্ট
+            </Link>
             <Link to="/image-generator" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
               ইমেজ তৈরি
             </Link>
-            <Link to="/blog" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
-              ব্লগ পোস্ট 
-            </Link>
             <Link to="/statuses" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
-              স্ট্যাটাস
+              জনপ্রিয় স্ট্যাটাস
             </Link>
             <Link to="/about" className="text-foreground/80 hover:text-primary transition-smooth font-medium">
               আমাদের সম্পর্কে
@@ -99,14 +99,14 @@ const Navbar = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
               <Link to="/" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
                 হোম
               </Link>
+              <Link to="/blog" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
+                ব্লগ পোস্ট
+              </Link>
               <Link to="/image-generator" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
                 ইমেজ তৈরি
               </Link>
-              <Link to="/blog" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
-                ব্লগ
-              </Link>
               <Link to="/statuses" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
-                স্ট্যাটাস
+                জনপ্রিয় স্ট্যাটাস
               </Link>
               <Link to="/about" className="px-4 py-2 rounded-lg text-foreground/80 hover:text-primary hover:bg-secondary transition-smooth font-medium" onClick={() => setIsOpen(false)}>
                 আমাদের সম্পর্কে
