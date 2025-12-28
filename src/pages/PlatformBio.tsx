@@ -334,21 +334,29 @@ const PlatformBio = () => {
     // Select a random custom font if available
     const randomFont = getRandomFont(customFonts);
     let fontFamily = '"Kalpurush"';
+    let customFontName = "";
     
     if (randomFont) {
       try {
-        await loadCustomFont(randomFont);
-        fontFamily = getFontFamily(randomFont);
-        console.log("Using custom font:", randomFont.name);
+        const loadedFont = await loadCustomFont(randomFont);
+        if (loadedFont) {
+          customFontName = `CustomFont-${randomFont.id}`;
+          fontFamily = `"${customFontName}", "Kalpurush"`;
+          console.log("Using custom font:", randomFont.name, "Font family:", customFontName);
+          
+          // Wait for the custom font to be fully loaded and ready
+          await document.fonts.load(`700 ${fontSize}px "${customFontName}"`);
+        }
       } catch (error) {
         console.error("Failed to load custom font, using default:", error);
       }
     }
 
-    // Ensure fallback font is loaded
+    // Ensure all fonts are ready before drawing
     if (document.fonts?.load) {
       await document.fonts.load(`700 ${fontSize}px "Kalpurush"`);
       await document.fonts.load('600 30px "Kalpurush"');
+      // Wait for all fonts to be completely ready
       await document.fonts.ready;
     }
 
