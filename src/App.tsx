@@ -8,6 +8,7 @@ import { ThemeProvider } from "next-themes";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
+import PushAlertScript from "./components/PushAlertScript";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
@@ -44,6 +45,7 @@ const App = () => (
             <BrowserRouter>
               <ScrollToTop />
               <BackToTop />
+              <PushAlertScript />
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/bio/:platformId" element={<PlatformBio />} />
