@@ -35,7 +35,13 @@ export function getRandomFont(fonts: CustomFont[] | undefined): CustomFont | nul
 // Function to load a font dynamically
 export async function loadCustomFont(font: CustomFont): Promise<FontFace | null> {
   try {
-    const fontFace = new FontFace(`CustomFont-${font.id}`, `url(${font.font_file_url})`);
+    // Most uploaded Bengali TTFs are single-weight; treat them as regular (400)
+    // so Canvas font matching doesn't fall back to the default font.
+    const fontFace = new FontFace(
+      `CustomFont-${font.id}`,
+      `url(${font.font_file_url})`,
+      { weight: "400", style: "normal" }
+    );
     await fontFace.load();
     document.fonts.add(fontFace);
     return fontFace;

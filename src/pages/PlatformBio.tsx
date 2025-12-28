@@ -335,7 +335,7 @@ const PlatformBio = () => {
     const randomFont = getRandomFont(customFonts);
     let fontFamily = '"Kalpurush"';
     let customFontName = "";
-    
+
     if (randomFont) {
       try {
         const loadedFont = await loadCustomFont(randomFont);
@@ -343,9 +343,9 @@ const PlatformBio = () => {
           customFontName = `CustomFont-${randomFont.id}`;
           fontFamily = `"${customFontName}", "Kalpurush"`;
           console.log("Using custom font:", randomFont.name, "Font family:", customFontName);
-          
-          // Wait for the custom font to be fully loaded and ready
-          await document.fonts.load(`700 ${fontSize}px "${customFontName}"`);
+
+          // IMPORTANT: Use weight 400 to match the loaded single-weight TTFs
+          await document.fonts.load(`400 ${fontSize}px "${customFontName}"`);
         }
       } catch (error) {
         console.error("Failed to load custom font, using default:", error);
@@ -354,8 +354,8 @@ const PlatformBio = () => {
 
     // Ensure all fonts are ready before drawing
     if (document.fonts?.load) {
-      await document.fonts.load(`700 ${fontSize}px "Kalpurush"`);
-      await document.fonts.load('600 30px "Kalpurush"');
+      await document.fonts.load(`400 ${fontSize}px "Kalpurush"`);
+      await document.fonts.load('400 30px "Kalpurush"');
       // Wait for all fonts to be completely ready
       await document.fonts.ready;
     }
@@ -406,7 +406,8 @@ const PlatformBio = () => {
     };
 
     const baseLines = normalizeText(text).split("\n");
-    const font = `700 ${fontSize}px ${fontFamily}`;
+    // IMPORTANT: use weight 400 so it matches uploaded single-weight TTFs
+    const font = `400 ${fontSize}px ${fontFamily}`;
     const lines: string[] = [];
     
     for (const ln of baseLines) {
