@@ -144,7 +144,8 @@ export function measureMixedText(
 }
 
 /**
- * Word-wrap text to fit within maxWidth (supports emoji)
+ * Word-wrap text to fit within maxWidth (supports emoji and Bengali)
+ * Improved algorithm to prevent gaps and breaking
  */
 export function wrapText(
   font: opentype.Font,
@@ -162,29 +163,51 @@ export function wrapText(
       continue;
     }
 
-    const words = paragraph.split(/(\s+)/).filter(Boolean);
+    // Split by spaces but keep words together
+    const words = paragraph.split(/\s+/).filter(Boolean);
     let currentLine = "";
 
-    for (const word of words) {
-      const testLine = currentLine + word;
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
+      const testLine = currentLine ? currentLine + " " + word : word;
       
       // Use mixed measurement if ctx available, otherwise fall back to font-only
       const testWidth = ctx 
         ? measureMixedText(ctx, font, testLine, fontSize)
         : measureText(font, testLine, fontSize);
 
-      if (testWidth <= maxWidth || currentLine.trim() === "") {
+      if (testWidth <= maxWidth) {
         currentLine = testLine;
       } else {
-        if (currentLine.trim()) {
-          lines.push(currentLine.trimEnd());
+        // If current line has content, push it
+        if (currentLine) {
+          lines.push(currentLine);
+          currentLine = word;
+        } else {
+          // Word is too long by itself - try character-level breaking
+          let charLine = "";
+          for (const char of word) {
+            const charTest = charLine + char;
+            const charWidth = ctx 
+              ? measureMixedText(ctx, font, charTest, fontSize)
+              : measureText(font, charTest, fontSize);
+            
+            if (charWidth <= maxWidth) {
+              charLine = charTest;
+            } else {
+              if (charLine) {
+                lines.push(charLine);
+              }
+              charLine = char;
+            }
+          }
+          currentLine = charLine;
         }
-        currentLine = word.trimStart();
       }
     }
 
-    if (currentLine.trim()) {
-      lines.push(currentLine.trimEnd());
+    if (currentLine) {
+      lines.push(currentLine);
     }
   }
 

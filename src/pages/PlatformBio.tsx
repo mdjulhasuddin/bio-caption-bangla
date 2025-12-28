@@ -408,15 +408,18 @@ const PlatformBio = () => {
     const maxWidth = size - paddingX * 2;
     const normalizedText = text.replace(/\r\n/g, "\n").trim();
 
-    // ===== AUTO-CALCULATE OPTIMAL FONT SIZE =====
-    // Base calculations on text length and line count
+    // ===== AUTO-CALCULATE OPTIMAL FONT SIZE WITH ADAPTIVE FITTING =====
     const textLength = normalizedText.length;
     const lineCount = normalizedText.split("\n").length;
     
-    // Calculate optimal font size based on content
+    // Available height for text (with padding)
+    const paddingY = 100;
+    const availableHeight = size - paddingY * 2;
+    
+    // Start with initial font size based on text length
     let fontSize: number;
     if (textLength <= 50) {
-      fontSize = 72; // Very short text - large font
+      fontSize = 72;
     } else if (textLength <= 100) {
       fontSize = 64;
     } else if (textLength <= 150) {
@@ -428,43 +431,46 @@ const PlatformBio = () => {
     } else if (textLength <= 400) {
       fontSize = 40;
     } else {
-      fontSize = 36; // Long text - smaller font
+      fontSize = 36;
     }
     
     // Adjust for multi-line content
     if (lineCount > 5) {
-      fontSize = Math.max(36, fontSize - 6);
+      fontSize = Math.max(32, fontSize - 8);
     } else if (lineCount > 3) {
-      fontSize = Math.max(38, fontSize - 4);
+      fontSize = Math.max(34, fontSize - 4);
     }
     
     // Auto line spacing based on font size
-    const lineSpacing = fontSize >= 56 ? 1.4 : fontSize >= 44 ? 1.35 : 1.3;
-    const lineHeightPx = Math.round(fontSize * lineSpacing);
-
+    const getLineSpacing = (fs: number) => fs >= 56 ? 1.4 : fs >= 44 ? 1.35 : 1.3;
+    
+    // ===== ADAPTIVE FONT SIZE - reduce if text doesn't fit =====
     if (selectedOpentypeFont) {
-      // ===== OPENTYPE.JS RENDERING (100% RELIABLE) =====
-      const totalHeight = calculateTextHeight(
-        selectedOpentypeFont,
-        normalizedText,
-        fontSize,
-        maxWidth,
-        lineHeightPx
-      );
+      let lineSpacing = getLineSpacing(fontSize);
+      let lineHeightPx = Math.round(fontSize * lineSpacing);
+      let wrappedLines = wrapText(selectedOpentypeFont, normalizedText, fontSize, maxWidth, ctx);
+      let totalHeight = wrappedLines.length * lineHeightPx;
+      
+      // Reduce font size until text fits within available height
+      while (totalHeight > availableHeight && fontSize > 28) {
+        fontSize -= 2;
+        lineSpacing = getLineSpacing(fontSize);
+        lineHeightPx = Math.round(fontSize * lineSpacing);
+        wrappedLines = wrapText(selectedOpentypeFont, normalizedText, fontSize, maxWidth, ctx);
+        totalHeight = wrappedLines.length * lineHeightPx;
+      }
 
       // Calculate startY based on position
       let startY: number;
       if (textPosition === "top") {
-        startY = 100 + fontSize;
+        startY = paddingY + fontSize;
       } else if (textPosition === "bottom") {
-        startY = size - 100 - totalHeight + fontSize;
+        startY = size - paddingY - totalHeight + fontSize;
       } else {
         startY = size / 2 - totalHeight / 2 + fontSize;
       }
 
       // Draw text using opentype.js glyph paths
-      const wrappedLines = wrapText(selectedOpentypeFont, normalizedText, fontSize, maxWidth);
-      
       for (let i = 0; i < wrappedLines.length; i++) {
         const line = wrappedLines[i];
         if (!line) continue;
@@ -478,7 +484,7 @@ const PlatformBio = () => {
           fontSize,
           fillColor: theme.textColor,
           strokeColor: theme.strokeColor,
-          strokeWidth: Math.max(3, Math.round(fontSize / 16)),
+          strokeWidth: Math.max(2, Math.round(fontSize / 20)),
           textAlign: "center",
         });
       }
@@ -491,45 +497,68 @@ const PlatformBio = () => {
       }
 
       const fontFamily = '"Kalpurush"';
-      const font = `400 ${fontSize}px ${fontFamily}`;
+      let font = `400 ${fontSize}px ${fontFamily}`;
 
-      const wrapLine = (line: string) => {
-        ctx.font = font;
-        const words = line.split(/(\s+)/).filter(Boolean);
+      const wrapLine = (line: string, currentFont: string) => {
+        ctx.font = currentFont;
+        const words = line.split(/\s+/).filter(Boolean);
         const out: string[] = [];
         let current = "";
 
         for (const w of words) {
-          const next = current + w;
-          if (ctx.measureText(next).width <= maxWidth || current.trim() === "") {
-            current = next;
+          const testLine = current ? current + " " + w : w;
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            current = testLine;
           } else {
-            out.push(current.trimEnd());
-            current = w.trimStart();
+            if (current) {
+              out.push(current);
+            }
+            current = w;
           }
         }
-        if (current.trim()) out.push(current.trimEnd());
+        if (current) out.push(current);
         return out;
       };
 
       const baseLines = normalizedText.split("\n");
-      const lines: string[] = [];
+      let lines: string[] = [];
 
       for (const ln of baseLines) {
         if (ln.trim() === "") {
           lines.push("");
           continue;
         }
-        lines.push(...wrapLine(ln));
+        lines.push(...wrapLine(ln, font));
       }
 
-      const totalTextH = lines.length * lineHeightPx;
+      // Calculate line height and check if fits
+      let lineSpacing = getLineSpacing(fontSize);
+      let lineHeightPx = Math.round(fontSize * lineSpacing);
+      let totalTextH = lines.length * lineHeightPx;
+
+      // Adaptive sizing for fallback as well
+      while (totalTextH > availableHeight && fontSize > 28) {
+        fontSize -= 2;
+        font = `400 ${fontSize}px ${fontFamily}`;
+        lineSpacing = getLineSpacing(fontSize);
+        lineHeightPx = Math.round(fontSize * lineSpacing);
+        
+        lines = [];
+        for (const ln of baseLines) {
+          if (ln.trim() === "") {
+            lines.push("");
+            continue;
+          }
+          lines.push(...wrapLine(ln, font));
+        }
+        totalTextH = lines.length * lineHeightPx;
+      }
 
       let startY: number;
       if (textPosition === "top") {
-        startY = 100 + lineHeightPx / 2;
+        startY = paddingY + lineHeightPx / 2;
       } else if (textPosition === "bottom") {
-        startY = size - 100 - totalTextH + lineHeightPx / 2;
+        startY = size - paddingY - totalTextH + lineHeightPx / 2;
       } else {
         startY = size / 2 - totalTextH / 2 + lineHeightPx / 2;
       }
@@ -538,7 +567,7 @@ const PlatformBio = () => {
       ctx.textBaseline = "middle";
       ctx.fillStyle = theme.textColor;
       ctx.strokeStyle = theme.strokeColor;
-      ctx.lineWidth = Math.max(3, Math.round(fontSize / 16));
+      ctx.lineWidth = Math.max(2, Math.round(fontSize / 20));
       ctx.font = font;
 
       lines.forEach((ln, i) => {
