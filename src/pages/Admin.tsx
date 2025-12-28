@@ -32,6 +32,7 @@ import { PlatformMoodManager } from "@/components/admin/PlatformMoodManager";
 import StatOffsetManager from "@/components/admin/StatOffsetManager";
 import GeneralSettings from "@/components/admin/GeneralSettings";
 import FooterSettings from "@/components/admin/FooterSettings";
+import NewsletterManager from "@/components/admin/NewsletterManager";
 import {
   Dialog,
   DialogContent,
@@ -586,6 +587,14 @@ const Admin = () => {
           {/* Footer Settings */}
           <div className="grid md:grid-cols-1 gap-6 mb-8">
             <FooterSettings />
+          </div>
+
+          {/* Newsletter Management */}
+          <div className="bg-card rounded-xl border border-border p-6 mb-8">
+            <h3 className="text-lg font-bold text-foreground font-bengali mb-4 flex items-center gap-2">
+              📧 নিউজলেটার সাবস্ক্রাইবার
+            </h3>
+            <NewsletterManager />
           </div>
 
           {/* Stat Offset Management */}
