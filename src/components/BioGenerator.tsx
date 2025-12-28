@@ -77,7 +77,7 @@ const BioGenerator = () => {
           const animationDuration = 2; // seconds
           const sequentialDelay = index * animationDuration;
           
-          return <Link key={platform.id} to={`/bio/${platform.name.toLowerCase()}`} className="group relative flex flex-col items-center justify-center p-4 rounded-xl border border-border bg-card hover:bg-secondary/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-2 animate-stagger overflow-hidden" style={{
+          return <Link key={platform.id} to={`/bio/${platform.name.toLowerCase()}`} className="group relative flex flex-col items-center justify-center p-4 rounded-xl border-2 border-transparent bg-card hover:bg-secondary/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-2 animate-stagger overflow-hidden before:absolute before:inset-0 before:rounded-xl before:p-[2px] before:bg-gradient-to-r before:from-green-400 before:via-emerald-500 before:to-green-400 before:bg-[length:200%_100%] before:animate-border-flow before:-z-10" style={{
             animationDelay: `${index * 50 + 200}ms`
           }}>
                   {/* Sequential Shimmer Effect - Platform Color (lighter) */}
