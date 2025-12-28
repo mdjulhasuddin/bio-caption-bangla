@@ -30,12 +30,6 @@ interface FallbackTemplate {
   platform: string;
   mood: string;
   background_image_url: string;
-  text_color: string;
-  text_shadow: string;
-  font_family: string;
-  font_size: string;
-  text_position: string;
-  overlay_color: string;
 }
 
 // Helper function to fetch and convert image to base64
@@ -84,6 +78,14 @@ async function generateFallbackImage(template: FallbackTemplate, bioText: string
   const width = 1080;
   const height = 1080;
   
+  // Default styling values (since we removed them from template)
+  const textColor = "#FFFFFF";
+  const textShadow = "2px 2px 4px rgba(0,0,0,0.5)";
+  const fontFamily = "'Noto Sans Bengali', 'Hind Siliguri', Arial, sans-serif";
+  const fontSize = "36px";
+  const textPosition: string = "center";
+  const overlayColor = "rgba(0,0,0,0.3)";
+  
   // Escape special characters for SVG
   const escapeXml = (text: string) => {
     return text
@@ -120,7 +122,7 @@ async function generateFallbackImage(template: FallbackTemplate, bioText: string
   let textAnchor = 'middle';
   let textX = width / 2;
   
-  switch (template.text_position) {
+  switch (textPosition) {
     case 'top':
       textY = 150;
       break;
@@ -153,16 +155,16 @@ async function generateFallbackImage(template: FallbackTemplate, bioText: string
   }
   if (currentLine.trim()) lines.push(currentLine.trim());
 
-  const lineHeight = parseInt(template.font_size) * 1.4;
+  const lineHeight = parseInt(fontSize) * 1.4;
   const startY = textY - ((lines.length - 1) * lineHeight) / 2;
 
   const textElements = lines.map((line, i) => 
     `<text x="${textX}" y="${startY + i * lineHeight}" 
-      font-family="${template.font_family}" 
-      font-size="${template.font_size}" 
-      fill="${template.text_color}" 
+      font-family="${fontFamily}" 
+      font-size="${fontSize}" 
+      fill="${textColor}" 
       text-anchor="${textAnchor}"
-      style="filter: drop-shadow(${template.text_shadow});">
+      style="filter: drop-shadow(${textShadow});">
       ${escapeXml(line)}
     </text>`
   ).join('\n');
@@ -176,7 +178,7 @@ async function generateFallbackImage(template: FallbackTemplate, bioText: string
         </style>
       </defs>
       ${backgroundElement}
-      <rect width="${width}" height="${height}" fill="${template.overlay_color}"/>
+      <rect width="${width}" height="${height}" fill="${overlayColor}"/>
       ${textElements}
       <text x="20" y="${height - 20}" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)">
         biocaptionbangla.com
