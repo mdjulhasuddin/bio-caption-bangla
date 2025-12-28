@@ -771,10 +771,10 @@ const PlatformBio = () => {
                     key={mood.id}
                     onClick={() => setSelectedMood(mood.name)}
                     style={{ animationDelay: `${index * 50}ms` }}
-                    className={`group relative px-4 py-3 rounded-xl border-2 transition-all duration-300 flex flex-col items-center justify-center text-center gap-1.5 min-h-[80px] animate-fade-in ${
+                    className={`group relative px-4 py-3 rounded-xl border-2 transition-all duration-300 flex flex-col items-center justify-center text-center gap-1.5 min-h-[80px] animate-fade-in animate-border-glow ${
                       selectedMood === mood.name
-                        ? "border-primary bg-gradient-to-br from-primary/15 to-primary/5 text-primary shadow-lg shadow-primary/25 scale-[1.03]"
-                        : "border-border/50 bg-card/50 hover:border-primary/50 hover:bg-gradient-to-br hover:from-primary/10 hover:to-transparent hover:shadow-lg hover:shadow-primary/10 hover:scale-[1.05] hover:-translate-y-1"
+                        ? "border-primary bg-gradient-to-br from-primary/15 to-primary/5 text-primary shadow-lg shadow-primary/25 scale-[1.03] !border-primary"
+                        : "bg-card/50 hover:border-primary/50 hover:bg-gradient-to-br hover:from-primary/10 hover:to-transparent hover:shadow-lg hover:shadow-primary/10 hover:scale-[1.05] hover:-translate-y-1"
                     }`}
                   >
                     <span className={`text-2xl transition-all duration-300 ${
