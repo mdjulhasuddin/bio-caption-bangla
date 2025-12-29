@@ -176,12 +176,15 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
         {/* Newsletter Section */}
         <div className="border-b border-border/50">
           <div className="container mx-auto px-3 sm:px-4 py-10 sm:py-12 md:py-16">
-            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary via-primary/90 to-accent shadow-2xl">
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl" style={{
+              background: 'linear-gradient(135deg, hsl(168, 65%, 32%) 0%, hsl(175, 60%, 28%) 40%, hsl(158, 55%, 35%) 70%, hsl(145, 50%, 38%) 100%)'
+            }}>
               {/* Decorative Background Elements */}
               <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-0 right-0 w-48 sm:w-64 md:w-80 h-48 sm:h-64 md:h-80 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-                <div className="absolute bottom-0 left-0 w-40 sm:w-52 md:w-64 h-40 sm:h-52 md:h-64 bg-accent/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
-                <div className="absolute top-1/2 left-1/2 w-60 sm:w-80 md:w-96 h-60 sm:h-80 md:h-96 bg-primary-foreground/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+                <div className="absolute top-0 right-0 w-48 sm:w-64 md:w-80 h-48 sm:h-64 md:h-80 bg-emerald-400/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
+                <div className="absolute bottom-0 left-0 w-40 sm:w-52 md:w-64 h-40 sm:h-52 md:h-64 bg-teal-300/25 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
+                <div className="absolute top-1/2 left-1/2 w-60 sm:w-80 md:w-96 h-60 sm:h-80 md:h-96 bg-white/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+                <div className="absolute bottom-0 right-1/4 w-32 sm:w-48 h-32 sm:h-48 bg-cyan-400/15 rounded-full blur-2xl" />
               </div>
               
               {/* Grid Pattern Overlay */}
