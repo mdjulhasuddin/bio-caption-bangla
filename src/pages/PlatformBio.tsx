@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -59,8 +59,9 @@ const PlatformBio = () => {
   const [imageGenerationEnabled, setImageGenerationEnabled] = useState(false);
   const [remainingImages, setRemainingImages] = useState<number | null>(null);
   const [isSavingImage, setIsSavingImage] = useState(false);
-
-  // Image customization options
+  
+  // Ref for scrolling to bio result
+  const bioResultRef = useRef<HTMLDivElement>(null);
   const [textPosition, setTextPosition] = useState<"center" | "top" | "bottom">("center");
   const [selectedTheme, setSelectedTheme] = useState<"dark" | "neon" | "pastel" | "minimal" | "gemini-ai">("neon");
 
@@ -179,6 +180,16 @@ const PlatformBio = () => {
         return;
       }
       setGeneratedBio(data.bio || "");
+      
+      // Auto scroll to bio result after a short delay to ensure DOM is updated
+      setTimeout(() => {
+        if (bioResultRef.current) {
+          bioResultRef.current.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center' 
+          });
+        }
+      }, 100);
 
       // Show appropriate message based on whether it's a fallback or AI-generated
       if (data.isFallback) {
@@ -765,7 +776,7 @@ const PlatformBio = () => {
             </Button>
 
             {/* Generated Bio */}
-            {generatedBio && <div className="mt-8 animate-fade-in">
+            {generatedBio && <div ref={bioResultRef} className="mt-8 animate-fade-in">
                 {/* Bio Result Card */}
                 <div className="relative overflow-hidden rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-card via-card to-primary/5">
                   {/* Decorative Elements */}
