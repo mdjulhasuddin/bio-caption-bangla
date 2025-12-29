@@ -97,9 +97,9 @@ const TableOfContents = ({ content }: TableOfContentsProps) => {
 
   const minLevel = Math.min(...tocItems.map(item => item.level));
 
-  // Uniform font size for all items - larger for better readability
+  // Match content font size (1.125rem = 18px base)
   const getTextSizeClass = () => {
-    return 'text-base sm:text-lg lg:text-xl';
+    return 'text-lg sm:text-xl lg:text-2xl';
   };
 
   // Color themes for different heading levels
