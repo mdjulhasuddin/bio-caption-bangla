@@ -212,15 +212,21 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
                   {/* Subscribe Form */}
                   <div className="w-full max-w-md lg:max-w-lg">
                     <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full">
-                      <div className="relative flex-1">
-                        <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 text-primary-foreground/50" />
+                      <div className="relative flex-1 group">
+                        {/* Radiation/Glow Effect */}
+                        <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-16 sm:h-16">
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-300/40 to-emerald-200/60 rounded-full blur-xl animate-pulse" />
+                          <div className="absolute inset-1 bg-gradient-to-r from-transparent via-cyan-300/30 to-white/40 rounded-full blur-lg animate-pulse" style={{ animationDelay: '0.5s' }} />
+                          <div className="absolute inset-2 bg-white/30 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }} />
+                        </div>
+                        <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 text-primary-foreground/50 z-10" />
                         <Input 
                           type="email" 
                           placeholder="আপনার ইমেইল দিন" 
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           disabled={subscribing || subscribed}
-                          className="pl-10 sm:pl-12 h-12 sm:h-14 bg-white/15 backdrop-blur-sm border-white/25 text-primary-foreground placeholder:text-primary-foreground/50 rounded-xl text-sm sm:text-base font-bengali focus:bg-white/20 focus:border-white/40 transition-all w-full"
+                          className="pl-10 sm:pl-12 pr-12 sm:pr-16 h-12 sm:h-14 bg-white/15 backdrop-blur-sm border-white/25 text-primary-foreground placeholder:text-primary-foreground/50 rounded-xl text-sm sm:text-base font-bengali focus:bg-white/20 focus:border-white/40 transition-all w-full relative z-10"
                         />
                       </div>
                       <Button 
