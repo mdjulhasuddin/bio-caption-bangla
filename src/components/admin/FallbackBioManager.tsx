@@ -285,42 +285,43 @@ const FallbackBioManager = () => {
   const totalBios = stats.reduce((sum, s) => sum + s.count, 0);
 
   return (
-    <div className="bg-card rounded-xl border border-border p-6">
-      <div className="flex items-center justify-between mb-6">
+    <div className="bg-card rounded-xl border border-border p-4 sm:p-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
             <MessageSquare className="w-5 h-5 text-primary" />
           </div>
-          <div>
-            <h3 className="font-semibold text-foreground">ফলব্যাক বায়ো ম্যানেজার</h3>
-            <p className="text-sm text-muted-foreground">মোট {totalBios}টি বায়ো</p>
+          <div className="min-w-0">
+            <h3 className="font-semibold text-foreground text-sm sm:text-base">ফলব্যাক বায়ো ম্যানেজার</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground">মোট {totalBios}টি বায়ো</p>
           </div>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => setIsBulkDialogOpen(true)}>
-            <Sparkles className="w-4 h-4 mr-1" />
+        <div className="flex gap-2 w-full sm:w-auto">
+          <Button variant="outline" size="sm" onClick={() => setIsBulkDialogOpen(true)} className="flex-1 sm:flex-none text-xs sm:text-sm">
+            <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
             বাল্ক জেনারেট
           </Button>
-          <Button variant="hero" size="sm" onClick={() => handleOpenDialog()}>
-            <Plus className="w-4 h-4 mr-1" />
+          <Button variant="hero" size="sm" onClick={() => handleOpenDialog()} className="flex-1 sm:flex-none text-xs sm:text-sm">
+            <Plus className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
             নতুন বায়ো
           </Button>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-        <div className="relative">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div className="relative sm:col-span-2 lg:col-span-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             placeholder="বায়ো খুঁজুন..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9"
+            className="pl-9 text-sm"
           />
         </div>
         <Select value={filterPlatform} onValueChange={setFilterPlatform}>
-          <SelectTrigger>
+          <SelectTrigger className="text-sm">
             <SelectValue placeholder="প্ল্যাটফর্ম" />
           </SelectTrigger>
           <SelectContent>
@@ -331,7 +332,7 @@ const FallbackBioManager = () => {
           </SelectContent>
         </Select>
         <Select value={filterTopic} onValueChange={setFilterTopic}>
-          <SelectTrigger>
+          <SelectTrigger className="text-sm">
             <SelectValue placeholder="টপিক" />
           </SelectTrigger>
           <SelectContent>
@@ -343,52 +344,81 @@ const FallbackBioManager = () => {
         </Select>
       </div>
 
-      {/* Bios Table */}
+      {/* Bios List */}
       {loading ? (
         <p className="text-muted-foreground text-center py-8">লোড হচ্ছে...</p>
       ) : filteredBios.length === 0 ? (
         <p className="text-muted-foreground text-center py-8">কোন বায়ো পাওয়া যায়নি</p>
       ) : (
-        <div className="overflow-x-auto max-h-[400px] overflow-y-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>প্ল্যাটফর্ম</TableHead>
-                <TableHead>টপিক</TableHead>
-                <TableHead className="max-w-xs">বায়ো</TableHead>
-                <TableHead className="text-right">অ্যাকশন</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredBios.map((bio) => (
-                <TableRow key={bio.id}>
-                  <TableCell>
-                    <Badge variant="secondary">{bio.platform}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant="outline">{bio.topic}</Badge>
-                  </TableCell>
-                  <TableCell className="max-w-xs truncate">{bio.content}</TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
-                      <Button variant="ghost" size="sm" onClick={() => handleOpenDialog(bio)}>
-                        <Edit className="w-4 h-4" />
-                      </Button>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => handleDelete(bio.id)}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
+        <>
+          {/* Mobile: Card View */}
+          <div className="block lg:hidden space-y-3 max-h-[400px] overflow-y-auto">
+            {filteredBios.map((bio) => (
+              <div key={bio.id} className="p-3 border rounded-lg bg-card/50 space-y-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Badge variant="secondary" className="text-xs">{bio.platform}</Badge>
+                  <Badge variant="outline" className="text-xs">{bio.topic}</Badge>
+                </div>
+                <p className="text-sm text-foreground line-clamp-2">{bio.content}</p>
+                <div className="flex justify-end gap-1">
+                  <Button variant="ghost" size="sm" onClick={() => handleOpenDialog(bio)}>
+                    <Edit className="w-4 h-4" />
+                  </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="text-destructive hover:text-destructive"
+                    onClick={() => handleDelete(bio.id)}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: Table View */}
+          <div className="hidden lg:block overflow-x-auto max-h-[400px] overflow-y-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>প্ল্যাটফর্ম</TableHead>
+                  <TableHead>টপিক</TableHead>
+                  <TableHead className="max-w-xs">বায়ো</TableHead>
+                  <TableHead className="text-right">অ্যাকশন</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {filteredBios.map((bio) => (
+                  <TableRow key={bio.id}>
+                    <TableCell>
+                      <Badge variant="secondary">{bio.platform}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline">{bio.topic}</Badge>
+                    </TableCell>
+                    <TableCell className="max-w-xs truncate">{bio.content}</TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-1">
+                        <Button variant="ghost" size="sm" onClick={() => handleOpenDialog(bio)}>
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => handleDelete(bio.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
 
       {/* Add/Edit Dialog */}
@@ -400,9 +430,9 @@ const FallbackBioManager = () => {
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 pt-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <Label>প্ল্যাটফর্ম</Label>
+                <Label className="text-sm">প্ল্যাটফর্ম</Label>
                 <Select value={selectedPlatformId} onValueChange={(value) => {
                   setSelectedPlatformId(value);
                   setTopic(""); // Reset topic when platform changes
@@ -457,9 +487,9 @@ const FallbackBioManager = () => {
             <DialogTitle>AI দিয়ে বাল্ক বায়ো জেনারেট</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 pt-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <Label>প্ল্যাটফর্ম</Label>
+                <Label className="text-sm">প্ল্যাটফর্ম</Label>
                 <Select value={bulkPlatform} onValueChange={setBulkPlatform}>
                   <SelectTrigger>
                     <SelectValue placeholder="নির্বাচন করুন" />
