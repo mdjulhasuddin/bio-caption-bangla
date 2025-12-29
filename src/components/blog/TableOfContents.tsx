@@ -13,7 +13,13 @@ interface TableOfContentsProps {
 
 const TableOfContents = ({ content }: TableOfContentsProps) => {
   const [tocItems, setTocItems] = useState<TocItem[]>([]);
-  const [isExpanded, setIsExpanded] = useState(true);
+  // Default to collapsed on mobile (screen width < 640px)
+  const [isExpanded, setIsExpanded] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth >= 640;
+    }
+    return true;
+  });
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -275,13 +281,16 @@ const TableOfContents = ({ content }: TableOfContentsProps) => {
           )}
         </div>
         
-        {/* Footer hint when collapsed */}
+        {/* Footer hint when collapsed - clickable to expand */}
         {!isExpanded && (
-          <div className="mt-2 xs:mt-3 text-center">
-            <span className="text-[10px] xs:text-xs text-muted-foreground font-bengali animate-pulse">
+          <button 
+            onClick={() => setIsExpanded(true)}
+            className="mt-3 xs:mt-4 w-full py-2 text-center group/expand"
+          >
+            <span className="text-sm sm:text-base font-medium text-primary font-bengali group-hover/expand:underline transition-all duration-300">
               বিস্তারিত দেখতে ক্লিক করুন ↑
             </span>
-          </div>
+          </button>
         )}
       </div>
     </nav>
