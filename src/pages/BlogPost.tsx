@@ -249,20 +249,6 @@ const BlogPost = () => {
                 />
               </div>
 
-              {/* Tags Row - Only if tags exist */}
-              {tags.length > 0 && (
-                <div className="flex items-center gap-2 flex-wrap">
-                  {tags.map(tag => (
-                    <Badge 
-                      key={tag.id} 
-                      variant="outline" 
-                      className="text-xs px-2 py-0.5 sm:px-3 sm:py-1 hover:bg-primary/10 transition-colors cursor-pointer"
-                    >
-                      {tag.name}
-                    </Badge>
-                  ))}
-                </div>
-              )}
             </div>
           </header>
 
