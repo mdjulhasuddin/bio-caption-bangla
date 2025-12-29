@@ -212,54 +212,25 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
                   {/* Subscribe Form */}
                   <div className="w-full max-w-md lg:max-w-lg">
                     <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full">
-                      <div className="relative flex-1">
-                        {/* Animated Radiation/Glow Effect - Right Side */}
-                        <div className="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 w-20 h-20 sm:w-28 sm:h-28 z-0 pointer-events-none">
-                          {/* Outer glow ring - Golden */}
-                          <div 
-                            className="absolute inset-0 rounded-full opacity-70"
-                            style={{
-                              background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(251,191,36,0.7) 30%, rgba(245,158,11,0.5) 50%, transparent 70%)',
-                              animation: 'pulse 2s ease-in-out infinite'
-                            }}
-                          />
-                          {/* Middle glow ring - Amber */}
-                          <div 
-                            className="absolute inset-2 sm:inset-3 rounded-full opacity-80"
-                            style={{
-                              background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(252,211,77,0.8) 40%, transparent 70%)',
-                              animation: 'pulse 2s ease-in-out infinite 0.3s'
-                            }}
-                          />
-                          {/* Inner bright core - Yellow */}
-                          <div 
-                            className="absolute inset-4 sm:inset-6 rounded-full"
-                            style={{
-                              background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(254,240,138,0.9) 50%, transparent 80%)',
-                              animation: 'pulse 2s ease-in-out infinite 0.6s'
-                            }}
-                          />
-                          {/* Sparkle effect - Golden */}
-                          <div 
-                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full shadow-lg"
-                            style={{
-                              boxShadow: '0 0 20px 8px rgba(255,255,255,0.9), 0 0 40px 15px rgba(251,191,36,0.6), 0 0 60px 20px rgba(245,158,11,0.3)',
-                              animation: 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite'
-                            }}
-                          />
+                      <div className="relative flex-1 group">
+                        {/* Animated Mail Icon with Bounce */}
+                        <div className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20">
+                          <Mail className="w-4 sm:w-5 h-4 sm:h-5 text-white/80 group-focus-within:text-white transition-colors" />
                         </div>
                         
-                        {/* Email Icon */}
-                        <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 text-white/70 z-20" />
+                        {/* Sparkle Icon - Right Side */}
+                        <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 pointer-events-none">
+                          <Sparkles className="w-4 sm:w-5 h-4 sm:h-5 text-amber-300 animate-pulse" />
+                        </div>
                         
-                        {/* Input Field */}
+                        {/* Input Field with enhanced styling */}
                         <Input 
                           type="email" 
                           placeholder="আপনার ইমেইল দিন" 
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           disabled={subscribing || subscribed}
-                          className="pl-10 sm:pl-12 pr-14 sm:pr-20 h-12 sm:h-14 bg-white/20 backdrop-blur-md border-2 border-white/30 text-white placeholder:text-white/60 rounded-xl text-sm sm:text-base font-bengali focus:bg-white/25 focus:border-white/50 focus:ring-2 focus:ring-white/30 transition-all w-full relative z-10 shadow-lg"
+                          className="pl-10 sm:pl-12 pr-10 sm:pr-12 h-12 sm:h-14 bg-white/20 backdrop-blur-md border-2 border-white/30 text-white placeholder:text-white/60 rounded-xl text-sm sm:text-base font-bengali focus:bg-white/25 focus:border-white/50 focus:ring-2 focus:ring-white/30 transition-all w-full shadow-lg hover:bg-white/25 hover:border-white/40"
                         />
                       </div>
                       <Button 
