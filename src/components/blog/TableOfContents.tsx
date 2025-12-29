@@ -97,18 +97,9 @@ const TableOfContents = ({ content }: TableOfContentsProps) => {
 
   const minLevel = Math.min(...tocItems.map(item => item.level));
 
-  // Dynamic font size based on text length - larger for better readability
-  const getTextSizeClass = (text: string) => {
-    const length = text.length;
-    if (length <= 15) {
-      return 'text-base xs:text-lg sm:text-xl';
-    } else if (length <= 25) {
-      return 'text-sm xs:text-base sm:text-lg';
-    } else if (length <= 40) {
-      return 'text-sm xs:text-sm sm:text-base';
-    } else {
-      return 'text-xs xs:text-sm sm:text-base';
-    }
+  // Uniform font size for all items - larger for better readability
+  const getTextSizeClass = () => {
+    return 'text-base sm:text-lg lg:text-xl';
   };
 
   // Color themes for different heading levels
@@ -231,10 +222,10 @@ const TableOfContents = ({ content }: TableOfContentsProps) => {
                       {index + 1}
                     </div>
                     
-                    {/* Text content - dynamic size based on length */}
+                    {/* Text content - uniform size for all items */}
                     <span className={`
                       flex-1 min-w-0
-                      ${getTextSizeClass(item.text)}
+                      ${getTextSizeClass()}
                       font-medium leading-tight
                       truncate font-bengali
                       ${isActive ? 'text-primary' : 'text-foreground/80'}
