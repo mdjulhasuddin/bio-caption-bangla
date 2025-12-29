@@ -113,27 +113,29 @@ const RelatedPosts = ({ currentPostId, categoryId, tagIds }: RelatedPostsProps) 
   }
 
   return (
-    <section className="mt-16 pt-10 border-t border-border/50">
+    <section className="mt-10 sm:mt-12 lg:mt-16 pt-6 sm:pt-8 lg:pt-10 border-t border-border/50">
       {/* Beautiful Section Header */}
-      <div className="text-center mb-10">
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="h-[2px] w-10 bg-gradient-to-r from-transparent to-primary/60"></div>
-          <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-          <div className="h-[2px] w-10 bg-gradient-to-l from-transparent to-primary/60"></div>
+      <div className="text-center mb-6 sm:mb-8 lg:mb-10">
+        <div className="flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+          <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-primary/60"></div>
+          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-primary animate-pulse" />
+          <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-primary/60"></div>
         </div>
-        <h2 className="text-3xl md:text-4xl font-bold mb-3">
+        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-3">
           <span className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient bg-clip-text text-transparent">
             সম্পর্কিত পোস্ট
           </span>
         </h2>
-        <p className="text-muted-foreground">আরও পড়ুন একই বিষয়ে</p>
+        <p className="text-sm sm:text-base text-muted-foreground">আরও পড়ুন একই বিষয়ে</p>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      {/* Posts Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
         {posts.map((post) => (
           <Link
             key={post.id}
             to={`/blog/${post.slug}`}
-            className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-soft transition-all duration-300"
+            className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all duration-300"
           >
             {post.featured_image && (
               <div className="aspect-video overflow-hidden">
@@ -144,17 +146,17 @@ const RelatedPosts = ({ currentPostId, categoryId, tagIds }: RelatedPostsProps) 
                 />
               </div>
             )}
-            <div className="p-4">
-              <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2 font-bengali">
+            <div className="p-3 sm:p-4">
+              <h3 className="font-semibold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2 sm:mb-3 font-bengali">
                 {post.title}
               </h3>
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <div className="flex items-center justify-between text-xs sm:text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
+                  <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   {formatDate(post.published_at || post.created_at)}
                 </span>
-                <span className="flex items-center gap-1 text-primary group-hover:gap-2 transition-all">
-                  পড়ুন <ArrowRight className="w-3 h-3" />
+                <span className="flex items-center gap-1 text-primary group-hover:gap-2 transition-all font-medium">
+                  পড়ুন <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
               </div>
             </div>

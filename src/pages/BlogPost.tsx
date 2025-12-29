@@ -192,64 +192,90 @@ const BlogPost = () => {
       <ReadingProgress />
       <Navbar />
 
-      <main className="min-h-screen bg-background pt-20">
-        <article className="container mx-auto px-4 py-12 max-w-3xl">
+      <main className="min-h-screen bg-background pt-16 sm:pt-20">
+        <article className="container mx-auto px-3 sm:px-4 lg:px-6 py-6 sm:py-8 lg:py-12 max-w-4xl">
           {/* Back Button */}
-          <Link to="/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8">
-            <ArrowLeft className="w-4 h-4" />
-            সব পোস্ট দেখুন
+          <Link to="/blog" className="inline-flex items-center gap-2 text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors mb-4 sm:mb-6 lg:mb-8 group">
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>সব পোস্ট দেখুন</span>
           </Link>
 
           {/* Featured Image */}
-          {post.featured_image && <div className="mb-8 rounded-2xl overflow-hidden">
-              <img src={post.featured_image} alt={post.title} className="w-full h-auto object-cover" />
-            </div>}
+          {post.featured_image && (
+            <div className="mb-6 sm:mb-8 lg:mb-10 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg">
+              <img 
+                src={post.featured_image} 
+                alt={post.title} 
+                className="w-full h-auto object-cover aspect-video sm:aspect-[16/9] lg:aspect-[2/1]" 
+              />
+            </div>
+          )}
 
           {/* Post Header */}
-          <header className="mb-6 sm:mb-8">
+          <header className="mb-6 sm:mb-8 lg:mb-10">
             {/* Category */}
-            {category && <Badge variant="secondary" className="mb-3 sm:mb-4 text-xs sm:text-sm">
+            {category && (
+              <Badge variant="secondary" className="mb-3 sm:mb-4 text-xs sm:text-sm px-3 py-1">
                 {category.name}
-              </Badge>}
+              </Badge>
+            )}
 
-            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground font-bengali leading-snug sm:leading-tight mb-3 sm:mb-4 break-words">
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-foreground font-bengali leading-snug sm:leading-tight lg:leading-[1.2] mb-4 sm:mb-5 break-words">
               {post.title}
             </h1>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            {/* Meta Info */}
+            <div className="flex flex-col gap-3 sm:gap-4">
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4 text-xs sm:text-sm text-muted-foreground">
-                <span className="flex items-center gap-1 whitespace-nowrap">
-                  <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="flex items-center gap-1.5 bg-secondary/50 px-2.5 py-1 rounded-full">
+                  <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0 text-primary" />
                   <span className="truncate">{formatDate(post.published_at || post.created_at)}</span>
                 </span>
-                <span className="flex items-center gap-1 whitespace-nowrap">
-                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="flex items-center gap-1.5 bg-secondary/50 px-2.5 py-1 rounded-full">
+                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0 text-primary" />
                   <span>{estimateReadTime(post.content)} পড়া</span>
                 </span>
-                <span className="flex items-center gap-1 whitespace-nowrap">
-                  <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                <span className="flex items-center gap-1.5 bg-secondary/50 px-2.5 py-1 rounded-full">
+                  <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0 text-primary" />
                   <span>{formatViewCount(post.view_count || 0)} বার পড়া হয়েছে</span>
                 </span>
               </div>
-              <div className="flex-shrink-0">
-                <BookmarkButton postId={post.id} postTitle={post.title} postSlug={post.slug} postImage={post.featured_image} />
+              
+              {/* Bookmark Button */}
+              <div className="flex items-center justify-between">
+                <BookmarkButton 
+                  postId={post.id} 
+                  postTitle={post.title} 
+                  postSlug={post.slug} 
+                  postImage={post.featured_image} 
+                />
               </div>
             </div>
 
             {/* Tags */}
-            {tags.length > 0 && <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3 sm:mt-4">
-                <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground flex-shrink-0" />
-                {tags.map(tag => <Badge key={tag.id} variant="outline" className="text-xs sm:text-sm px-2 py-0.5 sm:px-2.5 sm:py-1">
+            {tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-4 sm:mt-5">
+                <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary flex-shrink-0" />
+                {tags.map(tag => (
+                  <Badge 
+                    key={tag.id} 
+                    variant="outline" 
+                    className="text-xs sm:text-sm px-2 py-0.5 sm:px-3 sm:py-1 hover:bg-primary/10 transition-colors cursor-pointer"
+                  >
                     {tag.name}
-                  </Badge>)}
-              </div>}
+                  </Badge>
+                ))}
+              </div>
+            )}
           </header>
 
           {/* Table of Contents */}
           {post.show_toc && <TableOfContents content={post.content} />}
 
           {/* Post Content */}
-          <StyledContent content={post.content} />
+          <div className="prose-container">
+            <StyledContent content={post.content} />
+          </div>
 
           {/* Post Reactions */}
           <PostReactions postId={post.id} />

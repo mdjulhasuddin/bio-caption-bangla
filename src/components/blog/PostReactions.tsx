@@ -170,28 +170,28 @@ const PostReactions = ({ postId }: PostReactionsProps) => {
   const totalReactions = counts.like + counts.love + counts.star;
 
   return (
-    <div className="my-8">
+    <div className="my-8 sm:my-10 lg:my-12 px-2 sm:px-0">
       {/* Section Header */}
-      <div className="text-center mb-6">
-        <div className="flex items-center justify-center gap-3 mb-3">
-          <div className="h-[2px] w-8 bg-gradient-to-r from-transparent to-primary/60"></div>
-          <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-          <div className="h-[2px] w-8 bg-gradient-to-l from-transparent to-primary/60"></div>
+      <div className="text-center mb-5 sm:mb-6 lg:mb-8">
+        <div className="flex items-center justify-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+          <div className="h-[2px] w-6 sm:w-8 bg-gradient-to-r from-transparent to-primary/60"></div>
+          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-primary animate-pulse" />
+          <div className="h-[2px] w-6 sm:w-8 bg-gradient-to-l from-transparent to-primary/60"></div>
         </div>
-        <h3 className="text-xl font-bold">
+        <h3 className="text-lg sm:text-xl lg:text-2xl font-bold">
           <span className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient bg-clip-text text-transparent">
             পোস্টটি কেমন লাগলো?
           </span>
         </h3>
         {totalReactions > 0 && (
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1 sm:mt-2">
             মোট {totalReactions} জন রিয়াক্ট করেছেন
           </p>
         )}
       </div>
 
       {/* Reaction Buttons */}
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         {reactions.map((reaction) => {
           const Icon = reaction.icon;
           const isActive = userReactions.has(reaction.type);
@@ -203,7 +203,7 @@ const PostReactions = ({ postId }: PostReactionsProps) => {
               key={reaction.type}
               onClick={() => handleReaction(reaction.type)}
               className={cn(
-                "group flex items-center gap-2 px-4 py-2.5 rounded-full border-2 transition-all duration-200",
+                "group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-2 sm:py-2.5 rounded-full border-2 transition-all duration-200 text-sm sm:text-base",
                 isActive
                   ? `${reaction.activeBg} ${reaction.activeColor}`
                   : "border-border/50 bg-secondary/30 text-muted-foreground hover:border-primary/30 hover:bg-primary/5",
@@ -212,15 +212,15 @@ const PostReactions = ({ postId }: PostReactionsProps) => {
             >
               <Icon 
                 className={cn(
-                  "w-5 h-5 transition-all duration-200",
+                  "w-4 h-4 sm:w-5 sm:h-5 transition-all duration-200",
                   isActive ? `${reaction.activeColor} fill-current` : "group-hover:text-primary",
                   isAnimating && "animate-bounce"
                 )} 
               />
-              <span className="text-sm font-medium">{reaction.label}</span>
+              <span className="font-medium hidden xs:inline sm:inline">{reaction.label}</span>
               {count > 0 && (
                 <span className={cn(
-                  "min-w-[24px] h-6 px-1.5 rounded-full text-xs font-bold flex items-center justify-center",
+                  "min-w-[20px] sm:min-w-[24px] h-5 sm:h-6 px-1 sm:px-1.5 rounded-full text-xs font-bold flex items-center justify-center",
                   isActive ? "bg-background/50" : "bg-muted"
                 )}>
                   {count}
