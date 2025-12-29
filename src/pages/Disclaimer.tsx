@@ -9,12 +9,12 @@ const Disclaimer = () => {
   return (
     <>
       <Helmet>
-        <title>দাবিত্যাগ | Bio Caption বাংলা</title>
+        <title>দাবিত্যাগ | Bio Caption Bangla</title>
         <meta 
           name="description" 
-          content="Bio Caption বাংলা-এর দাবিত্যাগ (Disclaimer)। আমাদের ওয়েবসাইট ব্যবহারের শর্তাবলী এবং সীমাবদ্ধতা সম্পর্কে জানুন। এই পৃষ্ঠাটি আইনি তথ্য প্রদান করে।" 
+          content="Bio Caption Bangla-এর দাবিত্যাগ (Disclaimer)। আমাদের ওয়েবসাইট ব্যবহারের শর্তাবলী এবং সীমাবদ্ধতা সম্পর্কে জানুন। এই পৃষ্ঠাটি আইনি তথ্য প্রদান করে।" 
         />
-        <meta name="keywords" content="দাবিত্যাগ, Disclaimer, Bio Caption বাংলা, শর্তাবলী, আইনি তথ্য" />
+        <meta name="keywords" content="দাবিত্যাগ, Disclaimer, Bio Caption Bangla, শর্তাবলী, আইনি তথ্য" />
         <link rel="canonical" href="https://biocaptionbangla.com/disclaimer" />
       </Helmet>
       
@@ -60,7 +60,7 @@ const Disclaimer = () => {
                 </div>
                 <div className="pl-16 space-y-4 text-muted-foreground font-bengali leading-relaxed">
                   <p>
-                    Bio Caption বাংলা (biocaptionbangla.com) ওয়েবসাইটে প্রদত্ত সকল তথ্য, বায়ো এবং ক্যাপশন কেবলমাত্র সাধারণ তথ্যমূলক উদ্দেশ্যে প্রদান করা হয়। 
+                    Bio Caption Bangla (biocaptionbangla.com) ওয়েবসাইটে প্রদত্ত সকল তথ্য, বায়ো এবং ক্যাপশন কেবলমাত্র সাধারণ তথ্যমূলক উদ্দেশ্যে প্রদান করা হয়।
                     আমরা এই ওয়েবসাইটে প্রকাশিত তথ্যের সম্পূর্ণতা, সঠিকতা, নির্ভরযোগ্যতা, উপযুক্ততা বা উপলব্ধতা সম্পর্কে কোনো প্রকার প্রতিনিধিত্ব বা ওয়ারেন্টি প্রদান করি না।
                   </p>
                   <p>
@@ -171,7 +171,7 @@ const Disclaimer = () => {
                 </div>
                 <div className="pl-16 space-y-4 text-muted-foreground font-bengali leading-relaxed">
                   <p>
-                    এই ওয়েবসাইটের সকল বিষয়বস্তু, ডিজাইন, লোগো এবং গ্রাফিক্স Bio Caption বাংলা-এর সম্পত্তি এবং কপিরাইট দ্বারা সুরক্ষিত। 
+                    এই ওয়েবসাইটের সকল বিষয়বস্তু, ডিজাইন, লোগো এবং গ্রাফিক্স Bio Caption Bangla-এর সম্পত্তি এবং কপিরাইট দ্বারা সুরক্ষিত। 
                     অনুমতি ছাড়া এই বিষয়বস্তুর পুনরুত্পাদন, বিতরণ বা পরিবর্তন নিষিদ্ধ।
                   </p>
                   <p>
@@ -192,7 +192,7 @@ const Disclaimer = () => {
                 </div>
                 <div className="pl-16 space-y-4 text-muted-foreground font-bengali leading-relaxed">
                   <p>
-                    প্রযোজ্য আইন দ্বারা অনুমোদিত সর্বোচ্চ পরিমাণে, Bio Caption বাংলা এবং এর মালিক, পরিচালক, কর্মচারী বা এজেন্টরা নিম্নলিখিতের জন্য দায়ী থাকবে না:
+                    প্রযোজ্য আইন দ্বারা অনুমোদিত সর্বোচ্চ পরিমাণে, Bio Caption Bangla এবং এর মালিক, পরিচালক, কর্মচারী বা এজেন্টরা নিম্নলিখিতের জন্য দায়ী থাকবে না:
                   </p>
                   <ul className="space-y-3">
                     <li className="flex items-start gap-3">

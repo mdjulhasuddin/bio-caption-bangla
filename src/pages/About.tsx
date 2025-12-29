@@ -7,10 +7,10 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>আমাদের সম্পর্কে | Bio Caption বাংলা</title>
+        <title>আমাদের সম্পর্কে | Bio Caption Bangla</title>
         <meta 
           name="description" 
-          content="Bio Caption বাংলা হলো বাংলাদেশের প্রথম AI-পাওয়ার্ড সোশ্যাল মিডিয়া বায়ো জেনারেটর। আমাদের লক্ষ্য ও মিশন জানুন।" 
+          content="Bio Caption Bangla হলো বাংলাদেশের প্রথম AI-পাওয়ার্ড সোশ্যাল মিডিয়া বায়ো জেনারেটর। আমাদের লক্ষ্য ও মিশন জানুন।" 
         />
       </Helmet>
       
@@ -26,7 +26,7 @@ const About = () => {
                 <span className="text-sm font-medium text-primary">আমাদের গল্প</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-bengali">
-                Bio Caption বাংলা
+                Bio Caption Bangla
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                 বাংলাদেশের প্রথম AI-পাওয়ার্ড সোশ্যাল মিডিয়া বায়ো জেনারেটর। 
@@ -73,7 +73,7 @@ const About = () => {
                 <h2 className="text-2xl font-bold text-foreground mb-6 font-bengali">আমাদের যাত্রা</h2>
                 <div className="prose prose-lg text-muted-foreground">
                   <p className="mb-4">
-                    Bio Caption বাংলা শুরু হয়েছিল একটি সাধারণ সমস্যা সমাধানের জন্য - বাংলায় সোশ্যাল মিডিয়া বায়ো লেখা।
+                    Bio Caption Bangla শুরু হয়েছিল একটি সাধারণ সমস্যা সমাধানের জন্য - বাংলায় সোশ্যাল মিডিয়া বায়ো লেখা।
                     অনেকেই ইংরেজিতে বায়ো লেখেন কারণ বাংলায় সুন্দর বায়ো লেখা কঠিন মনে হয়।
                   </p>
                   <p className="mb-4">

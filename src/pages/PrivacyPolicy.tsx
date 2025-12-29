@@ -9,12 +9,12 @@ const PrivacyPolicy = () => {
   return (
     <>
       <Helmet>
-        <title>গোপনীয়তা নীতি | Bio Caption বাংলা</title>
+        <title>গোপনীয়তা নীতি | Bio Caption Bangla</title>
         <meta 
           name="description" 
-          content="Bio Caption বাংলা-এর গোপনীয়তা নীতি। আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার এবং সুরক্ষিত রাখি তা জানুন। আপনার গোপনীয়তা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ।" 
+          content="Bio Caption Bangla-এর গোপনীয়তা নীতি। আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার এবং সুরক্ষিত রাখি তা জানুন। আপনার গোপনীয়তা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ।" 
         />
-        <meta name="keywords" content="গোপনীয়তা নীতি, Privacy Policy, Bio Caption বাংলা, ডেটা সুরক্ষা" />
+        <meta name="keywords" content="গোপনীয়তা নীতি, Privacy Policy, Bio Caption Bangla, ডেটা সুরক্ষা" />
         <link rel="canonical" href="https://biocaptionbangla.com/privacy-policy" />
       </Helmet>
       
@@ -57,7 +57,7 @@ const PrivacyPolicy = () => {
                   <div>
                     <h2 className="text-2xl font-bold mb-3 font-bengali text-foreground">ভূমিকা</h2>
                     <p className="text-muted-foreground font-bengali leading-relaxed">
-                      Bio Caption বাংলা (biocaptionbangla.com) আপনার গোপনীয়তাকে সম্মান করে এবং আপনার ব্যক্তিগত তথ্য সুরক্ষিত রাখতে প্রতিশ্রুতিবদ্ধ। 
+                      Bio Caption Bangla (biocaptionbangla.com) আপনার গোপনীয়তাকে সম্মান করে এবং আপনার ব্যক্তিগত তথ্য সুরক্ষিত রাখতে প্রতিশ্রুতিবদ্ধ।
                       এই গোপনীয়তা নীতিতে আমরা ব্যাখ্যা করছি যে, আমাদের ওয়েবসাইট ব্যবহার করার সময় আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার এবং সুরক্ষিত করি।
                     </p>
                   </div>

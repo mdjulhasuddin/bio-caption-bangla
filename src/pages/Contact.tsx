@@ -51,12 +51,12 @@ const Contact = () => {
   return (
     <>
       <Helmet>
-        <title>যোগাযোগ করুন | Bio Caption বাংলা</title>
+        <title>যোগাযোগ করুন | Bio Caption Bangla</title>
         <meta 
           name="description" 
-          content="Bio Caption বাংলা টিমের সাথে যোগাযোগ করুন। আমাদের ইমেইল: contact@biocaptionbangla.com। আপনার প্রশ্ন, মতামত বা পরামর্শ জানাতে আমাদের সাথে যোগাযোগ করুন।" 
+          content="Bio Caption Bangla টিমের সাথে যোগাযোগ করুন। আমাদের ইমেইল: contact@biocaptionbangla.com। আপনার প্রশ্ন, মতামত বা পরামর্শ জানাতে আমাদের সাথে যোগাযোগ করুন।" 
         />
-        <meta name="keywords" content="যোগাযোগ, Contact Bio Caption বাংলা, ইমেইল, সাপোর্ট" />
+        <meta name="keywords" content="যোগাযোগ, Contact Bio Caption Bangla, ইমেইল, সাপোর্ট" />
         <link rel="canonical" href="https://biocaptionbangla.com/contact" />
       </Helmet>
       
