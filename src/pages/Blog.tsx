@@ -187,7 +187,7 @@ const Blog = () => {
   const paginatedPosts = filteredPosts.slice((currentPage - 1) * postsPerPage, currentPage * postsPerPage);
   return <>
       <Helmet>
-        <title>ব্লগ | Bio Caption বাংলা - সোশ্যাল মিডিয়া টিপস</title>
+        <title>ব্লগ | Bio Caption Bangla - সোশ্যাল মিডিয়া টিপস</title>
         <meta name="description" content="সোশ্যাল মিডিয়া বায়ো লেখার টিপস, আইডিয়া এবং গাইড পড়ুন। Facebook, Instagram, TikTok সহ সব প্ল্যাটফর্মের জন্য।" />
       </Helmet>
       
