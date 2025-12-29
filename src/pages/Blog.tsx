@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Calendar, ArrowRight, FileText, Tag, FolderOpen, Search, X, ChevronLeft, ChevronRight, Bookmark, Loader2, Sparkles } from "lucide-react";
+import { Calendar, ArrowRight, FileText, Tag, FolderOpen, X, ChevronLeft, ChevronRight, Bookmark, Loader2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
@@ -150,8 +150,8 @@ const Blog = () => {
     if (selectedCategory && post.category_id !== selectedCategory) return false;
     if (selectedTag && !postTags[post.id]?.includes(selectedTag)) return false;
     // If not using full-text search but have a query, do client-side filtering
-    if (!isFullTextSearch && debouncedQuery) {
-      const query = debouncedQuery.toLowerCase();
+    if (!isFullTextSearch && searchQuery && !debouncedQuery) {
+      const query = searchQuery.toLowerCase();
       const matchesTitle = post.title.toLowerCase().includes(query);
       const matchesContent = post.content.toLowerCase().includes(query);
       const matchesExcerpt = post.excerpt?.toLowerCase().includes(query);
@@ -226,7 +226,7 @@ const Blog = () => {
             <div className="mb-8 space-y-4">
             {/* Search */}
               <div className="relative max-w-lg mx-auto">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                
                 <Input type="text" placeholder="পোস্ট খুঁজুন... (শিরোনাম, বিষয়বস্তু, ট্যাগ)" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="pl-12 pr-12 py-6 text-base rounded-xl border-2 focus:border-primary transition-colors" />
                 {searching ? <Loader2 className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary animate-spin" /> : searchQuery ? <button onClick={() => {
                 setSearchQuery("");
