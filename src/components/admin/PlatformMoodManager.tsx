@@ -377,17 +377,17 @@ export function PlatformMoodManager() {
           প্ল্যাটফর্ম অনুযায়ী মুড/টাইপ যোগ, এডিট ও ডিলিট করুন
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-4 sm:p-6">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-4">
-            <TabsTrigger value="platforms">প্ল্যাটফর্ম ({platforms?.length || 0})</TabsTrigger>
-            <TabsTrigger value="moods">মুড/টাইপ</TabsTrigger>
+          <TabsList className="mb-4 w-full sm:w-auto grid grid-cols-2 sm:flex">
+            <TabsTrigger value="platforms" className="text-xs sm:text-sm">প্ল্যাটফর্ম ({platforms?.length || 0})</TabsTrigger>
+            <TabsTrigger value="moods" className="text-xs sm:text-sm">মুড/টাইপ</TabsTrigger>
           </TabsList>
 
           {/* Platforms Tab */}
           <TabsContent value="platforms">
             <div className="flex justify-end mb-4">
-              <Button onClick={() => openPlatformDialog()}>
+              <Button onClick={() => openPlatformDialog()} size="sm" className="w-full sm:w-auto">
                 <Plus className="h-4 w-4 mr-2" />
                 নতুন প্ল্যাটফর্ম
               </Button>
@@ -400,46 +400,46 @@ export function PlatformMoodManager() {
                 {platforms?.map((platform, index) => (
                   <div
                     key={platform.id}
-                    className={`flex items-center justify-between p-3 rounded-lg border ${
+                    className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border gap-3 ${
                       !platform.is_active ? "opacity-50 bg-muted" : "bg-card"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 sm:gap-3">
                       {/* Reorder buttons */}
                       <div className="flex flex-col gap-0.5">
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6"
+                          className="h-5 w-5 sm:h-6 sm:w-6"
                           disabled={index === 0}
                           onClick={() => reorderPlatformMutation.mutate({ id: platform.id, direction: "up" })}
                         >
-                          <ChevronUp className="h-4 w-4" />
+                          <ChevronUp className="h-3 w-3 sm:h-4 sm:w-4" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6"
+                          className="h-5 w-5 sm:h-6 sm:w-6"
                           disabled={index === platforms.length - 1}
                           onClick={() => reorderPlatformMutation.mutate({ id: platform.id, direction: "down" })}
                         >
-                          <ChevronDown className="h-4 w-4" />
+                          <ChevronDown className="h-3 w-3 sm:h-4 sm:w-4" />
                         </Button>
                       </div>
                       {platform.icon && (
                         <img 
                           src={platform.icon} 
                           alt={platform.name} 
-                          className="w-8 h-8 object-contain rounded"
+                          className="w-6 h-6 sm:w-8 sm:h-8 object-contain rounded"
                         />
                       )}
-                      <div>
-                        <p className="font-medium">{platform.label}</p>
-                        <p className="text-sm text-muted-foreground">{platform.name}</p>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-medium text-sm sm:text-base truncate">{platform.label}</p>
+                        <p className="text-xs sm:text-sm text-muted-foreground truncate">{platform.name}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge variant={platform.is_active ? "default" : "secondary"}>
+                    <div className="flex items-center gap-1 sm:gap-2 justify-end flex-wrap">
+                      <Badge variant={platform.is_active ? "default" : "secondary"} className="text-xs">
                         {platform.is_active ? "সক্রিয়" : "নিষ্ক্রিয়"}
                       </Badge>
                       <Switch
@@ -448,13 +448,13 @@ export function PlatformMoodManager() {
                           togglePlatformMutation.mutate({ id: platform.id, is_active: checked })
                         }
                       />
-                      <Button variant="ghost" size="icon" onClick={() => openPlatformDialog(platform)}>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openPlatformDialog(platform)}>
                         <Edit className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="text-destructive hover:text-destructive"
+                        className="h-8 w-8 text-destructive hover:text-destructive"
                         onClick={() => {
                           if (confirm("এই প্ল্যাটফর্ম এবং এর সমস্ত মুড মুছে যাবে। আপনি কি নিশ্চিত?")) {
                             deletePlatformMutation.mutate(platform.id);
@@ -507,40 +507,40 @@ export function PlatformMoodManager() {
                 {moods?.map((mood, index) => (
                   <div
                     key={mood.id}
-                    className={`flex items-center justify-between p-3 rounded-lg border ${
+                    className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border gap-3 ${
                       !mood.is_active ? "opacity-50 bg-muted" : "bg-card"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 sm:gap-3">
                       {/* Reorder buttons */}
                       <div className="flex flex-col gap-0.5">
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6"
+                          className="h-5 w-5 sm:h-6 sm:w-6"
                           disabled={index === 0}
                           onClick={() => reorderMoodMutation.mutate({ id: mood.id, direction: "up" })}
                         >
-                          <ChevronUp className="h-4 w-4" />
+                          <ChevronUp className="h-3 w-3 sm:h-4 sm:w-4" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6"
+                          className="h-5 w-5 sm:h-6 sm:w-6"
                           disabled={index === moods.length - 1}
                           onClick={() => reorderMoodMutation.mutate({ id: mood.id, direction: "down" })}
                         >
-                          <ChevronDown className="h-4 w-4" />
+                          <ChevronDown className="h-3 w-3 sm:h-4 sm:w-4" />
                         </Button>
                       </div>
-                      <span className="text-xl">{mood.emoji || "✨"}</span>
-                      <div>
-                        <p className="font-medium">{mood.label}</p>
-                        <p className="text-sm text-muted-foreground">{mood.name}</p>
+                      <span className="text-lg sm:text-xl">{mood.emoji || "✨"}</span>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-medium text-sm sm:text-base truncate">{mood.label}</p>
+                        <p className="text-xs sm:text-sm text-muted-foreground truncate">{mood.name}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge variant={mood.is_active ? "default" : "secondary"}>
+                    <div className="flex items-center gap-1 sm:gap-2 justify-end flex-wrap">
+                      <Badge variant={mood.is_active ? "default" : "secondary"} className="text-xs">
                         {mood.is_active ? "সক্রিয়" : "নিষ্ক্রিয়"}
                       </Badge>
                       <Switch
@@ -549,13 +549,13 @@ export function PlatformMoodManager() {
                           toggleMoodMutation.mutate({ id: mood.id, is_active: checked })
                         }
                       />
-                      <Button variant="ghost" size="icon" onClick={() => openMoodDialog(mood)}>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openMoodDialog(mood)}>
                         <Edit className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="text-destructive hover:text-destructive"
+                        className="h-8 w-8 text-destructive hover:text-destructive"
                         onClick={() => {
                           if (confirm("আপনি কি এই মুড/টাইপ মুছে ফেলতে চান?")) {
                             deleteMoodMutation.mutate(mood.id);
