@@ -150,8 +150,8 @@ const Blog = () => {
     if (selectedCategory && post.category_id !== selectedCategory) return false;
     if (selectedTag && !postTags[post.id]?.includes(selectedTag)) return false;
     // If not using full-text search but have a query, do client-side filtering
-    if (!isFullTextSearch && searchQuery && !debouncedQuery) {
-      const query = searchQuery.toLowerCase();
+    if (!isFullTextSearch && debouncedQuery) {
+      const query = debouncedQuery.toLowerCase();
       const matchesTitle = post.title.toLowerCase().includes(query);
       const matchesContent = post.content.toLowerCase().includes(query);
       const matchesExcerpt = post.excerpt?.toLowerCase().includes(query);
