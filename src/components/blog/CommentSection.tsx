@@ -264,65 +264,65 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
   const totalComments = comments.reduce((acc, comment) => acc + 1 + (comment.replies?.length || 0), 0);
 
   return (
-    <section className="mt-16 pt-10 border-t border-border/50">
+    <section className="mt-10 sm:mt-12 lg:mt-16 pt-6 sm:pt-8 lg:pt-10 border-t border-border/50">
       {/* Beautiful Section Header */}
-      <div className="text-center mb-10">
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="h-[2px] w-10 bg-gradient-to-r from-transparent to-primary/60"></div>
-          <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-          <div className="h-[2px] w-10 bg-gradient-to-l from-transparent to-primary/60"></div>
+      <div className="text-center mb-6 sm:mb-8 lg:mb-10">
+        <div className="flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+          <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-primary/60"></div>
+          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-primary animate-pulse" />
+          <div className="h-[2px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-primary/60"></div>
         </div>
-        <h2 className="text-3xl md:text-4xl font-bold mb-3">
+        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-3">
           <span className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient bg-clip-text text-transparent">
             মন্তব্য
           </span>
-          <span className="ml-3 text-2xl text-muted-foreground font-normal">({totalComments})</span>
+          <span className="ml-2 sm:ml-3 text-lg sm:text-xl lg:text-2xl text-muted-foreground font-normal">({totalComments})</span>
         </h2>
-        <p className="text-muted-foreground">আপনার মতামত জানান</p>
+        <p className="text-sm sm:text-base text-muted-foreground">আপনার মতামত জানান</p>
       </div>
 
       {/* Comment Form */}
-      <div className="bg-card rounded-xl border border-border p-6 mb-8">
-        <h3 className="text-lg font-semibold text-foreground mb-4 font-bengali">
+      <div className="bg-card rounded-xl border border-border p-4 sm:p-5 lg:p-6 mb-6 sm:mb-8">
+        <h3 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4 font-bengali">
           আপনার মন্তব্য লিখুন
         </h3>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid sm:grid-cols-2 gap-4">
+        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
-              <Label htmlFor="author-name">নাম *</Label>
+              <Label htmlFor="author-name" className="text-sm sm:text-base">নাম *</Label>
               <Input
                 id="author-name"
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 placeholder="আপনার নাম"
-                className="mt-1"
+                className="mt-1 text-sm sm:text-base h-9 sm:h-10"
                 required
               />
             </div>
             <div>
-              <Label htmlFor="author-email">ইমেইল (ঐচ্ছিক)</Label>
+              <Label htmlFor="author-email" className="text-sm sm:text-base">ইমেইল (ঐচ্ছিক)</Label>
               <Input
                 id="author-email"
                 type="email"
                 value={authorEmail}
                 onChange={(e) => setAuthorEmail(e.target.value)}
                 placeholder="আপনার ইমেইল"
-                className="mt-1"
+                className="mt-1 text-sm sm:text-base h-9 sm:h-10"
               />
             </div>
           </div>
           <div>
-            <Label htmlFor="comment-content">মন্তব্য *</Label>
+            <Label htmlFor="comment-content" className="text-sm sm:text-base">মন্তব্য *</Label>
             <Textarea
               id="comment-content"
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="আপনার মন্তব্য লিখুন..."
-              className="mt-1 min-h-[100px]"
+              className="mt-1 min-h-[80px] sm:min-h-[100px] text-sm sm:text-base"
               required
             />
           </div>
-          <Button type="submit" variant="hero" disabled={submitting}>
+          <Button type="submit" variant="hero" disabled={submitting} className="w-full sm:w-auto">
             <Send className="w-4 h-4" />
             {submitting ? "পাঠানো হচ্ছে..." : "মন্তব্য পাঠান"}
           </Button>
@@ -331,62 +331,62 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
 
       {/* Comments List */}
       {loading ? (
-        <p className="text-muted-foreground text-center py-8">লোড হচ্ছে...</p>
+        <p className="text-muted-foreground text-center py-6 sm:py-8">লোড হচ্ছে...</p>
       ) : comments.length === 0 ? (
-        <div className="text-center py-8 bg-secondary/30 rounded-xl">
-          <MessageCircle className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
-          <p className="text-muted-foreground">এখনও কোন মন্তব্য নেই</p>
-          <p className="text-sm text-muted-foreground mt-1">
+        <div className="text-center py-6 sm:py-8 bg-secondary/30 rounded-xl">
+          <MessageCircle className="w-10 h-10 sm:w-12 sm:h-12 text-muted-foreground mx-auto mb-2 sm:mb-3" />
+          <p className="text-sm sm:text-base text-muted-foreground">এখনও কোন মন্তব্য নেই</p>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             প্রথম মন্তব্যকারী হোন!
           </p>
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {comments.map((comment) => (
-            <div key={comment.id} className="space-y-3">
+            <div key={comment.id} className="space-y-2 sm:space-y-3">
               {/* Parent Comment */}
-              <div className="bg-secondary/30 rounded-xl p-5">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <User className="w-5 h-5 text-primary" />
+              <div className="bg-secondary/30 rounded-xl p-3 sm:p-4 lg:p-5">
+                <div className="flex items-start gap-2 sm:gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <User className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className="font-medium text-foreground">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                      <span className="font-medium text-sm sm:text-base text-foreground">
                         {comment.author_name}
                       </span>
-                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Calendar className="w-3 h-3" />
+                      <span className="flex items-center gap-1 text-[10px] sm:text-xs text-muted-foreground">
+                        <Calendar className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                         {formatDate(comment.created_at)}
                       </span>
                     </div>
-                    <p className="text-foreground/90 leading-relaxed mb-3">
+                    <p className="text-sm sm:text-base text-foreground/90 leading-relaxed mb-2 sm:mb-3">
                       {comment.content}
                     </p>
                     
                     {/* Action Buttons */}
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                       <button
                         onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
-                        className="flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 transition-colors"
+                        className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm text-primary hover:text-primary/80 transition-colors"
                       >
-                        <Reply className="w-4 h-4" />
+                        <Reply className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         উত্তর দিন
                       </button>
                       
                       {comment.replies && comment.replies.length > 0 && (
                         <button
                           onClick={() => toggleReplies(comment.id)}
-                          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                          className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
                         >
                           {expandedReplies.has(comment.id) ? (
                             <>
-                              <ChevronUp className="w-4 h-4" />
+                              <ChevronUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               উত্তর লুকান ({comment.replies.length})
                             </>
                           ) : (
                             <>
-                              <ChevronDown className="w-4 h-4" />
+                              <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               উত্তর দেখুন ({comment.replies.length})
                             </>
                           )}
@@ -398,17 +398,18 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
                 
                 {/* Reply Form */}
                 {replyingTo === comment.id && (
-                  <div className="mt-4 ml-12 p-4 bg-background/50 rounded-lg border border-border/50">
-                    <h4 className="text-sm font-medium text-foreground mb-3 flex items-center gap-2">
-                      <Reply className="w-4 h-4 text-primary" />
+                  <div className="mt-3 sm:mt-4 ml-0 sm:ml-10 lg:ml-12 p-3 sm:p-4 bg-background/50 rounded-lg border border-border/50">
+                    <h4 className="text-xs sm:text-sm font-medium text-foreground mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+                      <Reply className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
                       {comment.author_name} কে উত্তর দিন
                     </h4>
-                    <form onSubmit={(e) => handleReplySubmit(e, comment.id)} className="space-y-3">
+                    <form onSubmit={(e) => handleReplySubmit(e, comment.id)} className="space-y-2 sm:space-y-3">
                       <div>
                         <Input
                           value={replyAuthorName}
                           onChange={(e) => setReplyAuthorName(e.target.value)}
                           placeholder="আপনার নাম"
+                          className="text-sm sm:text-base h-9 sm:h-10"
                           required
                         />
                       </div>
@@ -417,12 +418,12 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
                           value={replyContent}
                           onChange={(e) => setReplyContent(e.target.value)}
                           placeholder="আপনার উত্তর লিখুন..."
-                          className="min-h-[80px]"
+                          className="min-h-[60px] sm:min-h-[80px] text-sm sm:text-base"
                           required
                         />
                       </div>
                       <div className="flex gap-2">
-                        <Button type="submit" size="sm" variant="hero" disabled={submitting}>
+                        <Button type="submit" size="sm" variant="hero" disabled={submitting} className="text-xs sm:text-sm">
                           <Send className="w-3 h-3" />
                           উত্তর পাঠান
                         </Button>
@@ -431,6 +432,7 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
                           size="sm" 
                           variant="outline" 
                           onClick={() => setReplyingTo(null)}
+                          className="text-xs sm:text-sm"
                         >
                           বাতিল
                         </Button>
@@ -442,24 +444,24 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
               
               {/* Replies */}
               {comment.replies && comment.replies.length > 0 && expandedReplies.has(comment.id) && (
-                <div className="ml-8 space-y-3">
+                <div className="ml-4 sm:ml-6 lg:ml-8 space-y-2 sm:space-y-3">
                   {comment.replies.map((reply) => (
-                    <div key={reply.id} className="bg-primary/5 rounded-xl p-4 border-l-4 border-primary/30">
-                      <div className="flex items-start gap-3">
-                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                          <User className="w-4 h-4 text-primary" />
+                    <div key={reply.id} className="bg-primary/5 rounded-xl p-3 sm:p-4 border-l-4 border-primary/30">
+                      <div className="flex items-start gap-2 sm:gap-3">
+                        <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                          <User className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span className="font-medium text-foreground text-sm">
+                          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
+                            <span className="font-medium text-foreground text-xs sm:text-sm">
                               {reply.author_name}
                             </span>
-                            <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                              <Calendar className="w-3 h-3" />
+                            <span className="flex items-center gap-1 text-[10px] sm:text-xs text-muted-foreground">
+                              <Calendar className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                               {formatDate(reply.created_at)}
                             </span>
                           </div>
-                          <p className="text-foreground/90 text-sm leading-relaxed">
+                          <p className="text-foreground/90 text-xs sm:text-sm leading-relaxed">
                             {reply.content}
                           </p>
                         </div>
