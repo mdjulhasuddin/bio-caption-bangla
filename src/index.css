@@ -684,10 +684,12 @@
   @apply relative overflow-hidden;
   margin: 24px 0;
   padding: 0;
-  border-radius: 16px;
+  border-radius: 20px;
   cursor: pointer;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid transparent;
+  border: 1px solid hsl(var(--border) / 0.5);
+  background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card)) 100%);
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.08);
 }
 
 /* Spacing between multiple blockquotes */
@@ -695,209 +697,241 @@
   margin-top: 24px;
 }
 
-/* Platform indicator strip */
+/* Platform indicator strip at top */
 .styled-blog-content blockquote::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 3px;
   z-index: 2;
 }
 
-/* Quote icon - top left */
-.styled-blog-content blockquote::after {
+/* Hover effects */
+.styled-blog-content blockquote:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.12);
+  border-color: hsl(var(--primary) / 0.3);
+}
+
+/* Inner content wrapper */
+.styled-blog-content blockquote p {
+  @apply relative text-lg md:text-xl leading-relaxed mb-0;
+  font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+  color: hsl(var(--foreground));
+  line-height: 1.9;
+  font-weight: 500;
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 24px 28px;
+  background: hsl(var(--muted) / 0.3);
+  border: 1px solid hsl(var(--border) / 0.5);
+  border-radius: 16px;
+  margin: 20px;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+}
+
+.styled-blog-content blockquote:hover p {
+  border-color: hsl(var(--primary) / 0.2);
+  background: hsl(var(--muted) / 0.4);
+}
+
+/* Quote icon - top left of content */
+.styled-blog-content blockquote p::before {
   content: '❝';
   position: absolute;
-  top: 16px;
-  left: 16px;
-  font-size: 2rem;
+  top: -16px;
+  left: -8px;
+  font-size: 2.5rem;
   line-height: 1;
-  opacity: 0.3;
+  opacity: 0.25;
   font-family: Georgia, serif;
   z-index: 1;
   transition: all 0.3s ease;
 }
 
-.styled-blog-content blockquote:hover::after {
-  opacity: 0.5;
+/* Quote icon - bottom right of content */
+.styled-blog-content blockquote p::after {
+  content: '❞';
+  position: absolute;
+  bottom: -16px;
+  right: -8px;
+  font-size: 2.5rem;
+  line-height: 1;
+  opacity: 0.25;
+  font-family: Georgia, serif;
+  z-index: 1;
+  transition: all 0.3s ease;
 }
 
-/* Color Theme 1 - Purple & Pink */
+.styled-blog-content blockquote:hover p::before,
+.styled-blog-content blockquote:hover p::after {
+  opacity: 0.4;
+}
+
+/* Color Theme 1 - Green & Teal (Primary) */
 .styled-blog-content blockquote:nth-of-type(6n+1) {
-  background: linear-gradient(135deg, 
-    hsl(280 70% 98%) 0%, 
-    hsl(300 60% 97%) 100%
+  background: linear-gradient(145deg, 
+    hsl(160 50% 98%) 0%, 
+    hsl(150 45% 97%) 100%
   );
-  border-color: hsl(280 60% 85% / 0.5);
+  border-color: hsl(160 40% 85% / 0.6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+1)::before {
-  background: linear-gradient(90deg, #9333ea, #ec4899, #8b5cf6);
+  background: linear-gradient(90deg, #059669, #10b981, #14b8a6);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+1)::after {
-  color: #9333ea;
+.styled-blog-content blockquote:nth-of-type(6n+1) p::before,
+.styled-blog-content blockquote:nth-of-type(6n+1) p::after {
+  color: #059669;
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+1):hover {
-  border-color: hsl(280 60% 70% / 0.5);
-  box-shadow: 0 20px 40px -10px rgba(147, 51, 234, 0.15);
+  border-color: hsl(160 50% 70% / 0.5);
+  box-shadow: 0 20px 50px -15px rgba(5, 150, 105, 0.2);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+1) .quote-copy-btn {
-  background: linear-gradient(135deg, #9333ea, #db2777);
+  background: linear-gradient(135deg, #059669, #10b981);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+1) .status-quote-icon {
-  color: #9333ea;
-}
-
-/* Color Theme 2 - Blue & Cyan */
+/* Color Theme 2 - Purple & Pink */
 .styled-blog-content blockquote:nth-of-type(6n+2) {
-  background: linear-gradient(135deg, 
-    hsl(210 80% 98%) 0%, 
-    hsl(190 70% 97%) 100%
+  background: linear-gradient(145deg, 
+    hsl(280 60% 98%) 0%, 
+    hsl(300 50% 97%) 100%
   );
-  border-color: hsl(210 60% 85% / 0.5);
+  border-color: hsl(280 50% 85% / 0.6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+2)::before {
-  background: linear-gradient(90deg, #0284c7, #22d3ee, #3b82f6);
+  background: linear-gradient(90deg, #9333ea, #c026d3, #a855f7);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+2)::after {
-  color: #0284c7;
+.styled-blog-content blockquote:nth-of-type(6n+2) p::before,
+.styled-blog-content blockquote:nth-of-type(6n+2) p::after {
+  color: #9333ea;
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+2):hover {
-  border-color: hsl(210 60% 70% / 0.5);
-  box-shadow: 0 20px 40px -10px rgba(2, 132, 199, 0.15);
+  border-color: hsl(280 50% 70% / 0.5);
+  box-shadow: 0 20px 50px -15px rgba(147, 51, 234, 0.2);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+2) .quote-copy-btn {
-  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  background: linear-gradient(135deg, #9333ea, #c026d3);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+2) .status-quote-icon {
-  color: #0284c7;
-}
-
-/* Color Theme 3 - Green & Teal */
+/* Color Theme 3 - Blue & Cyan */
 .styled-blog-content blockquote:nth-of-type(6n+3) {
-  background: linear-gradient(135deg, 
-    hsl(160 60% 97%) 0%, 
-    hsl(140 60% 96%) 100%
+  background: linear-gradient(145deg, 
+    hsl(210 70% 98%) 0%, 
+    hsl(200 60% 97%) 100%
   );
-  border-color: hsl(160 50% 80% / 0.5);
+  border-color: hsl(210 50% 85% / 0.6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+3)::before {
-  background: linear-gradient(90deg, #059669, #2dd4bf, #10b981);
+  background: linear-gradient(90deg, #0284c7, #0ea5e9, #06b6d4);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+3)::after {
-  color: #059669;
+.styled-blog-content blockquote:nth-of-type(6n+3) p::before,
+.styled-blog-content blockquote:nth-of-type(6n+3) p::after {
+  color: #0284c7;
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+3):hover {
-  border-color: hsl(160 50% 65% / 0.5);
-  box-shadow: 0 20px 40px -10px rgba(5, 150, 105, 0.15);
+  border-color: hsl(210 50% 70% / 0.5);
+  box-shadow: 0 20px 50px -15px rgba(2, 132, 199, 0.2);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+3) .quote-copy-btn {
-  background: linear-gradient(135deg, #059669, #14b8a6);
-}
-
-.styled-blog-content blockquote:nth-of-type(6n+3) .status-quote-icon {
-  color: #059669;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 
 /* Color Theme 4 - Orange & Amber */
 .styled-blog-content blockquote:nth-of-type(6n+4) {
-  background: linear-gradient(135deg, 
-    hsl(35 90% 97%) 0%, 
-    hsl(45 80% 96%) 100%
+  background: linear-gradient(145deg, 
+    hsl(35 80% 98%) 0%, 
+    hsl(40 70% 97%) 100%
   );
-  border-color: hsl(35 70% 80% / 0.5);
+  border-color: hsl(35 60% 85% / 0.6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+4)::before {
-  background: linear-gradient(90deg, #ea580c, #fbbf24, #f97316);
+  background: linear-gradient(90deg, #ea580c, #f97316, #f59e0b);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+4)::after {
+.styled-blog-content blockquote:nth-of-type(6n+4) p::before,
+.styled-blog-content blockquote:nth-of-type(6n+4) p::after {
   color: #ea580c;
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+4):hover {
-  border-color: hsl(35 70% 65% / 0.5);
-  box-shadow: 0 20px 40px -10px rgba(234, 88, 12, 0.15);
+  border-color: hsl(35 60% 70% / 0.5);
+  box-shadow: 0 20px 50px -15px rgba(234, 88, 12, 0.2);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+4) .quote-copy-btn {
-  background: linear-gradient(135deg, #ea580c, #f59e0b);
-}
-
-.styled-blog-content blockquote:nth-of-type(6n+4) .status-quote-icon {
-  color: #ea580c;
+  background: linear-gradient(135deg, #ea580c, #f97316);
 }
 
 /* Color Theme 5 - Rose & Red */
 .styled-blog-content blockquote:nth-of-type(6n+5) {
-  background: linear-gradient(135deg, 
-    hsl(350 80% 98%) 0%, 
-    hsl(340 70% 97%) 100%
+  background: linear-gradient(145deg, 
+    hsl(350 70% 98%) 0%, 
+    hsl(340 60% 97%) 100%
   );
-  border-color: hsl(350 60% 85% / 0.5);
+  border-color: hsl(350 50% 85% / 0.6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+5)::before {
-  background: linear-gradient(90deg, #e11d48, #fb7185, #dc2626);
+  background: linear-gradient(90deg, #e11d48, #f43f5e, #fb7185);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+5)::after {
+.styled-blog-content blockquote:nth-of-type(6n+5) p::before,
+.styled-blog-content blockquote:nth-of-type(6n+5) p::after {
   color: #e11d48;
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+5):hover {
-  border-color: hsl(350 60% 70% / 0.5);
-  box-shadow: 0 20px 40px -10px rgba(225, 29, 72, 0.15);
+  border-color: hsl(350 50% 70% / 0.5);
+  box-shadow: 0 20px 50px -15px rgba(225, 29, 72, 0.2);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+5) .quote-copy-btn {
   background: linear-gradient(135deg, #e11d48, #f43f5e);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+5) .status-quote-icon {
-  color: #e11d48;
-}
-
 /* Color Theme 6 - Indigo & Violet */
 .styled-blog-content blockquote:nth-of-type(6n+6),
 .styled-blog-content blockquote:nth-of-type(6n) {
-  background: linear-gradient(135deg, 
-    hsl(250 70% 98%) 0%, 
-    hsl(260 60% 97%) 100%
+  background: linear-gradient(145deg, 
+    hsl(250 60% 98%) 0%, 
+    hsl(260 50% 97%) 100%
   );
-  border-color: hsl(250 55% 85% / 0.5);
+  border-color: hsl(250 45% 85% / 0.6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+6)::before,
 .styled-blog-content blockquote:nth-of-type(6n)::before {
-  background: linear-gradient(90deg, #6366f1, #a78bfa, #4f46e5);
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+6)::after,
-.styled-blog-content blockquote:nth-of-type(6n)::after {
+.styled-blog-content blockquote:nth-of-type(6n+6) p::before,
+.styled-blog-content blockquote:nth-of-type(6n+6) p::after,
+.styled-blog-content blockquote:nth-of-type(6n) p::before,
+.styled-blog-content blockquote:nth-of-type(6n) p::after {
   color: #6366f1;
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+6):hover,
 .styled-blog-content blockquote:nth-of-type(6n):hover {
-  border-color: hsl(250 55% 70% / 0.5);
-  box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.15);
+  border-color: hsl(250 45% 70% / 0.5);
+  box-shadow: 0 20px 50px -15px rgba(99, 102, 241, 0.2);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+6) .quote-copy-btn,
@@ -905,66 +939,12 @@
   background: linear-gradient(135deg, #6366f1, #8b5cf6);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+6) .status-quote-icon,
-.styled-blog-content blockquote:nth-of-type(6n) .status-quote-icon {
-  color: #6366f1;
-}
-
-/* Common hover effect */
-.styled-blog-content blockquote:hover {
-  transform: translateY(-4px);
-}
-
-/* Inner content area - styled like status card */
-.styled-blog-content blockquote .status-content-area {
-  @apply relative rounded-xl p-5 m-5 mt-8;
-  background: hsl(var(--muted) / 0.3);
-  border: 1px solid hsl(var(--border) / 0.5);
-  transition: all 0.3s ease;
-}
-
-.styled-blog-content blockquote:hover .status-content-area {
-  border-color: hsl(var(--primary) / 0.2);
-}
-
-/* Quote icon in content area */
-.styled-blog-content blockquote .status-quote-icon {
-  @apply absolute w-8 h-8;
-  top: -12px;
-  left: -8px;
-  opacity: 0.3;
-  transition: all 0.3s ease;
-}
-
-.styled-blog-content blockquote:hover .status-quote-icon {
-  opacity: 0.5;
-}
-
-.styled-blog-content blockquote .status-quote-icon.bottom {
-  top: auto;
-  bottom: -12px;
-  left: auto;
-  right: -8px;
-  transform: rotate(180deg);
-}
-
-/* Quote text - simple and clean */
-.styled-blog-content blockquote p {
-  @apply text-lg md:text-xl leading-relaxed mb-0 relative z-10;
-  font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-  color: hsl(var(--foreground));
-  line-height: 1.9;
-  font-weight: 500;
-  padding: 24px;
-  white-space: pre-wrap;
-}
-
-/* Advanced Copy Button */
+/* Copy Button - Bottom Right */
 .styled-blog-content .quote-copy-btn {
   @apply absolute flex items-center gap-2 text-sm font-medium z-20;
-  bottom: 16px;
-  right: 16px;
-  padding: 10px 20px;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 22px;
   border-radius: 50px;
   font-family: 'Hind Siliguri', sans-serif;
   color: white;
@@ -999,70 +979,76 @@
   height: 16px;
 }
 
-/* Click to Copy Hint - center bottom */
+/* Click to Copy Hint */
 .styled-blog-content blockquote .copy-hint {
-  @apply absolute left-1/2 transform -translate-x-1/2 text-xs px-4 py-1.5 rounded-full;
-  bottom: 16px;
+  @apply absolute text-xs px-4 py-1.5 rounded-full;
+  bottom: 24px;
+  left: 24px;
   font-family: 'Hind Siliguri', sans-serif;
-  background: hsl(var(--muted));
+  background: hsl(var(--muted) / 0.8);
   color: hsl(var(--muted-foreground));
   transition: all 0.3s ease;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .styled-blog-content blockquote:hover .copy-hint {
   opacity: 1;
-  transform: translateX(-50%) translateY(-2px);
 }
 
 /* ===== Dark Mode Styles ===== */
+.dark .styled-blog-content blockquote {
+  background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--card)) 100%);
+  border-color: hsl(var(--border) / 0.5);
+}
+
 .dark .styled-blog-content blockquote:nth-of-type(6n+1) {
-  background: linear-gradient(135deg, hsl(280 40% 12%) 0%, hsl(300 35% 10%) 100%);
-  border-color: hsl(280 40% 25% / 0.5);
+  background: linear-gradient(145deg, hsl(160 30% 12%) 0%, hsl(150 25% 10%) 100%);
+  border-color: hsl(160 30% 20% / 0.6);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+2) {
-  background: linear-gradient(135deg, hsl(210 45% 12%) 0%, hsl(190 40% 10%) 100%);
-  border-color: hsl(210 40% 25% / 0.5);
+  background: linear-gradient(145deg, hsl(280 35% 12%) 0%, hsl(300 30% 10%) 100%);
+  border-color: hsl(280 35% 20% / 0.6);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+3) {
-  background: linear-gradient(135deg, hsl(160 35% 12%) 0%, hsl(140 30% 10%) 100%);
-  border-color: hsl(160 35% 25% / 0.5);
+  background: linear-gradient(145deg, hsl(210 40% 12%) 0%, hsl(200 35% 10%) 100%);
+  border-color: hsl(210 40% 20% / 0.6);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+4) {
-  background: linear-gradient(135deg, hsl(35 50% 12%) 0%, hsl(45 45% 10%) 100%);
-  border-color: hsl(35 45% 25% / 0.5);
+  background: linear-gradient(145deg, hsl(35 45% 12%) 0%, hsl(40 40% 10%) 100%);
+  border-color: hsl(35 45% 20% / 0.6);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+5) {
-  background: linear-gradient(135deg, hsl(350 45% 12%) 0%, hsl(340 40% 10%) 100%);
-  border-color: hsl(350 40% 25% / 0.5);
+  background: linear-gradient(145deg, hsl(350 40% 12%) 0%, hsl(340 35% 10%) 100%);
+  border-color: hsl(350 40% 20% / 0.6);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+6),
 .dark .styled-blog-content blockquote:nth-of-type(6n) {
-  background: linear-gradient(135deg, hsl(250 40% 12%) 0%, hsl(260 35% 10%) 100%);
-  border-color: hsl(250 35% 25% / 0.5);
+  background: linear-gradient(145deg, hsl(250 35% 12%) 0%, hsl(260 30% 10%) 100%);
+  border-color: hsl(250 35% 20% / 0.6);
 }
 
 .dark .styled-blog-content blockquote:hover {
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.4);
 }
 
 .dark .styled-blog-content blockquote p {
   color: hsl(var(--foreground));
+  background: hsl(var(--muted) / 0.2);
+  border-color: hsl(var(--border) / 0.3);
+}
+
+.dark .styled-blog-content blockquote:hover p {
+  background: hsl(var(--muted) / 0.3);
 }
 
 .dark .styled-blog-content blockquote .copy-hint {
-  background: hsl(var(--muted));
+  background: hsl(var(--muted) / 0.6);
   color: hsl(var(--muted-foreground));
-}
-
-.dark .styled-blog-content blockquote .status-content-area {
-  background: hsl(var(--muted) / 0.2);
-  border-color: hsl(var(--border) / 0.3);
 }
 
 /* Responsive adjustments */
