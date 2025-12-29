@@ -212,21 +212,54 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
                   {/* Subscribe Form */}
                   <div className="w-full max-w-md lg:max-w-lg">
                     <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full">
-                      <div className="relative flex-1 group">
-                        {/* Radiation/Glow Effect */}
-                        <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-16 sm:h-16">
-                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-emerald-300/40 to-emerald-200/60 rounded-full blur-xl animate-pulse" />
-                          <div className="absolute inset-1 bg-gradient-to-r from-transparent via-cyan-300/30 to-white/40 rounded-full blur-lg animate-pulse" style={{ animationDelay: '0.5s' }} />
-                          <div className="absolute inset-2 bg-white/30 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }} />
+                      <div className="relative flex-1">
+                        {/* Animated Radiation/Glow Effect - Right Side */}
+                        <div className="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 w-20 h-20 sm:w-28 sm:h-28 z-0 pointer-events-none">
+                          {/* Outer glow ring */}
+                          <div 
+                            className="absolute inset-0 rounded-full opacity-60"
+                            style={{
+                              background: 'radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(52,211,153,0.6) 30%, rgba(34,197,94,0.4) 50%, transparent 70%)',
+                              animation: 'pulse 2s ease-in-out infinite'
+                            }}
+                          />
+                          {/* Middle glow ring */}
+                          <div 
+                            className="absolute inset-2 sm:inset-3 rounded-full opacity-70"
+                            style={{
+                              background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(110,231,183,0.7) 40%, transparent 70%)',
+                              animation: 'pulse 2s ease-in-out infinite 0.3s'
+                            }}
+                          />
+                          {/* Inner bright core */}
+                          <div 
+                            className="absolute inset-4 sm:inset-6 rounded-full"
+                            style={{
+                              background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(167,243,208,0.8) 50%, transparent 80%)',
+                              animation: 'pulse 2s ease-in-out infinite 0.6s'
+                            }}
+                          />
+                          {/* Sparkle effect */}
+                          <div 
+                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full shadow-lg"
+                            style={{
+                              boxShadow: '0 0 20px 8px rgba(255,255,255,0.8), 0 0 40px 15px rgba(52,211,153,0.5)',
+                              animation: 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite'
+                            }}
+                          />
                         </div>
-                        <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 text-primary-foreground/50 z-10" />
+                        
+                        {/* Email Icon */}
+                        <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 text-white/70 z-20" />
+                        
+                        {/* Input Field */}
                         <Input 
                           type="email" 
                           placeholder="আপনার ইমেইল দিন" 
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           disabled={subscribing || subscribed}
-                          className="pl-10 sm:pl-12 pr-12 sm:pr-16 h-12 sm:h-14 bg-white/15 backdrop-blur-sm border-white/25 text-primary-foreground placeholder:text-primary-foreground/50 rounded-xl text-sm sm:text-base font-bengali focus:bg-white/20 focus:border-white/40 transition-all w-full relative z-10"
+                          className="pl-10 sm:pl-12 pr-14 sm:pr-20 h-12 sm:h-14 bg-white/20 backdrop-blur-md border-2 border-white/30 text-white placeholder:text-white/60 rounded-xl text-sm sm:text-base font-bengali focus:bg-white/25 focus:border-white/50 focus:ring-2 focus:ring-white/30 transition-all w-full relative z-10 shadow-lg"
                         />
                       </div>
                       <Button 
