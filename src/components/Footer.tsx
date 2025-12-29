@@ -215,35 +215,35 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
                       <div className="relative flex-1">
                         {/* Animated Radiation/Glow Effect - Right Side */}
                         <div className="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 w-20 h-20 sm:w-28 sm:h-28 z-0 pointer-events-none">
-                          {/* Outer glow ring */}
+                          {/* Outer glow ring - Golden */}
                           <div 
-                            className="absolute inset-0 rounded-full opacity-60"
+                            className="absolute inset-0 rounded-full opacity-70"
                             style={{
-                              background: 'radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(52,211,153,0.6) 30%, rgba(34,197,94,0.4) 50%, transparent 70%)',
+                              background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(251,191,36,0.7) 30%, rgba(245,158,11,0.5) 50%, transparent 70%)',
                               animation: 'pulse 2s ease-in-out infinite'
                             }}
                           />
-                          {/* Middle glow ring */}
+                          {/* Middle glow ring - Amber */}
                           <div 
-                            className="absolute inset-2 sm:inset-3 rounded-full opacity-70"
+                            className="absolute inset-2 sm:inset-3 rounded-full opacity-80"
                             style={{
-                              background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(110,231,183,0.7) 40%, transparent 70%)',
+                              background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(252,211,77,0.8) 40%, transparent 70%)',
                               animation: 'pulse 2s ease-in-out infinite 0.3s'
                             }}
                           />
-                          {/* Inner bright core */}
+                          {/* Inner bright core - Yellow */}
                           <div 
                             className="absolute inset-4 sm:inset-6 rounded-full"
                             style={{
-                              background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(167,243,208,0.8) 50%, transparent 80%)',
+                              background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(254,240,138,0.9) 50%, transparent 80%)',
                               animation: 'pulse 2s ease-in-out infinite 0.6s'
                             }}
                           />
-                          {/* Sparkle effect */}
+                          {/* Sparkle effect - Golden */}
                           <div 
                             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full shadow-lg"
                             style={{
-                              boxShadow: '0 0 20px 8px rgba(255,255,255,0.8), 0 0 40px 15px rgba(52,211,153,0.5)',
+                              boxShadow: '0 0 20px 8px rgba(255,255,255,0.9), 0 0 40px 15px rgba(251,191,36,0.6), 0 0 60px 20px rgba(245,158,11,0.3)',
                               animation: 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite'
                             }}
                           />
