@@ -603,93 +603,12 @@ const Admin = () => {
             </div>
           </div>
 
-          {/* General Settings */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <GeneralSettings />
-          </div>
-
-          {/* Footer Settings */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <FooterSettings />
-          </div>
-
-          {/* Newsletter Management */}
-          <div className="bg-card rounded-xl border border-border p-6 mb-8">
-            <h3 className="text-lg font-bold text-foreground font-bengali mb-4 flex items-center gap-2">
-              📧 নিউজলেটার সাবস্ক্রাইবার
-            </h3>
-            <NewsletterManager />
-          </div>
-
-          {/* Push Notification Manager */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <PushNotificationManager />
-          </div>
-
-          {/* Stat Offset Management */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <StatOffsetManager />
-          </div>
-
-          {/* Category, Tag & Comment Management */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <CategoryManager />
-            <TagManager />
-            <CommentManager />
-            <ReactionAnalytics />
-          </div>
-
-          {/* User Status Management */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <UserStatusManager />
-          </div>
-
-          {/* AI Provider Settings */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <AIProviderSettings />
-          </div>
-
-          {/* Image Generation Settings */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <ImageGenerationSettings />
-          </div>
-
-          {/* User Management */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <UserManagement />
-          </div>
-
-          {/* Data Backup & Restore */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <DataBackupRestore />
-          </div>
-
-          {/* Platform & Mood Management */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <PlatformMoodManager />
-          </div>
-
-          {/* Fallback Bio Management */}
-          <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <FallbackBioManager />
-            <FallbackAnalytics />
-          </div>
-
-          {/* Fallback Image Templates */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <FallbackImageManager />
-          </div>
-
-          {/* Font Manager */}
-          <div className="grid md:grid-cols-1 gap-6 mb-8">
-            <FontManager />
-          </div>
-
+          {/* ===== সবচেয়ে গুরুত্বপূর্ণ: পোস্ট ম্যানেজমেন্ট (উপরে) ===== */}
           {/* Posts Header */}
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-foreground font-bengali">সব পোস্ট</h2>
-            <Button variant="hero" onClick={() => handleOpenDialog()}>
-              <Plus className="w-5 h-5" />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
+            <h2 className="text-lg sm:text-xl font-bold text-foreground font-bengali">📝 সব পোস্ট</h2>
+            <Button variant="hero" size="sm" className="w-full sm:w-auto" onClick={() => handleOpenDialog()}>
+              <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
               নতুন পোস্ট
             </Button>
           </div>
@@ -698,7 +617,7 @@ const Admin = () => {
           {loadingPosts ? (
             <p className="text-muted-foreground text-center py-12">লোড হচ্ছে...</p>
           ) : posts.length === 0 ? (
-            <div className="text-center py-12 bg-card rounded-xl border border-border">
+            <div className="text-center py-12 bg-card rounded-xl border border-border mb-8">
               <FileText className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <p className="text-muted-foreground">কোন পোস্ট নেই</p>
               <Button
@@ -711,29 +630,78 @@ const Admin = () => {
               </Button>
             </div>
           ) : (
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
-              <div className="overflow-x-auto">
+            <div className="bg-card rounded-xl border border-border overflow-hidden mb-8">
+              {/* Mobile: Card View */}
+              <div className="block lg:hidden divide-y divide-border">
+                {posts.map((post) => {
+                  const category = categories.find(c => c.id === post.category_id);
+                  return (
+                    <div key={post.id} className="p-4 space-y-3">
+                      <div className="flex items-start gap-3">
+                        {post.featured_image && (
+                          <img 
+                            src={post.featured_image} 
+                            alt="" 
+                            className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
+                          />
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-foreground line-clamp-2 text-sm">{post.title}</p>
+                          <div className="flex items-center gap-2 mt-1 flex-wrap">
+                            {category && <Badge variant="secondary" className="text-xs">{category.name}</Badge>}
+                            <span
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
+                                post.status === "published"
+                                  ? "bg-green-500/10 text-green-600"
+                                  : "bg-yellow-500/10 text-yellow-600"
+                              }`}
+                            >
+                              {post.status === "published" ? "পাবলিশড" : "ড্রাফট"}
+                            </span>
+                            <div 
+                              className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                                (post.seo_score || 0) >= 80 
+                                  ? "bg-green-500/20 text-green-600" 
+                                  : (post.seo_score || 0) >= 50 
+                                  ? "bg-yellow-500/20 text-yellow-600" 
+                                  : "bg-red-500/20 text-red-600"
+                              }`}
+                            >
+                              {post.seo_score || 0}
+                            </div>
+                          </div>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {new Date(post.created_at).toLocaleDateString("bn-BD")}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-end gap-2">
+                        <Button size="sm" variant="ghost" onClick={() => window.open(`/blog/${post.slug}`, "_blank")}>
+                          <Eye className="w-4 h-4" />
+                        </Button>
+                        <Button size="sm" variant="ghost" onClick={() => handleOpenDialog(post)}>
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => handleDelete(post.id)}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              
+              {/* Desktop: Table View */}
+              <div className="hidden lg:block overflow-x-auto">
                 <table className="w-full">
                   <thead className="bg-secondary/50">
                     <tr>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">
-                        শিরোনাম
-                      </th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">
-                        ক্যাটাগরি
-                      </th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">
-                        SEO
-                      </th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">
-                        স্ট্যাটাস
-                      </th>
-                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">
-                        তারিখ
-                      </th>
-                      <th className="text-right px-6 py-4 text-sm font-medium text-foreground">
-                        অ্যাকশন
-                      </th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">শিরোনাম</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">ক্যাটাগরি</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">SEO</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">স্ট্যাটাস</th>
+                      <th className="text-left px-6 py-4 text-sm font-medium text-foreground">তারিখ</th>
+                      <th className="text-right px-6 py-4 text-sm font-medium text-foreground">অ্যাকশন</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -744,35 +712,25 @@ const Admin = () => {
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
                               {post.featured_image && (
-                                <img 
-                                  src={post.featured_image} 
-                                  alt="" 
-                                  className="w-10 h-10 rounded-lg object-cover"
-                                />
+                                <img src={post.featured_image} alt="" className="w-10 h-10 rounded-lg object-cover" />
                               )}
-                              <p className="font-medium text-foreground line-clamp-1">
-                                {post.title}
-                              </p>
+                              <p className="font-medium text-foreground line-clamp-1">{post.title}</p>
                             </div>
                           </td>
                           <td className="px-6 py-4">
-                            {category && (
-                              <Badge variant="secondary">{category.name}</Badge>
-                            )}
+                            {category && <Badge variant="secondary">{category.name}</Badge>}
                           </td>
                           <td className="px-6 py-4">
-                            <div className="flex items-center gap-2">
-                              <div 
-                                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
-                                  (post.seo_score || 0) >= 80 
-                                    ? "bg-green-500/20 text-green-600" 
-                                    : (post.seo_score || 0) >= 50 
-                                    ? "bg-yellow-500/20 text-yellow-600" 
-                                    : "bg-red-500/20 text-red-600"
-                                }`}
-                              >
-                                {post.seo_score || 0}
-                              </div>
+                            <div 
+                              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+                                (post.seo_score || 0) >= 80 
+                                  ? "bg-green-500/20 text-green-600" 
+                                  : (post.seo_score || 0) >= 50 
+                                  ? "bg-yellow-500/20 text-yellow-600" 
+                                  : "bg-red-500/20 text-red-600"
+                              }`}
+                            >
+                              {post.seo_score || 0}
                             </div>
                           </td>
                           <td className="px-6 py-4">
@@ -784,15 +742,9 @@ const Admin = () => {
                               }`}
                             >
                               {post.status === "published" ? (
-                                <>
-                                  <CheckCircle className="w-3 h-3" />
-                                  পাবলিশড
-                                </>
+                                <><CheckCircle className="w-3 h-3" /> পাবলিশড</>
                               ) : (
-                                <>
-                                  <Clock className="w-3 h-3" />
-                                  ড্রাফট
-                                </>
+                                <><Clock className="w-3 h-3" /> ড্রাফট</>
                               )}
                             </span>
                           </td>
@@ -801,28 +753,13 @@ const Admin = () => {
                           </td>
                           <td className="px-6 py-4">
                             <div className="flex items-center justify-end gap-2">
-                              {post.status === "published" && (
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => navigate(`/blog/${post.slug}`)}
-                                >
-                                  <Eye className="w-4 h-4" />
-                                </Button>
-                              )}
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => handleOpenDialog(post)}
-                              >
+                              <Button size="sm" variant="ghost" onClick={() => window.open(`/blog/${post.slug}`, "_blank")}>
+                                <Eye className="w-4 h-4" />
+                              </Button>
+                              <Button size="sm" variant="ghost" onClick={() => handleOpenDialog(post)}>
                                 <Edit className="w-4 h-4" />
                               </Button>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-destructive hover:text-destructive"
-                                onClick={() => handleDelete(post.id)}
-                              >
+                              <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => handleDelete(post.id)}>
                                 <Trash2 className="w-4 h-4" />
                               </Button>
                             </div>
@@ -835,6 +772,79 @@ const Admin = () => {
               </div>
             </div>
           )}
+
+          {/* ===== গুরুত্বপূর্ণ: ক্যাটাগরি, ট্যাগ, কমেন্ট ম্যানেজমেন্ট ===== */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+            <CategoryManager />
+            <TagManager />
+            <CommentManager />
+            <ReactionAnalytics />
+          </div>
+
+          {/* ===== প্ল্যাটফর্ম ও মুড ম্যানেজমেন্ট (প্রায়ই এডিট করতে হয়) ===== */}
+          <div className="mb-8">
+            <PlatformMoodManager />
+          </div>
+
+          {/* ===== ফলব্যাক বায়ো ম্যানেজমেন্ট (প্রায়ই কাস্টমাইজ করতে হয়) ===== */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-8">
+            <FallbackBioManager />
+            <FallbackAnalytics />
+          </div>
+
+          {/* ===== ইউজার স্ট্যাটাস ম্যানেজমেন্ট ===== */}
+          <div className="mb-8">
+            <UserStatusManager />
+          </div>
+
+          {/* ===== ফলব্যাক ইমেজ টেমপ্লেট ===== */}
+          <div className="mb-8">
+            <FallbackImageManager />
+          </div>
+
+          {/* ===== AI সেটিংস ===== */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-8">
+            <AIProviderSettings />
+            <ImageGenerationSettings />
+          </div>
+
+          {/* ===== ফন্ট ম্যানেজার ===== */}
+          <div className="mb-8">
+            <FontManager />
+          </div>
+
+          {/* ===== নোটিফিকেশন ও নিউজলেটার ===== */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-8">
+            <PushNotificationManager />
+            <div className="bg-card rounded-xl border border-border p-4 sm:p-6">
+              <h3 className="text-lg font-bold text-foreground font-bengali mb-4 flex items-center gap-2">
+                📧 নিউজলেটার সাবস্ক্রাইবার
+              </h3>
+              <NewsletterManager />
+            </div>
+          </div>
+
+          {/* ===== কম গুরুত্বপূর্ণ: সাধারণ সেটিংস ===== */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-8">
+            <GeneralSettings />
+            <FooterSettings />
+          </div>
+
+          {/* ===== স্ট্যাট অফসেট ম্যানেজমেন্ট ===== */}
+          <div className="mb-8">
+            <StatOffsetManager />
+          </div>
+
+          {/* ===== ইউজার ম্যানেজমেন্ট ===== */}
+          <div className="mb-8">
+            <UserManagement />
+          </div>
+
+          {/* ===== সবচেয়ে কম গুরুত্বপূর্ণ: ডাটা ব্যাকআপ (নিচে) ===== */}
+          <div className="mb-8">
+            <DataBackupRestore />
+          </div>
+
         </main>
       </div>
 
