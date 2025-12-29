@@ -225,7 +225,8 @@ const BlogPost = () => {
             </h1>
 
             {/* Meta Info */}
-            <div className="flex flex-col gap-3 sm:gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+              {/* Left Side - Date, Time, Views */}
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4 text-xs sm:text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5 bg-secondary/50 px-2.5 py-1 rounded-full">
                   <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0 text-primary" />
@@ -240,33 +241,30 @@ const BlogPost = () => {
                   <span>{formatViewCount(post.view_count || 0)} বার পড়া হয়েছে</span>
                 </span>
               </div>
-              
-              {/* Bookmark Button */}
-              <div className="flex items-center justify-between">
+
+              {/* Right Side - Bookmark & Tags (Mobile: Right aligned) */}
+              <div className="flex items-center gap-2 sm:gap-3 justify-end sm:justify-start flex-wrap">
                 <BookmarkButton 
                   postId={post.id} 
                   postTitle={post.title} 
                   postSlug={post.slug} 
                   postImage={post.featured_image} 
                 />
+                {tags.length > 0 && (
+                  <>
+                    {tags.map(tag => (
+                      <Badge 
+                        key={tag.id} 
+                        variant="outline" 
+                        className="text-xs px-2 py-0.5 sm:px-3 sm:py-1 hover:bg-primary/10 transition-colors cursor-pointer"
+                      >
+                        {tag.name}
+                      </Badge>
+                    ))}
+                  </>
+                )}
               </div>
             </div>
-
-            {/* Tags */}
-            {tags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-4 sm:mt-5">
-                <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary flex-shrink-0" />
-                {tags.map(tag => (
-                  <Badge 
-                    key={tag.id} 
-                    variant="outline" 
-                    className="text-xs sm:text-sm px-2 py-0.5 sm:px-3 sm:py-1 hover:bg-primary/10 transition-colors cursor-pointer"
-                  >
-                    {tag.name}
-                  </Badge>
-                ))}
-              </div>
-            )}
           </header>
 
           {/* Table of Contents */}
