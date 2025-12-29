@@ -97,17 +97,17 @@ const TableOfContents = ({ content }: TableOfContentsProps) => {
 
   const minLevel = Math.min(...tocItems.map(item => item.level));
 
-  // Dynamic font size based on text length
+  // Dynamic font size based on text length - larger for better readability
   const getTextSizeClass = (text: string) => {
     const length = text.length;
     if (length <= 15) {
-      return 'text-sm xs:text-base sm:text-lg';
+      return 'text-base xs:text-lg sm:text-xl';
     } else if (length <= 25) {
-      return 'text-xs xs:text-sm sm:text-base';
+      return 'text-sm xs:text-base sm:text-lg';
     } else if (length <= 40) {
-      return 'text-[11px] xs:text-xs sm:text-sm';
+      return 'text-sm xs:text-sm sm:text-base';
     } else {
-      return 'text-[10px] xs:text-[11px] sm:text-xs';
+      return 'text-xs xs:text-sm sm:text-base';
     }
   };
 
