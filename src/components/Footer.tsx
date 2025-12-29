@@ -175,45 +175,77 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
       <div className="relative z-10">
         {/* Newsletter Section */}
         <div className="border-b border-border/50">
-          <div className="container mx-auto px-4 py-12">
-            <div className="bg-gradient-to-r from-primary to-accent rounded-2xl p-8 md:p-12 shadow-2xl">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="text-center md:text-left">
-                  <h3 className="text-2xl md:text-3xl font-bold text-primary-foreground font-bengali mb-2">
-                    {newsletterTitle}
-                  </h3>
-                  <p className="text-primary-foreground/80 font-bengali">
-                    {newsletterDescription}
-                  </p>
+          <div className="container mx-auto px-4 py-16">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary/90 to-accent shadow-2xl">
+              {/* Decorative Background Elements */}
+              <div className="absolute inset-0">
+                <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
+                <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
+                <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-primary-foreground/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+              </div>
+              
+              {/* Grid Pattern Overlay */}
+              <div className="absolute inset-0 opacity-10" style={{
+                backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
+                backgroundSize: '24px 24px'
+              }} />
+              
+              <div className="relative z-10 p-8 md:p-12 lg:p-16">
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+                  {/* Text Content */}
+                  <div className="text-center lg:text-left max-w-xl">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 mb-6">
+                      <Mail className="w-4 h-4 text-primary-foreground" />
+                      <span className="text-sm font-medium text-primary-foreground/90 font-bengali">নিউজলেটার</span>
+                    </div>
+                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground font-bengali mb-4 leading-tight">
+                      {newsletterTitle}
+                    </h3>
+                    <p className="text-primary-foreground/80 font-bengali text-lg leading-relaxed">
+                      {newsletterDescription}
+                    </p>
+                  </div>
+                  
+                  {/* Subscribe Form */}
+                  <div className="w-full lg:w-auto">
+                    <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                      <div className="relative flex-1 min-w-0 sm:min-w-[280px] lg:min-w-[320px]">
+                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary-foreground/50" />
+                        <Input 
+                          type="email" 
+                          placeholder="আপনার ইমেইল দিন" 
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          disabled={subscribing || subscribed}
+                          className="pl-12 h-14 bg-white/15 backdrop-blur-sm border-white/25 text-primary-foreground placeholder:text-primary-foreground/50 rounded-xl text-base focus:bg-white/20 focus:border-white/40 transition-all"
+                        />
+                      </div>
+                      <Button 
+                        type="submit" 
+                        size="lg" 
+                        className="h-14 px-8 bg-white text-primary hover:bg-white/90 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 gap-2 group"
+                        disabled={subscribing || subscribed}
+                      >
+                        {subscribing ? (
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                        ) : subscribed ? (
+                          <CheckCircle className="w-5 h-5 text-green-600" />
+                        ) : (
+                          <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        )}
+                        <span className="font-bengali">
+                          {subscribed ? "সাবস্ক্রাইব হয়েছে!" : "সাবস্ক্রাইব করুন"}
+                        </span>
+                      </Button>
+                    </form>
+                    
+                    {/* Trust Badge */}
+                    <p className="text-primary-foreground/60 text-sm mt-4 text-center lg:text-left font-bengali flex items-center justify-center lg:justify-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                      ১০০% ফ্রি। কোনো স্প্যাম নেই। যেকোনো সময় আনসাবস্ক্রাইব করতে পারবেন।
+                    </p>
+                  </div>
                 </div>
-                <form onSubmit={handleSubscribe} className="flex w-full md:w-auto gap-2">
-                  <Input 
-                    type="email" 
-                    placeholder="আপনার ইমেইল দিন" 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={subscribing || subscribed}
-                    className="bg-white/20 border-white/30 text-primary-foreground placeholder:text-primary-foreground/60 min-w-[200px] md:min-w-[280px]"
-                  />
-                  <Button 
-                    type="submit" 
-                    size="lg" 
-                    variant="secondary" 
-                    className="shrink-0 gap-2"
-                    disabled={subscribing || subscribed}
-                  >
-                    {subscribing ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : subscribed ? (
-                      <CheckCircle className="w-4 h-4" />
-                    ) : (
-                      <Send className="w-4 h-4" />
-                    )}
-                    <span className="hidden sm:inline">
-                      {subscribed ? "সাবস্ক্রাইব হয়েছে" : "সাবস্ক্রাইব"}
-                    </span>
-                  </Button>
-                </form>
               </div>
             </div>
           </div>
