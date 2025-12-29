@@ -679,13 +679,35 @@
   @apply my-10 relative;
 }
 
-/* Base blockquote styles with spacing */
+/* Base blockquote styles with spacing - Mobile First */
 .styled-blog-content blockquote {
-  @apply relative py-8 px-6 md:py-10 md:px-10 lg:px-14 text-center overflow-hidden;
-  margin: 24px 0;
-  border-radius: 20px;
+  @apply relative text-center overflow-hidden;
+  padding: 2rem 1rem;
+  padding-top: 3.5rem;
+  margin: 16px 0;
+  border-radius: 16px;
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tablet and up */
+@media (min-width: 640px) {
+  .styled-blog-content blockquote {
+    padding: 2.5rem 2rem;
+    padding-top: 3.5rem;
+    margin: 20px 0;
+    border-radius: 18px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .styled-blog-content blockquote {
+    padding: 2.5rem 3.5rem;
+    padding-top: 3rem;
+    margin: 24px 0;
+    border-radius: 20px;
+  }
 }
 
 /* Spacing between multiple blockquotes */
@@ -925,18 +947,18 @@
   transform: translateY(-6px) scale(1.01);
 }
 
-/* Quote marks - common styling */
+/* Quote marks - common styling - Mobile First */
 .styled-blog-content blockquote::before {
   content: '❝';
   position: absolute;
-  top: 8px;
-  left: 16px;
-  font-size: 3.5rem;
+  top: 6px;
+  left: 10px;
+  font-size: 2rem;
   line-height: 1;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  opacity: 0.4;
+  opacity: 0.35;
   font-family: Georgia, serif;
   z-index: 1;
 }
@@ -944,42 +966,118 @@
 .styled-blog-content blockquote::after {
   content: '❞';
   position: absolute;
-  bottom: 8px;
-  right: 16px;
-  font-size: 3.5rem;
+  bottom: 6px;
+  right: 10px;
+  font-size: 2rem;
   line-height: 1;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  opacity: 0.4;
+  opacity: 0.35;
   font-family: Georgia, serif;
   z-index: 1;
 }
 
-/* Quote text */
-.styled-blog-content blockquote p {
-  @apply text-lg md:text-xl lg:text-2xl leading-relaxed mb-0 relative z-10;
-  font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-  color: #1e293b;
-  line-height: 2;
-  font-weight: 500;
-  padding: 0 20px;
+/* Tablet and up - larger quote marks */
+@media (min-width: 640px) {
+  .styled-blog-content blockquote::before {
+    top: 8px;
+    left: 14px;
+    font-size: 2.5rem;
+    opacity: 0.4;
+  }
+  
+  .styled-blog-content blockquote::after {
+    bottom: 8px;
+    right: 14px;
+    font-size: 2.5rem;
+    opacity: 0.4;
+  }
 }
 
-/* Advanced Copy Button */
+/* Desktop - full size quote marks */
+@media (min-width: 1024px) {
+  .styled-blog-content blockquote::before {
+    top: 8px;
+    left: 16px;
+    font-size: 3.5rem;
+  }
+  
+  .styled-blog-content blockquote::after {
+    bottom: 8px;
+    right: 16px;
+    font-size: 3.5rem;
+  }
+}
+
+/* Quote text - Mobile First */
+.styled-blog-content blockquote p {
+  @apply mb-0 relative z-10;
+  font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
+  color: #1e293b;
+  font-size: 1rem;
+  line-height: 1.9;
+  font-weight: 500;
+  padding: 0 0.5rem;
+  word-break: break-word;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .styled-blog-content blockquote p {
+    font-size: 1.125rem;
+    line-height: 2;
+    padding: 0 1rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .styled-blog-content blockquote p {
+    font-size: 1.5rem;
+    line-height: 2;
+    padding: 0 1.5rem;
+  }
+}
+
+/* Advanced Copy Button - Mobile First */
 .styled-blog-content .quote-copy-btn {
-  @apply absolute flex items-center gap-2 text-sm font-medium z-20;
-  top: 12px;
-  right: 12px;
-  padding: 10px 18px;
+  @apply absolute flex items-center gap-1 font-medium z-20;
+  top: 8px;
+  right: 8px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
   border-radius: 50px;
   font-family: 'Hind Siliguri', sans-serif;
   color: white;
   border: none;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .styled-blog-content .quote-copy-btn {
+    top: 10px;
+    right: 10px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    gap: 1.5;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .styled-blog-content .quote-copy-btn {
+    top: 12px;
+    right: 12px;
+    padding: 10px 18px;
+    font-size: 0.875rem;
+    gap: 2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
 }
 
 .styled-blog-content .quote-copy-btn::before {
@@ -1015,21 +1113,59 @@
   50% { transform: scale(1.1); }
 }
 
+/* Mobile - smaller icon */
 .styled-blog-content .quote-copy-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
-/* Click to Copy Hint */
+/* Tablet and up */
+@media (min-width: 640px) {
+  .styled-blog-content .quote-copy-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .styled-blog-content .quote-copy-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Click to Copy Hint - Mobile First */
 .styled-blog-content blockquote .copy-hint {
-  @apply absolute left-1/2 transform -translate-x-1/2 text-xs px-4 py-1.5 rounded-full;
-  bottom: 12px;
+  @apply absolute left-1/2 transform -translate-x-1/2 rounded-full;
+  bottom: 8px;
+  padding: 4px 12px;
+  font-size: 0.65rem;
   font-family: 'Hind Siliguri', sans-serif;
   background: rgba(0, 0, 0, 0.06);
   color: #64748b;
   transition: all 0.3s ease;
   opacity: 0.7;
   backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .styled-blog-content blockquote .copy-hint {
+    bottom: 10px;
+    padding: 5px 14px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .styled-blog-content blockquote .copy-hint {
+    bottom: 12px;
+    padding: 6px 16px;
+    font-size: 0.75rem;
+  }
 }
 
 .styled-blog-content blockquote:hover .copy-hint {
