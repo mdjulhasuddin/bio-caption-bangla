@@ -175,74 +175,80 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
       <div className="relative z-10">
         {/* Newsletter Section */}
         <div className="border-b border-border/50">
-          <div className="container mx-auto px-4 py-16">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary/90 to-accent shadow-2xl">
+          <div className="container mx-auto px-3 sm:px-4 py-10 sm:py-12 md:py-16">
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary via-primary/90 to-accent shadow-2xl">
               {/* Decorative Background Elements */}
-              <div className="absolute inset-0">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
-                <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
-                <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-primary-foreground/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+              <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute top-0 right-0 w-48 sm:w-64 md:w-80 h-48 sm:h-64 md:h-80 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
+                <div className="absolute bottom-0 left-0 w-40 sm:w-52 md:w-64 h-40 sm:h-52 md:h-64 bg-accent/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
+                <div className="absolute top-1/2 left-1/2 w-60 sm:w-80 md:w-96 h-60 sm:h-80 md:h-96 bg-primary-foreground/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
               </div>
               
               {/* Grid Pattern Overlay */}
-              <div className="absolute inset-0 opacity-10" style={{
+              <div className="absolute inset-0 opacity-10 pointer-events-none" style={{
                 backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
-                backgroundSize: '24px 24px'
+                backgroundSize: '20px 20px'
               }} />
               
-              <div className="relative z-10 p-8 md:p-12 lg:p-16">
-                <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+              <div className="relative z-10 p-5 sm:p-8 md:p-12 lg:p-16">
+                <div className="flex flex-col items-center text-center gap-6 sm:gap-8">
                   {/* Text Content */}
-                  <div className="text-center lg:text-left max-w-xl">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 mb-6">
-                      <Mail className="w-4 h-4 text-primary-foreground" />
-                      <span className="text-sm font-medium text-primary-foreground/90 font-bengali">নিউজলেটার</span>
+                  <div className="max-w-2xl">
+                    <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 mb-4 sm:mb-6">
+                      <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary-foreground" />
+                      <span className="text-xs sm:text-sm font-medium text-primary-foreground/90 font-bengali-serif tracking-wide">নিউজলেটার</span>
                     </div>
-                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground font-bengali mb-4 leading-tight">
+                    <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground font-bengali-serif mb-3 sm:mb-4 leading-snug sm:leading-tight">
                       {newsletterTitle}
                     </h3>
-                    <p className="text-primary-foreground/80 font-bengali text-lg leading-relaxed">
+                    <p className="text-primary-foreground/80 font-bengali-modern text-sm sm:text-base md:text-lg leading-relaxed">
                       {newsletterDescription}
                     </p>
                   </div>
                   
                   {/* Subscribe Form */}
-                  <div className="w-full lg:w-auto">
-                    <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-                      <div className="relative flex-1 min-w-0 sm:min-w-[280px] lg:min-w-[320px]">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary-foreground/50" />
+                  <div className="w-full max-w-md lg:max-w-lg">
+                    <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 w-full">
+                      <div className="relative flex-1">
+                        <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 text-primary-foreground/50" />
                         <Input 
                           type="email" 
                           placeholder="আপনার ইমেইল দিন" 
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           disabled={subscribing || subscribed}
-                          className="pl-12 h-14 bg-white/15 backdrop-blur-sm border-white/25 text-primary-foreground placeholder:text-primary-foreground/50 rounded-xl text-base focus:bg-white/20 focus:border-white/40 transition-all"
+                          className="pl-10 sm:pl-12 h-12 sm:h-14 bg-white/15 backdrop-blur-sm border-white/25 text-primary-foreground placeholder:text-primary-foreground/50 rounded-xl text-sm sm:text-base font-bengali focus:bg-white/20 focus:border-white/40 transition-all w-full"
                         />
                       </div>
                       <Button 
                         type="submit" 
                         size="lg" 
-                        className="h-14 px-8 bg-white text-primary hover:bg-white/90 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 gap-2 group"
+                        className="h-12 sm:h-14 px-6 sm:px-8 bg-white text-primary hover:bg-white/90 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 gap-2 group w-full sm:w-auto"
                         disabled={subscribing || subscribed}
                       >
                         {subscribing ? (
-                          <Loader2 className="w-5 h-5 animate-spin" />
+                          <Loader2 className="w-4 sm:w-5 h-4 sm:h-5 animate-spin" />
                         ) : subscribed ? (
-                          <CheckCircle className="w-5 h-5 text-green-600" />
+                          <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-600" />
                         ) : (
-                          <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                          <Send className="w-4 sm:w-5 h-4 sm:h-5 group-hover:translate-x-1 transition-transform" />
                         )}
-                        <span className="font-bengali">
+                        <span className="font-bengali-modern text-sm sm:text-base">
                           {subscribed ? "সাবস্ক্রাইব হয়েছে!" : "সাবস্ক্রাইব করুন"}
                         </span>
                       </Button>
                     </form>
                     
                     {/* Trust Badge */}
-                    <p className="text-primary-foreground/60 text-sm mt-4 text-center lg:text-left font-bengali flex items-center justify-center lg:justify-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                      ১০০% ফ্রি। কোনো স্প্যাম নেই। যেকোনো সময় আনসাবস্ক্রাইব করতে পারবেন।
+                    <p className="text-primary-foreground/60 text-xs sm:text-sm mt-3 sm:mt-4 font-bengali flex items-center justify-center gap-2 flex-wrap">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                        <span>১০০% ফ্রি</span>
+                      </span>
+                      <span className="text-primary-foreground/40">•</span>
+                      <span>কোনো স্প্যাম নেই</span>
+                      <span className="text-primary-foreground/40">•</span>
+                      <span>যেকোনো সময় আনসাবস্ক্রাইব</span>
                     </p>
                   </div>
                 </div>
