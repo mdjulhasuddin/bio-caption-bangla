@@ -674,236 +674,230 @@
   font-weight: 600;
 }
 
-/* ===== Beautiful Multi-Color Status Card Design ===== */
+/* ===== Beautiful Status Card Design for Blockquotes ===== */
 .styled-blog-content .quote-wrapper {
   @apply my-10 relative;
 }
 
-/* Base blockquote styles with spacing */
+/* Base blockquote - Status Card Style */
 .styled-blog-content blockquote {
-  @apply relative py-8 px-6 md:py-10 md:px-10 lg:px-14 text-center overflow-hidden;
+  @apply relative overflow-hidden;
   margin: 24px 0;
-  border-radius: 20px;
+  padding: 0;
+  border-radius: 16px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
 }
 
 /* Spacing between multiple blockquotes */
 .styled-blog-content blockquote + blockquote {
-  margin-top: 28px;
+  margin-top: 24px;
+}
+
+/* Platform indicator strip */
+.styled-blog-content blockquote::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 2;
+}
+
+/* Quote icon - top left */
+.styled-blog-content blockquote::after {
+  content: '❝';
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0.3;
+  font-family: Georgia, serif;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.styled-blog-content blockquote:hover::after {
+  opacity: 0.5;
 }
 
 /* Color Theme 1 - Purple & Pink */
 .styled-blog-content blockquote:nth-of-type(6n+1) {
-  background: linear-gradient(145deg, 
-    hsl(280 70% 96%) 0%, 
-    hsl(320 70% 97%) 50%,
-    hsl(280 60% 95%) 100%
+  background: linear-gradient(135deg, 
+    hsl(280 70% 98%) 0%, 
+    hsl(300 60% 97%) 100%
   );
-  border-left: 5px solid #9333ea;
-  border-top: 1px solid rgba(147, 51, 234, 0.2);
-  border-right: 1px solid rgba(147, 51, 234, 0.2);
-  border-bottom: 1px solid rgba(147, 51, 234, 0.2);
-  box-shadow: 
-    0 8px 32px rgba(147, 51, 234, 0.12),
-    0 4px 16px rgba(219, 39, 119, 0.08),
-    inset 0 0 60px rgba(255, 255, 255, 0.6);
+  border-color: hsl(280 60% 85% / 0.5);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+1)::before {
-  background: linear-gradient(135deg, #9333ea, #db2777);
+  background: linear-gradient(90deg, #9333ea, #ec4899, #8b5cf6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+1)::after {
-  background: linear-gradient(135deg, #ec4899, #a855f7);
+  color: #9333ea;
+}
+
+.styled-blog-content blockquote:nth-of-type(6n+1):hover {
+  border-color: hsl(280 60% 70% / 0.5);
+  box-shadow: 0 20px 40px -10px rgba(147, 51, 234, 0.15);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+1) .quote-copy-btn {
   background: linear-gradient(135deg, #9333ea, #db2777);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+1):hover {
-  border-left-color: #7c3aed;
-  box-shadow: 
-    0 16px 48px rgba(147, 51, 234, 0.2),
-    0 8px 24px rgba(219, 39, 119, 0.12),
-    inset 0 0 80px rgba(255, 255, 255, 0.7);
+.styled-blog-content blockquote:nth-of-type(6n+1) .status-quote-icon {
+  color: #9333ea;
 }
 
 /* Color Theme 2 - Blue & Cyan */
 .styled-blog-content blockquote:nth-of-type(6n+2) {
-  background: linear-gradient(145deg, 
-    hsl(210 80% 96%) 0%, 
-    hsl(190 80% 97%) 50%,
-    hsl(220 70% 96%) 100%
+  background: linear-gradient(135deg, 
+    hsl(210 80% 98%) 0%, 
+    hsl(190 70% 97%) 100%
   );
-  border-left: 5px solid #0284c7;
-  border-top: 1px solid rgba(2, 132, 199, 0.2);
-  border-right: 1px solid rgba(2, 132, 199, 0.2);
-  border-bottom: 1px solid rgba(2, 132, 199, 0.2);
-  box-shadow: 
-    0 8px 32px rgba(2, 132, 199, 0.12),
-    0 4px 16px rgba(6, 182, 212, 0.08),
-    inset 0 0 60px rgba(255, 255, 255, 0.6);
+  border-color: hsl(210 60% 85% / 0.5);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+2)::before {
-  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  background: linear-gradient(90deg, #0284c7, #22d3ee, #3b82f6);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+2)::after {
-  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+  color: #0284c7;
+}
+
+.styled-blog-content blockquote:nth-of-type(6n+2):hover {
+  border-color: hsl(210 60% 70% / 0.5);
+  box-shadow: 0 20px 40px -10px rgba(2, 132, 199, 0.15);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+2) .quote-copy-btn {
   background: linear-gradient(135deg, #0284c7, #06b6d4);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+2):hover {
-  border-left-color: #0369a1;
-  box-shadow: 
-    0 16px 48px rgba(2, 132, 199, 0.2),
-    0 8px 24px rgba(6, 182, 212, 0.12),
-    inset 0 0 80px rgba(255, 255, 255, 0.7);
+.styled-blog-content blockquote:nth-of-type(6n+2) .status-quote-icon {
+  color: #0284c7;
 }
 
 /* Color Theme 3 - Green & Teal */
 .styled-blog-content blockquote:nth-of-type(6n+3) {
-  background: linear-gradient(145deg, 
-    hsl(160 60% 95%) 0%, 
-    hsl(140 70% 96%) 50%,
-    hsl(170 60% 95%) 100%
+  background: linear-gradient(135deg, 
+    hsl(160 60% 97%) 0%, 
+    hsl(140 60% 96%) 100%
   );
-  border-left: 5px solid #059669;
-  border-top: 1px solid rgba(5, 150, 105, 0.2);
-  border-right: 1px solid rgba(5, 150, 105, 0.2);
-  border-bottom: 1px solid rgba(5, 150, 105, 0.2);
-  box-shadow: 
-    0 8px 32px rgba(5, 150, 105, 0.12),
-    0 4px 16px rgba(20, 184, 166, 0.08),
-    inset 0 0 60px rgba(255, 255, 255, 0.6);
+  border-color: hsl(160 50% 80% / 0.5);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+3)::before {
-  background: linear-gradient(135deg, #059669, #14b8a6);
+  background: linear-gradient(90deg, #059669, #2dd4bf, #10b981);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+3)::after {
-  background: linear-gradient(135deg, #2dd4bf, #10b981);
+  color: #059669;
+}
+
+.styled-blog-content blockquote:nth-of-type(6n+3):hover {
+  border-color: hsl(160 50% 65% / 0.5);
+  box-shadow: 0 20px 40px -10px rgba(5, 150, 105, 0.15);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+3) .quote-copy-btn {
   background: linear-gradient(135deg, #059669, #14b8a6);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+3):hover {
-  border-left-color: #047857;
-  box-shadow: 
-    0 16px 48px rgba(5, 150, 105, 0.2),
-    0 8px 24px rgba(20, 184, 166, 0.12),
-    inset 0 0 80px rgba(255, 255, 255, 0.7);
+.styled-blog-content blockquote:nth-of-type(6n+3) .status-quote-icon {
+  color: #059669;
 }
 
 /* Color Theme 4 - Orange & Amber */
 .styled-blog-content blockquote:nth-of-type(6n+4) {
-  background: linear-gradient(145deg, 
-    hsl(35 90% 96%) 0%, 
-    hsl(25 90% 97%) 50%,
-    hsl(45 80% 95%) 100%
+  background: linear-gradient(135deg, 
+    hsl(35 90% 97%) 0%, 
+    hsl(45 80% 96%) 100%
   );
-  border-left: 5px solid #ea580c;
-  border-top: 1px solid rgba(234, 88, 12, 0.2);
-  border-right: 1px solid rgba(234, 88, 12, 0.2);
-  border-bottom: 1px solid rgba(234, 88, 12, 0.2);
-  box-shadow: 
-    0 8px 32px rgba(234, 88, 12, 0.12),
-    0 4px 16px rgba(245, 158, 11, 0.08),
-    inset 0 0 60px rgba(255, 255, 255, 0.6);
+  border-color: hsl(35 70% 80% / 0.5);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+4)::before {
-  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  background: linear-gradient(90deg, #ea580c, #fbbf24, #f97316);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+4)::after {
-  background: linear-gradient(135deg, #fbbf24, #f97316);
+  color: #ea580c;
+}
+
+.styled-blog-content blockquote:nth-of-type(6n+4):hover {
+  border-color: hsl(35 70% 65% / 0.5);
+  box-shadow: 0 20px 40px -10px rgba(234, 88, 12, 0.15);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+4) .quote-copy-btn {
   background: linear-gradient(135deg, #ea580c, #f59e0b);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+4):hover {
-  border-left-color: #c2410c;
-  box-shadow: 
-    0 16px 48px rgba(234, 88, 12, 0.2),
-    0 8px 24px rgba(245, 158, 11, 0.12),
-    inset 0 0 80px rgba(255, 255, 255, 0.7);
+.styled-blog-content blockquote:nth-of-type(6n+4) .status-quote-icon {
+  color: #ea580c;
 }
 
 /* Color Theme 5 - Rose & Red */
 .styled-blog-content blockquote:nth-of-type(6n+5) {
-  background: linear-gradient(145deg, 
-    hsl(350 80% 97%) 0%, 
-    hsl(330 70% 97%) 50%,
-    hsl(360 80% 96%) 100%
+  background: linear-gradient(135deg, 
+    hsl(350 80% 98%) 0%, 
+    hsl(340 70% 97%) 100%
   );
-  border-left: 5px solid #e11d48;
-  border-top: 1px solid rgba(225, 29, 72, 0.2);
-  border-right: 1px solid rgba(225, 29, 72, 0.2);
-  border-bottom: 1px solid rgba(225, 29, 72, 0.2);
-  box-shadow: 
-    0 8px 32px rgba(225, 29, 72, 0.12),
-    0 4px 16px rgba(244, 63, 94, 0.08),
-    inset 0 0 60px rgba(255, 255, 255, 0.6);
+  border-color: hsl(350 60% 85% / 0.5);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+5)::before {
-  background: linear-gradient(135deg, #e11d48, #f43f5e);
+  background: linear-gradient(90deg, #e11d48, #fb7185, #dc2626);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+5)::after {
-  background: linear-gradient(135deg, #fb7185, #dc2626);
+  color: #e11d48;
+}
+
+.styled-blog-content blockquote:nth-of-type(6n+5):hover {
+  border-color: hsl(350 60% 70% / 0.5);
+  box-shadow: 0 20px 40px -10px rgba(225, 29, 72, 0.15);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+5) .quote-copy-btn {
   background: linear-gradient(135deg, #e11d48, #f43f5e);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+5):hover {
-  border-left-color: #be123c;
-  box-shadow: 
-    0 16px 48px rgba(225, 29, 72, 0.2),
-    0 8px 24px rgba(244, 63, 94, 0.12),
-    inset 0 0 80px rgba(255, 255, 255, 0.7);
+.styled-blog-content blockquote:nth-of-type(6n+5) .status-quote-icon {
+  color: #e11d48;
 }
 
 /* Color Theme 6 - Indigo & Violet */
 .styled-blog-content blockquote:nth-of-type(6n+6),
 .styled-blog-content blockquote:nth-of-type(6n) {
-  background: linear-gradient(145deg, 
-    hsl(250 70% 96%) 0%, 
-    hsl(270 60% 97%) 50%,
-    hsl(240 70% 96%) 100%
+  background: linear-gradient(135deg, 
+    hsl(250 70% 98%) 0%, 
+    hsl(260 60% 97%) 100%
   );
-  border-left: 5px solid #6366f1;
-  border-top: 1px solid rgba(99, 102, 241, 0.2);
-  border-right: 1px solid rgba(99, 102, 241, 0.2);
-  border-bottom: 1px solid rgba(99, 102, 241, 0.2);
-  box-shadow: 
-    0 8px 32px rgba(99, 102, 241, 0.12),
-    0 4px 16px rgba(139, 92, 246, 0.08),
-    inset 0 0 60px rgba(255, 255, 255, 0.6);
+  border-color: hsl(250 55% 85% / 0.5);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+6)::before,
 .styled-blog-content blockquote:nth-of-type(6n)::before {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(90deg, #6366f1, #a78bfa, #4f46e5);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+6)::after,
 .styled-blog-content blockquote:nth-of-type(6n)::after {
-  background: linear-gradient(135deg, #a78bfa, #4f46e5);
+  color: #6366f1;
+}
+
+.styled-blog-content blockquote:nth-of-type(6n+6):hover,
+.styled-blog-content blockquote:nth-of-type(6n):hover {
+  border-color: hsl(250 55% 70% / 0.5);
+  box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.15);
 }
 
 .styled-blog-content blockquote:nth-of-type(6n+6) .quote-copy-btn,
@@ -911,93 +905,78 @@
   background: linear-gradient(135deg, #6366f1, #8b5cf6);
 }
 
-.styled-blog-content blockquote:nth-of-type(6n+6):hover,
-.styled-blog-content blockquote:nth-of-type(6n):hover {
-  border-left-color: #4f46e5;
-  box-shadow: 
-    0 16px 48px rgba(99, 102, 241, 0.2),
-    0 8px 24px rgba(139, 92, 246, 0.12),
-    inset 0 0 80px rgba(255, 255, 255, 0.7);
+.styled-blog-content blockquote:nth-of-type(6n+6) .status-quote-icon,
+.styled-blog-content blockquote:nth-of-type(6n) .status-quote-icon {
+  color: #6366f1;
 }
 
 /* Common hover effect */
 .styled-blog-content blockquote:hover {
-  transform: translateY(-6px) scale(1.01);
+  transform: translateY(-4px);
 }
 
-/* Quote marks - common styling */
-.styled-blog-content blockquote::before {
-  content: '❝';
-  position: absolute;
-  top: 8px;
-  left: 16px;
-  font-size: 3.5rem;
-  line-height: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  opacity: 0.4;
-  font-family: Georgia, serif;
-  z-index: 1;
+/* Inner content area - styled like status card */
+.styled-blog-content blockquote .status-content-area {
+  @apply relative rounded-xl p-5 m-5 mt-8;
+  background: hsl(var(--muted) / 0.3);
+  border: 1px solid hsl(var(--border) / 0.5);
+  transition: all 0.3s ease;
 }
 
-.styled-blog-content blockquote::after {
-  content: '❞';
-  position: absolute;
-  bottom: 8px;
-  right: 16px;
-  font-size: 3.5rem;
-  line-height: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  opacity: 0.4;
-  font-family: Georgia, serif;
-  z-index: 1;
+.styled-blog-content blockquote:hover .status-content-area {
+  border-color: hsl(var(--primary) / 0.2);
 }
 
-/* Quote text */
+/* Quote icon in content area */
+.styled-blog-content blockquote .status-quote-icon {
+  @apply absolute w-8 h-8;
+  top: -12px;
+  left: -8px;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.styled-blog-content blockquote:hover .status-quote-icon {
+  opacity: 0.5;
+}
+
+.styled-blog-content blockquote .status-quote-icon.bottom {
+  top: auto;
+  bottom: -12px;
+  left: auto;
+  right: -8px;
+  transform: rotate(180deg);
+}
+
+/* Quote text - simple and clean */
 .styled-blog-content blockquote p {
-  @apply text-lg md:text-xl lg:text-2xl leading-relaxed mb-0 relative z-10;
+  @apply text-lg md:text-xl leading-relaxed mb-0 relative z-10;
   font-family: 'Noto Serif Bengali', 'Kalpurush', serif;
-  color: #1e293b;
-  line-height: 2;
+  color: hsl(var(--foreground));
+  line-height: 1.9;
   font-weight: 500;
-  padding: 0 20px;
+  padding: 24px;
+  white-space: pre-wrap;
 }
 
 /* Advanced Copy Button */
 .styled-blog-content .quote-copy-btn {
   @apply absolute flex items-center gap-2 text-sm font-medium z-20;
-  top: 12px;
-  right: 12px;
-  padding: 10px 18px;
+  bottom: 16px;
+  right: 16px;
+  padding: 10px 20px;
   border-radius: 50px;
   font-family: 'Hind Siliguri', sans-serif;
   color: white;
   border: none;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
-}
-
-.styled-blog-content .quote-copy-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50px;
-  padding: 2px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
 .styled-blog-content .quote-copy-btn:hover {
-  transform: scale(1.08) translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 .styled-blog-content .quote-copy-btn:active {
@@ -1020,82 +999,70 @@
   height: 16px;
 }
 
-/* Click to Copy Hint */
+/* Click to Copy Hint - center bottom */
 .styled-blog-content blockquote .copy-hint {
   @apply absolute left-1/2 transform -translate-x-1/2 text-xs px-4 py-1.5 rounded-full;
-  bottom: 12px;
+  bottom: 16px;
   font-family: 'Hind Siliguri', sans-serif;
-  background: rgba(0, 0, 0, 0.06);
-  color: #64748b;
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
   transition: all 0.3s ease;
   opacity: 0.7;
-  backdrop-filter: blur(4px);
 }
 
 .styled-blog-content blockquote:hover .copy-hint {
   opacity: 1;
-  background: rgba(0, 0, 0, 0.1);
   transform: translateX(-50%) translateY(-2px);
 }
 
 /* ===== Dark Mode Styles ===== */
 .dark .styled-blog-content blockquote:nth-of-type(6n+1) {
-  background: linear-gradient(145deg, hsl(280 40% 12%) 0%, hsl(320 35% 14%) 50%, hsl(280 35% 10%) 100%);
-  border-left-color: #a855f7;
+  background: linear-gradient(135deg, hsl(280 40% 12%) 0%, hsl(300 35% 10%) 100%);
+  border-color: hsl(280 40% 25% / 0.5);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+2) {
-  background: linear-gradient(145deg, hsl(210 45% 12%) 0%, hsl(190 45% 14%) 50%, hsl(220 40% 10%) 100%);
-  border-left-color: #38bdf8;
+  background: linear-gradient(135deg, hsl(210 45% 12%) 0%, hsl(190 40% 10%) 100%);
+  border-color: hsl(210 40% 25% / 0.5);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+3) {
-  background: linear-gradient(145deg, hsl(160 35% 12%) 0%, hsl(140 40% 14%) 50%, hsl(170 35% 10%) 100%);
-  border-left-color: #34d399;
+  background: linear-gradient(135deg, hsl(160 35% 12%) 0%, hsl(140 30% 10%) 100%);
+  border-color: hsl(160 35% 25% / 0.5);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+4) {
-  background: linear-gradient(145deg, hsl(35 50% 12%) 0%, hsl(25 55% 14%) 50%, hsl(45 45% 10%) 100%);
-  border-left-color: #fb923c;
+  background: linear-gradient(135deg, hsl(35 50% 12%) 0%, hsl(45 45% 10%) 100%);
+  border-color: hsl(35 45% 25% / 0.5);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+5) {
-  background: linear-gradient(145deg, hsl(350 45% 12%) 0%, hsl(330 40% 14%) 50%, hsl(360 45% 10%) 100%);
-  border-left-color: #fb7185;
+  background: linear-gradient(135deg, hsl(350 45% 12%) 0%, hsl(340 40% 10%) 100%);
+  border-color: hsl(350 40% 25% / 0.5);
 }
 
 .dark .styled-blog-content blockquote:nth-of-type(6n+6),
 .dark .styled-blog-content blockquote:nth-of-type(6n) {
-  background: linear-gradient(145deg, hsl(250 40% 12%) 0%, hsl(270 35% 14%) 50%, hsl(240 40% 10%) 100%);
-  border-left-color: #818cf8;
-}
-
-.dark .styled-blog-content blockquote {
-  border-top-color: rgba(255, 255, 255, 0.1);
-  border-right-color: rgba(255, 255, 255, 0.1);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    inset 0 0 60px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, hsl(250 40% 12%) 0%, hsl(260 35% 10%) 100%);
+  border-color: hsl(250 35% 25% / 0.5);
 }
 
 .dark .styled-blog-content blockquote:hover {
-  box-shadow: 
-    0 16px 48px rgba(0, 0, 0, 0.4),
-    inset 0 0 80px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
 }
 
 .dark .styled-blog-content blockquote p {
-  color: #e2e8f0;
+  color: hsl(var(--foreground));
 }
 
 .dark .styled-blog-content blockquote .copy-hint {
-  background: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
 }
 
-.dark .styled-blog-content blockquote:hover .copy-hint {
-  background: rgba(255, 255, 255, 0.12);
+.dark .styled-blog-content blockquote .status-content-area {
+  background: hsl(var(--muted) / 0.2);
+  border-color: hsl(var(--border) / 0.3);
 }
 
 /* Responsive adjustments */
