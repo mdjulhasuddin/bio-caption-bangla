@@ -116,6 +116,22 @@ export default {
           "0%": { transform: "translateX(-100%)" },
           "100%": { transform: "translateX(100%)" },
         },
+        "float-down": {
+          "0%": { 
+            transform: "translateY(-100px) rotate(0deg)", 
+            opacity: "0" 
+          },
+          "10%": { 
+            opacity: "1" 
+          },
+          "90%": { 
+            opacity: "1" 
+          },
+          "100%": { 
+            transform: "translateY(calc(100vh + 100px)) rotate(360deg)", 
+            opacity: "0" 
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -127,6 +143,7 @@ export default {
         "shimmer-sequential": "shimmer-sequential 2s ease-in-out infinite",
         "glow-sequential": "glow-sequential 2s ease-in-out infinite",
         "color-sweep": "color-sweep 3s ease-in-out infinite",
+        "float-down": "float-down 10s ease-in-out infinite",
       },
     },
   },

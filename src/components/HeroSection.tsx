@@ -1,5 +1,5 @@
 import { memo, useCallback, useMemo } from "react";
-import { Sparkles, Zap, Star, Heart, Rocket, Crown, Users, FileText, Globe, TrendingUp } from "lucide-react";
+import { Sparkles, Zap, Star, Heart, Rocket, Crown, Users, FileText, Globe, TrendingUp, Facebook, Instagram, Twitter, Youtube, Linkedin, MessageCircle, Send, Music2, Camera, Play, Twitch, Github, Phone } from "lucide-react";
 import { useCountUp } from "@/hooks/useCountUp";
 import { usePublicStats } from "@/hooks/usePublicStats";
 
@@ -58,6 +58,23 @@ const StatCard = memo(({
 
 StatCard.displayName = "StatCard";
 
+// Floating social media icons data
+const floatingSocialIcons = [
+  { Icon: Facebook, color: "text-blue-500/25", delay: "0s", left: "5%", size: "w-10 h-10" },
+  { Icon: Instagram, color: "text-pink-500/25", delay: "0.5s", left: "15%", size: "w-8 h-8" },
+  { Icon: Twitter, color: "text-sky-400/25", delay: "1s", left: "25%", size: "w-9 h-9" },
+  { Icon: Youtube, color: "text-red-500/25", delay: "0.3s", left: "35%", size: "w-11 h-11" },
+  { Icon: Linkedin, color: "text-blue-600/25", delay: "0.8s", left: "45%", size: "w-8 h-8" },
+  { Icon: MessageCircle, color: "text-green-500/25", delay: "1.2s", left: "55%", size: "w-10 h-10" },
+  { Icon: Send, color: "text-sky-500/25", delay: "0.6s", left: "65%", size: "w-9 h-9" },
+  { Icon: Music2, color: "text-pink-600/25", delay: "1.5s", left: "75%", size: "w-8 h-8" },
+  { Icon: Camera, color: "text-purple-500/25", delay: "0.2s", left: "85%", size: "w-10 h-10" },
+  { Icon: Play, color: "text-red-400/25", delay: "0.9s", left: "92%", size: "w-9 h-9" },
+  { Icon: Twitch, color: "text-purple-600/25", delay: "1.3s", left: "10%", size: "w-7 h-7" },
+  { Icon: Github, color: "text-gray-500/25", delay: "0.4s", left: "50%", size: "w-8 h-8" },
+  { Icon: Phone, color: "text-green-600/25", delay: "1.1s", left: "80%", size: "w-7 h-7" },
+];
+
 const HeroSection = memo(() => {
   const { data: stats, isLoading } = usePublicStats();
 
@@ -105,6 +122,23 @@ const HeroSection = memo(() => {
 
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center gradient-hero overflow-hidden pt-24 pb-12">
+      {/* Floating Social Media Icons - Top Layer */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
+        {floatingSocialIcons.map((item, index) => (
+          <div
+            key={index}
+            className="absolute animate-float-down"
+            style={{
+              left: item.left,
+              animationDelay: item.delay,
+              animationDuration: `${8 + index % 4}s`,
+            }}
+          >
+            <item.Icon className={`${item.size} ${item.color} drop-shadow-lg`} />
+          </div>
+        ))}
+      </div>
+
       {/* Animated Background Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Floating orbs with different animations */}
