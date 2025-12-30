@@ -373,7 +373,7 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent/70 flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-accent-foreground" />
                 </div>
-                প্ল্যাটফর্ম
+                জনপ্রিয় প্ল্যাটফর্ম লিস্ট
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 {footerPlatforms.map((platform) => (
