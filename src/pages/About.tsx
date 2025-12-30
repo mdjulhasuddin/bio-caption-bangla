@@ -8,10 +8,23 @@ const About = () => {
     <>
       <Helmet>
         <title>আমাদের সম্পর্কে | Bio Caption Bangla</title>
-        <meta 
-          name="description" 
-          content="Bio Caption Bangla হলো বাংলাদেশের প্রথম AI-পাওয়ার্ড সোশ্যাল মিডিয়া বায়ো জেনারেটর। আমাদের লক্ষ্য ও মিশন জানুন।" 
-        />
+        <meta name="description" content="Bio Caption Bangla হলো বাংলাদেশের প্রথম AI-পাওয়ার্ড সোশ্যাল মিডিয়া বায়ো জেনারেটর। আমাদের লক্ষ্য ও মিশন জানুন।" />
+        <meta name="keywords" content="Bio Caption Bangla সম্পর্কে, আমাদের গল্প, বাংলা বায়ো জেনারেটর" />
+        <link rel="canonical" href="https://biocaptionbangla.com/about" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://biocaptionbangla.com/about" />
+        <meta property="og:title" content="আমাদের সম্পর্কে | Bio Caption Bangla" />
+        <meta property="og:description" content="Bio Caption Bangla হলো বাংলাদেশের প্রথম AI-পাওয়ার্ড সোশ্যাল মিডিয়া বায়ো জেনারেটর।" />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="আমাদের সম্পর্কে | Bio Caption Bangla" />
+        <meta name="twitter:description" content="Bio Caption Bangla এর লক্ষ্য ও মিশন জানুন।" />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
       
       <div className="min-h-screen bg-background">

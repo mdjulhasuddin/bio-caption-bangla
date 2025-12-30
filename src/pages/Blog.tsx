@@ -189,6 +189,22 @@ const Blog = () => {
       <Helmet>
         <title>ব্লগ | Bio Caption Bangla - সোশ্যাল মিডিয়া টিপস</title>
         <meta name="description" content="সোশ্যাল মিডিয়া বায়ো লেখার টিপস, আইডিয়া এবং গাইড পড়ুন। Facebook, Instagram, TikTok সহ সব প্ল্যাটফর্মের জন্য।" />
+        <meta name="keywords" content="সোশ্যাল মিডিয়া টিপস, বায়ো আইডিয়া, ক্যাপশন গাইড, Facebook টিপস, Instagram টিপস" />
+        <link rel="canonical" href="https://biocaptionbangla.com/blog" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://biocaptionbangla.com/blog" />
+        <meta property="og:title" content="ব্লগ | Bio Caption Bangla - সোশ্যাল মিডিয়া টিপস" />
+        <meta property="og:description" content="সোশ্যাল মিডিয়া বায়ো লেখার টিপস, আইডিয়া এবং গাইড পড়ুন।" />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="ব্লগ | Bio Caption Bangla" />
+        <meta name="twitter:description" content="সোশ্যাল মিডিয়া বায়ো লেখার টিপস ও গাইড পড়ুন।" />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
       
       <div className="min-h-screen bg-background">
