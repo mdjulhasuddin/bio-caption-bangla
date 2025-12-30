@@ -1,16 +1,9 @@
+import { memo, useCallback, useMemo } from "react";
 import { Sparkles, Zap, Star, Heart, Rocket, Crown, Users, FileText, Globe, TrendingUp } from "lucide-react";
 import { useCountUp } from "@/hooks/useCountUp";
 import { usePublicStats } from "@/hooks/usePublicStats";
 
-const StatCard = ({ 
-  icon: Icon, 
-  value, 
-  suffix = "", 
-  label, 
-  delay = 0,
-  iconColor = "text-primary",
-  isLoading = false
-}: { 
+interface StatCardProps {
   icon: React.ComponentType<{ className?: string }>;
   value: number;
   suffix?: string;
@@ -18,21 +11,30 @@ const StatCard = ({
   delay?: number;
   iconColor?: string;
   isLoading?: boolean;
-}) => {
+}
+
+const StatCard = memo(({ 
+  icon: Icon, 
+  value, 
+  suffix = "", 
+  label, 
+  delay = 0,
+  iconColor = "text-primary",
+  isLoading = false
+}: StatCardProps) => {
   const { count, ref } = useCountUp({ end: value, duration: 2500, delay });
 
   return (
     <div 
       ref={ref}
-      className="group relative flex flex-col items-center p-4 md:p-6 rounded-2xl bg-card/60 backdrop-blur-md border border-border/50 hover:border-primary/40 hover:bg-card/80 transition-all duration-500 hover:scale-105 hover:shadow-xl hover:shadow-primary/10"
+      className="group relative flex flex-col items-center p-4 md:p-6 rounded-2xl bg-card/60 backdrop-blur-md border border-border/50 hover:border-primary/40 hover:bg-card/80 transition-all duration-300 hover:scale-105"
     >
-      {/* Glow effect on hover */}
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      {/* Glow effect on hover - simplified */}
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       
       {/* Icon with animation */}
       <div className={`relative mb-3 p-3 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 ${iconColor}`}>
-        <Icon className="w-6 h-6 md:w-7 md:h-7 group-hover:scale-110 transition-transform duration-300" />
-        <div className="absolute inset-0 rounded-xl bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <Icon className="w-6 h-6 md:w-7 md:h-7 group-hover:scale-110 transition-transform duration-200" />
       </div>
       
       {/* Counter with gradient */}
@@ -52,19 +54,21 @@ const StatCard = ({
       </span>
     </div>
   );
-};
+});
 
-const HeroSection = () => {
+StatCard.displayName = "StatCard";
+
+const HeroSection = memo(() => {
   const { data: stats, isLoading } = usePublicStats();
 
-  const scrollToGenerator = () => {
+  const scrollToGenerator = useCallback(() => {
     document.getElementById("generator")?.scrollIntoView({
       behavior: "smooth"
     });
-  };
+  }, []);
 
-  // Calculate dynamic stats with fallbacks
-  const statsData = [
+  // Memoize stats data
+  const statsData = useMemo(() => [
     { 
       icon: Users, 
       value: stats?.total_users || 0, 
@@ -97,7 +101,7 @@ const HeroSection = () => {
       delay: 600, 
       iconColor: "text-orange-500" 
     },
-  ];
+  ], [stats]);
 
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center gradient-hero overflow-hidden pt-24 pb-12">
@@ -237,6 +241,7 @@ const HeroSection = () => {
       </div>
     </section>
   );
-};
+});
 
+HeroSection.displayName = "HeroSection";
 export default HeroSection;
