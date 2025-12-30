@@ -200,36 +200,8 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
     }
   };
   return <footer ref={ref} className="relative overflow-hidden" {...props}>
-      {/* Mobile: Only Copyright Section */}
-      <div className="md:hidden relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10 dark:from-primary/20 dark:via-background dark:to-accent/20" />
-        <div className="relative border-t border-border/30 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5" />
-          <div className="container mx-auto px-4 py-6 relative">
-            <div className="flex flex-col items-center gap-4">
-              <div className="flex items-center gap-3">
-                {siteLogo ? <img src={siteLogo} alt={siteName} className="w-8 h-8 rounded-lg object-contain shadow-soft" /> : <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center shadow-soft">
-                    <Sparkles className="w-4 h-4 text-primary-foreground" />
-                  </div>}
-                <p className="text-muted-foreground text-xs font-bengali">
-                  {footerCopyright}
-                </p>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted/30 border border-border/30 backdrop-blur-sm">
-                <span className="text-muted-foreground text-xs font-bengali">Made with</span>
-                <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-                <span className="text-muted-foreground text-xs font-bengali">in</span>
-                <span className="font-semibold text-xs bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent font-bengali">
-                  Bangladesh 🇧🇩
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop: Full Footer */}
-      <div className="hidden md:block">
+      {/* Full Footer for All Devices */}
+      <div className="relative">
       {/* Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10 dark:from-primary/20 dark:via-background dark:to-accent/20" />
       
