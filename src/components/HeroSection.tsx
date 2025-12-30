@@ -59,23 +59,6 @@ const StatCard = memo(({
 
 StatCard.displayName = "StatCard";
 
-// Floating social media icons data
-const floatingSocialIcons = [
-  { Icon: Facebook, color: "text-blue-500/25", delay: "0s", left: "5%", size: "w-10 h-10" },
-  { Icon: Instagram, color: "text-pink-500/25", delay: "0.5s", left: "15%", size: "w-8 h-8" },
-  { Icon: Twitter, color: "text-sky-400/25", delay: "1s", left: "25%", size: "w-9 h-9" },
-  { Icon: Youtube, color: "text-red-500/25", delay: "0.3s", left: "35%", size: "w-11 h-11" },
-  { Icon: Linkedin, color: "text-blue-600/25", delay: "0.8s", left: "45%", size: "w-8 h-8" },
-  { Icon: MessageCircle, color: "text-green-500/25", delay: "1.2s", left: "55%", size: "w-10 h-10" },
-  { Icon: Send, color: "text-sky-500/25", delay: "0.6s", left: "65%", size: "w-9 h-9" },
-  { Icon: Music2, color: "text-pink-600/25", delay: "1.5s", left: "75%", size: "w-8 h-8" },
-  { Icon: Camera, color: "text-purple-500/25", delay: "0.2s", left: "85%", size: "w-10 h-10" },
-  { Icon: Play, color: "text-red-400/25", delay: "0.9s", left: "92%", size: "w-9 h-9" },
-  { Icon: Twitch, color: "text-purple-600/25", delay: "1.3s", left: "10%", size: "w-7 h-7" },
-  { Icon: Github, color: "text-gray-500/25", delay: "0.4s", left: "50%", size: "w-8 h-8" },
-  { Icon: Phone, color: "text-green-600/25", delay: "1.1s", left: "80%", size: "w-7 h-7" },
-];
-
 const HeroSection = memo(() => {
   const { data: stats, isLoading } = usePublicStats();
 
