@@ -132,6 +132,25 @@ export default {
             opacity: "0" 
           },
         },
+        "float-down-smooth": {
+          "0%": { 
+            transform: "translateY(-60px)", 
+            opacity: "0" 
+          },
+          "5%": { 
+            opacity: "0.3" 
+          },
+          "50%": {
+            opacity: "0.25"
+          },
+          "95%": { 
+            opacity: "0.3" 
+          },
+          "100%": { 
+            transform: "translateY(calc(100vh + 60px))", 
+            opacity: "0" 
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -144,6 +163,7 @@ export default {
         "glow-sequential": "glow-sequential 2s ease-in-out infinite",
         "color-sweep": "color-sweep 3s ease-in-out infinite",
         "float-down": "float-down 10s ease-in-out infinite",
+        "float-down-smooth": "float-down-smooth 15s linear infinite",
       },
     },
   },

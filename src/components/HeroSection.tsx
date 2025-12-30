@@ -1,5 +1,6 @@
 import { memo, useCallback, useMemo } from "react";
-import { Sparkles, Zap, Star, Heart, Rocket, Crown, Users, FileText, Globe, TrendingUp, Facebook, Instagram, Twitter, Youtube, Linkedin, MessageCircle, Send, Music2, Camera, Play, Twitch, Github, Phone } from "lucide-react";
+import { Sparkles, Zap, Star, Heart, Rocket, Crown, Users, FileText, Globe, TrendingUp } from "lucide-react";
+import FloatingSocialLogos from "./FloatingSocialLogos";
 import { useCountUp } from "@/hooks/useCountUp";
 import { usePublicStats } from "@/hooks/usePublicStats";
 
@@ -122,22 +123,8 @@ const HeroSection = memo(() => {
 
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center gradient-hero overflow-hidden pt-24 pb-12">
-      {/* Floating Social Media Icons - Top Layer */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
-        {floatingSocialIcons.map((item, index) => (
-          <div
-            key={index}
-            className="absolute animate-float-down"
-            style={{
-              left: item.left,
-              animationDelay: item.delay,
-              animationDuration: `${8 + index % 4}s`,
-            }}
-          >
-            <item.Icon className={`${item.size} ${item.color} drop-shadow-lg`} />
-          </div>
-        ))}
-      </div>
+      {/* Floating Social Media Logos */}
+      <FloatingSocialLogos />
 
       {/* Animated Background Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
