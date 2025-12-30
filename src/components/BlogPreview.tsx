@@ -1,3 +1,4 @@
+import { memo, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Eye, Sparkles } from "lucide-react";
@@ -5,9 +6,11 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { format } from "date-fns";
 import { bn } from "date-fns/locale";
+import SkeletonCard from "./SkeletonCard";
+import OptimizedImage from "./OptimizedImage";
 
-const BlogPreview = () => {
-  // Fetch 6 most popular posts based on view_count
+const BlogPreview = memo(() => {
+  // Fetch 6 most popular posts based on view_count - optimized with longer cache
   const { data: popularPosts, isLoading } = useQuery({
     queryKey: ['popular-posts'],
     queryFn: async () => {
@@ -21,6 +24,8 @@ const BlogPreview = () => {
       if (error) throw error;
       return data;
     },
+    staleTime: 15 * 60 * 1000, // 15 minutes
+    gcTime: 30 * 60 * 1000, // 30 minutes
   });
 
   const formatDate = (dateString: string) => {
@@ -74,17 +79,7 @@ const BlogPreview = () => {
         {isLoading ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[...Array(6)].map((_, index) => (
-              <div 
-                key={index}
-                className="bg-card rounded-2xl border border-border overflow-hidden animate-pulse"
-              >
-                <div className="h-52 bg-muted"></div>
-                <div className="p-6 space-y-4">
-                  <div className="h-6 bg-muted rounded w-3/4"></div>
-                  <div className="h-4 bg-muted rounded w-full"></div>
-                  <div className="h-4 bg-muted rounded w-2/3"></div>
-                </div>
-              </div>
+              <SkeletonCard key={index} variant="post" />
             ))}
           </div>
         ) : (
@@ -102,10 +97,11 @@ const BlogPreview = () => {
                   {/* Image with Overlay */}
                   <div className="relative h-52 overflow-hidden">
                     {post.featured_image ? (
-                      <img
+                      <OptimizedImage
                         src={post.featured_image}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="w-full h-full group-hover:scale-110 transition-transform duration-500"
+                        priority={index < 3}
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
@@ -173,6 +169,7 @@ const BlogPreview = () => {
       </div>
     </section>
   );
-};
+});
 
+BlogPreview.displayName = "BlogPreview";
 export default BlogPreview;

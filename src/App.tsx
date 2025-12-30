@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,28 +10,35 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
 import PushAlertScript from "./components/PushAlertScript";
-import Index from "./pages/Index";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import Disclaimer from "./pages/Disclaimer";
-import PlatformBio from "./pages/PlatformBio";
-import Auth from "./pages/Auth";
-import Admin from "./pages/Admin";
-import UserDashboard from "./pages/UserDashboard";
-import Profile from "./pages/Profile";
-import PublicStatuses from "./pages/PublicStatuses";
-import NotFound from "./pages/NotFound";
-import ImageGenerator from "./pages/ImageGenerator";
+import PageLoader from "./components/PageLoader";
 
+// Lazy load all pages for code splitting
+const Index = lazy(() => import("./pages/Index"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Disclaimer = lazy(() => import("./pages/Disclaimer"));
+const PlatformBio = lazy(() => import("./pages/PlatformBio"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Admin = lazy(() => import("./pages/Admin"));
+const UserDashboard = lazy(() => import("./pages/UserDashboard"));
+const Profile = lazy(() => import("./pages/Profile"));
+const PublicStatuses = lazy(() => import("./pages/PublicStatuses"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ImageGenerator = lazy(() => import("./pages/ImageGenerator"));
+
+// Optimized QueryClient with aggressive caching
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      retry: 2,
-      staleTime: 5 * 60 * 1000,
+      retry: 1,
+      staleTime: 10 * 60 * 1000, // 10 minutes
+      gcTime: 30 * 60 * 1000, // 30 minutes (formerly cacheTime)
       refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+      refetchOnMount: false,
     },
   },
 });
@@ -47,25 +55,26 @@ const App = () => (
               <ScrollToTop />
               <BackToTop />
               <PushAlertScript />
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/bio/:platformId" element={<PlatformBio />} />
-                <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                <Route path="/disclaimer" element={<Disclaimer />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/admin" element={<Admin />} />
-                <Route path="/dashboard" element={<UserDashboard />} />
-                <Route path="/profile/:userId" element={<Profile />} />
-                <Route path="/statuses" element={<PublicStatuses />} />
-                <Route path="/image-generator" element={<ImageGenerator />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/bio/:platformId" element={<PlatformBio />} />
+                  <Route path="/blog" element={<Blog />} />
+                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/disclaimer" element={<Disclaimer />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="/dashboard" element={<UserDashboard />} />
+                  <Route path="/profile/:userId" element={<Profile />} />
+                  <Route path="/statuses" element={<PublicStatuses />} />
+                  <Route path="/image-generator" element={<ImageGenerator />} />
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
             </BrowserRouter>
           </TooltipProvider>
         </QueryClientProvider>
