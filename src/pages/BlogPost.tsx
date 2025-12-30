@@ -15,6 +15,7 @@ import RelatedPosts from "@/components/blog/RelatedPosts";
 import TableOfContents from "@/components/blog/TableOfContents";
 import ReadingProgress from "@/components/blog/ReadingProgress";
 import StyledContent from "@/components/blog/StyledContent";
+import BlogPostSkeleton from "@/components/blog/BlogPostSkeleton";
 interface Category {
   id: string;
   name: string;
@@ -135,8 +136,8 @@ const BlogPost = () => {
   if (loading) {
     return <>
         <Navbar />
-        <main className="min-h-screen bg-background pt-20 flex items-center justify-center">
-          <p className="text-muted-foreground">লোড হচ্ছে...</p>
+        <main className="min-h-screen bg-background pt-16 sm:pt-20">
+          <BlogPostSkeleton />
         </main>
         <Footer />
       </>;

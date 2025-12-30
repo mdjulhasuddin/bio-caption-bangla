@@ -19,6 +19,7 @@ import { usePlatformsAndMoods } from "@/hooks/usePlatformsAndMoods";
 import { useCustomFonts, getRandomFont, loadCustomFont } from "@/hooks/useCustomFonts";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ImageGeneratorLoader from "@/components/ImageGeneratorLoader";
 import {
   Image as ImageIcon,
   Sparkles,
@@ -554,15 +555,9 @@ const ImageGenerator = () => {
                 </Label>
 
                 {/* Image Preview Area */}
-                <div className="flex items-center justify-center min-h-[250px] sm:min-h-[300px] md:min-h-[400px] max-h-[350px] sm:max-h-[400px] md:max-h-[500px] rounded-xl border-2 border-dashed border-border bg-secondary/30 overflow-hidden">
+                <div className="flex-1 flex items-center justify-center rounded-xl border-2 border-dashed border-border bg-secondary/30 overflow-hidden p-2">
                   {generating ? (
-                    <div className="text-center p-4 sm:p-8">
-                      <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center animate-pulse">
-                        <Wand2 className="w-6 h-6 sm:w-8 sm:h-8 text-primary animate-bounce" />
-                      </div>
-                      <p className="text-sm sm:text-base text-muted-foreground">AI ইমেজ তৈরি করছে...</p>
-                      <p className="text-xs text-muted-foreground mt-1">এটি কয়েক সেকেন্ড সময় নিতে পারে</p>
-                    </div>
+                    <ImageGeneratorLoader message="AI ইমেজ তৈরি করছে..." />
                   ) : generatedImage ? (
                     <img
                       src={generatedImage}
