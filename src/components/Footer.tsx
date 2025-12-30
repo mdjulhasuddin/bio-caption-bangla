@@ -399,7 +399,7 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
                   <Phone className="w-4 h-4 text-white" />
                 </div>
-                যোগাযোগ
+                যোগাযোগ করুন
               </h4>
               <div className="space-y-3">
                 <a href={`mailto:${footerEmail}`} className="flex items-center gap-3 p-3 rounded-xl bg-background/50 hover:bg-background border border-border/30 hover:border-primary/30 transition-all duration-200 group">
