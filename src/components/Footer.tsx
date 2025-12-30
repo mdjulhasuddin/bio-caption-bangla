@@ -63,7 +63,7 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
   const footerEmail = settings.footer_email || "contact@biocaptionbangla.com";
   const footerPhone = settings.footer_phone || "+880 1700-000000";
   const footerAddress = settings.footer_address || "ঢাকা, বাংলাদেশ";
-  const footerCopyright = settings.footer_copyright || `© ${new Date().getFullYear()} ${siteName}. সর্বস্বত্ব সংরক্ষিত।`;
+  const footerCopyright = settings.footer_copyright || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`;
   
   // Newsletter settings
   const newsletterTitle = settings.newsletter_title || "আমাদের নিউজলেটারে সাবস্ক্রাইব করুন";
