@@ -285,6 +285,20 @@ CREATE TABLE public.comments (
 
 
 --
+-- Name: custom_fonts; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.custom_fonts (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    name text NOT NULL,
+    font_file_url text NOT NULL,
+    is_active boolean DEFAULT true NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
 -- Name: fallback_bios; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -362,6 +376,21 @@ CREATE TABLE public.moods (
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
     platform_id uuid,
     emoji text DEFAULT '✨'::text
+);
+
+
+--
+-- Name: newsletter_subscribers; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.newsletter_subscribers (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    email text NOT NULL,
+    is_active boolean DEFAULT true NOT NULL,
+    subscribed_at timestamp with time zone DEFAULT now() NOT NULL,
+    unsubscribed_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 
 
@@ -575,6 +604,14 @@ ALTER TABLE ONLY public.comments
 
 
 --
+-- Name: custom_fonts custom_fonts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.custom_fonts
+    ADD CONSTRAINT custom_fonts_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: fallback_bios fallback_bios_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -620,6 +657,22 @@ ALTER TABLE ONLY public.moods
 
 ALTER TABLE ONLY public.moods
     ADD CONSTRAINT moods_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: newsletter_subscribers newsletter_subscribers_email_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.newsletter_subscribers
+    ADD CONSTRAINT newsletter_subscribers_email_key UNIQUE (email);
+
+
+--
+-- Name: newsletter_subscribers newsletter_subscribers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.newsletter_subscribers
+    ADD CONSTRAINT newsletter_subscribers_pkey PRIMARY KEY (id);
 
 
 --
@@ -874,6 +927,13 @@ CREATE TRIGGER update_comments_updated_at BEFORE UPDATE ON public.comments FOR E
 
 
 --
+-- Name: custom_fonts update_custom_fonts_updated_at; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER update_custom_fonts_updated_at BEFORE UPDATE ON public.custom_fonts FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
 -- Name: fallback_image_templates update_fallback_image_templates_updated_at; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -885,6 +945,13 @@ CREATE TRIGGER update_fallback_image_templates_updated_at BEFORE UPDATE ON publi
 --
 
 CREATE TRIGGER update_moods_updated_at BEFORE UPDATE ON public.moods FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+
+--
+-- Name: newsletter_subscribers update_newsletter_subscribers_updated_at; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER update_newsletter_subscribers_updated_at BEFORE UPDATE ON public.newsletter_subscribers FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
 
 --
@@ -1069,6 +1136,13 @@ CREATE POLICY "Admins can delete site settings" ON public.site_settings FOR DELE
 
 
 --
+-- Name: newsletter_subscribers Admins can delete subscribers; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Admins can delete subscribers" ON public.newsletter_subscribers FOR DELETE USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+
+
+--
 -- Name: site_settings Admins can insert site settings; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -1101,6 +1175,13 @@ CREATE POLICY "Admins can manage comments" ON public.comments USING (public.has_
 --
 
 CREATE POLICY "Admins can manage fallback bios" ON public.fallback_bios USING (public.has_role(auth.uid(), 'admin'::public.app_role)) WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
+
+
+--
+-- Name: custom_fonts Admins can manage fonts; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Admins can manage fonts" ON public.custom_fonts USING (public.has_role(auth.uid(), 'admin'::public.app_role)) WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
 
 
 --
@@ -1181,6 +1262,13 @@ CREATE POLICY "Admins can update site settings" ON public.site_settings FOR UPDA
 
 
 --
+-- Name: newsletter_subscribers Admins can update subscribers; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Admins can update subscribers" ON public.newsletter_subscribers FOR UPDATE USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+
+
+--
 -- Name: fallback_usage Admins can view all fallback usage; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -1206,6 +1294,13 @@ CREATE POLICY "Admins can view all profiles" ON public.profiles FOR SELECT USING
 --
 
 CREATE POLICY "Admins can view all statuses" ON public.user_statuses FOR SELECT USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+
+
+--
+-- Name: newsletter_subscribers Admins can view all subscribers; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Admins can view all subscribers" ON public.newsletter_subscribers FOR SELECT USING (public.has_role(auth.uid(), 'admin'::public.app_role));
 
 
 --
@@ -1241,6 +1336,20 @@ CREATE POLICY "Anyone can read site settings" ON public.site_settings FOR SELECT
 --
 
 CREATE POLICY "Anyone can submit comments" ON public.comments FOR INSERT WITH CHECK (true);
+
+
+--
+-- Name: newsletter_subscribers Anyone can subscribe to newsletter; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Anyone can subscribe to newsletter" ON public.newsletter_subscribers FOR INSERT WITH CHECK (true);
+
+
+--
+-- Name: custom_fonts Anyone can view active fonts; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "Anyone can view active fonts" ON public.custom_fonts FOR SELECT USING ((is_active = true));
 
 
 --
@@ -1449,6 +1558,15 @@ CREATE POLICY "View author profiles for published posts" ON public.profiles FOR 
 
 
 --
+-- Name: profiles View profiles for published statuses; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY "View profiles for published statuses" ON public.profiles FOR SELECT USING ((EXISTS ( SELECT 1
+   FROM public.user_statuses
+  WHERE ((user_statuses.user_id = profiles.user_id) AND (user_statuses.is_published = true)))));
+
+
+--
 -- Name: app_settings; Type: ROW SECURITY; Schema: public; Owner: -
 --
 
@@ -1465,6 +1583,12 @@ ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
 --
 
 ALTER TABLE public.comments ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: custom_fonts; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.custom_fonts ENABLE ROW LEVEL SECURITY;
 
 --
 -- Name: fallback_bios; Type: ROW SECURITY; Schema: public; Owner: -
@@ -1495,6 +1619,12 @@ ALTER TABLE public.image_generations ENABLE ROW LEVEL SECURITY;
 --
 
 ALTER TABLE public.moods ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: newsletter_subscribers; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.newsletter_subscribers ENABLE ROW LEVEL SECURITY;
 
 --
 -- Name: platforms; Type: ROW SECURITY; Schema: public; Owner: -
