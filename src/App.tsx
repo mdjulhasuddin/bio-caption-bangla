@@ -20,7 +20,7 @@ const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Disclaimer = lazy(() => import("./pages/Disclaimer"));
-const PlatformBio = lazy(() => import("./pages/PlatformBio"));
+import PlatformBioWrapper from "./components/PlatformBioWrapper";
 const Auth = lazy(() => import("./pages/Auth"));
 const Admin = lazy(() => import("./pages/Admin"));
 const UserDashboard = lazy(() => import("./pages/UserDashboard"));
@@ -58,7 +58,7 @@ const App = () => (
               <Suspense fallback={<PageLoader />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
-                  <Route path="/bio/:platformId" element={<PlatformBio />} />
+                  <Route path="/bio/:platformId" element={<PlatformBioWrapper />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/about" element={<About />} />
