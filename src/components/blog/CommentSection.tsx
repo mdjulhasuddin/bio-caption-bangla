@@ -30,7 +30,6 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
 
   // Form state
   const [authorName, setAuthorName] = useState("");
-  const [authorEmail, setAuthorEmail] = useState("");
   const [content, setContent] = useState("");
 
   // Reply form state
@@ -80,14 +79,12 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
 
   const MAX_NAME_LENGTH = 100;
   const MAX_CONTENT_LENGTH = 5000;
-  const MAX_EMAIL_LENGTH = 255;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const trimmedName = authorName.trim();
     const trimmedContent = content.trim();
-    const trimmedEmail = authorEmail.trim();
 
     if (!trimmedName || !trimmedContent) {
       toast({
@@ -117,25 +114,6 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
       return;
     }
 
-    if (trimmedEmail && trimmedEmail.length > MAX_EMAIL_LENGTH) {
-      toast({
-        title: "ইমেইল খুব বড়",
-        description: `ইমেইল ${MAX_EMAIL_LENGTH} অক্ষরের মধ্যে হতে হবে`,
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Basic email format validation
-    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      toast({
-        title: "সমস্যা হয়েছে",
-        description: "সঠিক ইমেইল দিন",
-        variant: "destructive",
-      });
-      return;
-    }
-
     setSubmitting(true);
 
     try {
@@ -143,7 +121,6 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
         {
           post_id: postId,
           author_name: trimmedName.substring(0, MAX_NAME_LENGTH),
-          author_email: trimmedEmail ? trimmedEmail.substring(0, MAX_EMAIL_LENGTH) : null,
           content: trimmedContent.substring(0, MAX_CONTENT_LENGTH),
           status: "pending",
           parent_id: null,
@@ -158,7 +135,6 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
       });
 
       setAuthorName("");
-      setAuthorEmail("");
       setContent("");
     } catch (error) {
       console.error("Error submitting comment:", error);
@@ -297,17 +273,6 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
                 placeholder="আপনার নাম"
                 className="mt-1 text-sm sm:text-base h-9 sm:h-10"
                 required
-              />
-            </div>
-            <div>
-              <Label htmlFor="author-email" className="text-sm sm:text-base">ইমেইল (ঐচ্ছিক)</Label>
-              <Input
-                id="author-email"
-                type="email"
-                value={authorEmail}
-                onChange={(e) => setAuthorEmail(e.target.value)}
-                placeholder="আপনার ইমেইল"
-                className="mt-1 text-sm sm:text-base h-9 sm:h-10"
               />
             </div>
           </div>

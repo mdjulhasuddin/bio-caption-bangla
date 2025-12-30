@@ -67,7 +67,6 @@ export type Database = {
       }
       comments: {
         Row: {
-          author_email: string | null
           author_name: string
           content: string
           created_at: string
@@ -78,7 +77,6 @@ export type Database = {
           updated_at: string
         }
         Insert: {
-          author_email?: string | null
           author_name: string
           content: string
           created_at?: string
@@ -89,7 +87,6 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          author_email?: string | null
           author_name?: string
           content?: string
           created_at?: string
