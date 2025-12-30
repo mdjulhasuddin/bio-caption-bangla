@@ -93,8 +93,8 @@ export default {
           },
         },
         "shimmer": {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(100%)" },
         },
         "bounce-soft": {
           "0%, 100%": { transform: "translateY(0)" },
