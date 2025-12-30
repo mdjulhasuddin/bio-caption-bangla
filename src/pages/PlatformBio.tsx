@@ -684,9 +684,17 @@ const PlatformBio = () => {
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-6" style={{
             backgroundColor: `${platformColor}20`
           }}>
-              {IconComponent && <IconComponent className="w-10 h-10" style={{
-              color: platformColor
-            }} />}
+              {platform.icon ? (
+                <img 
+                  src={platform.icon} 
+                  alt={platform.label} 
+                  className="w-10 h-10 object-contain"
+                />
+              ) : (
+                IconComponent && <IconComponent className="w-10 h-10" style={{
+                color: platformColor
+              }} />
+              )}
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               {platform.label} বায়ো ক্যাপশন তৈরি করুন
