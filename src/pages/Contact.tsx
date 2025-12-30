@@ -52,12 +52,23 @@ const Contact = () => {
     <>
       <Helmet>
         <title>যোগাযোগ করুন | Bio Caption Bangla</title>
-        <meta 
-          name="description" 
-          content="Bio Caption Bangla টিমের সাথে যোগাযোগ করুন। আমাদের ইমেইল: contact@biocaptionbangla.com। আপনার প্রশ্ন, মতামত বা পরামর্শ জানাতে আমাদের সাথে যোগাযোগ করুন।" 
-        />
+        <meta name="description" content="Bio Caption Bangla টিমের সাথে যোগাযোগ করুন। আমাদের ইমেইল: contact@biocaptionbangla.com। আপনার প্রশ্ন, মতামত বা পরামর্শ জানাতে আমাদের সাথে যোগাযোগ করুন।" />
         <meta name="keywords" content="যোগাযোগ, Contact Bio Caption Bangla, ইমেইল, সাপোর্ট" />
         <link rel="canonical" href="https://biocaptionbangla.com/contact" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://biocaptionbangla.com/contact" />
+        <meta property="og:title" content="যোগাযোগ করুন | Bio Caption Bangla" />
+        <meta property="og:description" content="Bio Caption Bangla টিমের সাথে যোগাযোগ করুন। আপনার প্রশ্ন বা মতামত জানান।" />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="যোগাযোগ করুন | Bio Caption Bangla" />
+        <meta name="twitter:description" content="Bio Caption Bangla টিমের সাথে যোগাযোগ করুন।" />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
       
       <div className="min-h-screen bg-background">

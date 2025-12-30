@@ -42,6 +42,16 @@ Deno.serve(async (req) => {
       console.error('Error fetching categories:', categoriesError);
     }
 
+    // Fetch all active platforms for bio pages
+    const { data: platforms, error: platformsError } = await supabase
+      .from('platforms')
+      .select('name, updated_at')
+      .eq('is_active', true);
+
+    if (platformsError) {
+      console.error('Error fetching platforms:', platformsError);
+    }
+
     // Build XML sitemap
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -59,7 +69,36 @@ Deno.serve(async (req) => {
     <loc>${siteUrl}/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${siteUrl}/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${siteUrl}/privacy-policy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>${siteUrl}/disclaimer</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>`;
+
+    // Add platform bio pages
+    if (platforms && platforms.length > 0) {
+      for (const platform of platforms) {
+        const lastmod = platform.updated_at ? new Date(platform.updated_at).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+        xml += `
+  <url>
+    <loc>${siteUrl}/bio/${platform.name}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`;
+      }
+    }
 
     // Add blog posts
     if (posts && posts.length > 0) {

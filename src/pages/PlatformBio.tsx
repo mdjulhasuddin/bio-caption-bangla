@@ -666,6 +666,22 @@ const PlatformBio = () => {
       <Helmet>
         <title>{platform.label} বায়ো তৈরি করুন - Bio Caption Bangla</title>
         <meta name="description" content={`${platform.label} এর জন্য সুন্দর বাংলা বায়ো ও ক্যাপশন তৈরি করুন। ফ্রি AI-পাওয়ার্ড ${platform.name} bio generator।`} />
+        <meta name="keywords" content={`${platform.label} বায়ো, ${platform.name} bio Bangla, ${platform.label} ক্যাপশন, সোশ্যাল মিডিয়া বায়ো`} />
+        <link rel="canonical" href={`https://biocaptionbangla.com/bio/${platform.name}`} />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`https://biocaptionbangla.com/bio/${platform.name}`} />
+        <meta property="og:title" content={`${platform.label} বায়ো তৈরি করুন - Bio Caption Bangla`} />
+        <meta property="og:description" content={`${platform.label} এর জন্য সুন্দর বাংলা বায়ো ও ক্যাপশন তৈরি করুন।`} />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${platform.label} বায়ো তৈরি করুন`} />
+        <meta name="twitter:description" content={`${platform.label} এর জন্য বাংলায় বায়ো তৈরি করুন।`} />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
       
       <Navbar />
