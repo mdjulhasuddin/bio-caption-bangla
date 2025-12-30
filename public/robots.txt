@@ -1,14 +1,69 @@
+# Bio Caption Bangla - Robots.txt
+# https://biocaptionbangla.com/
+
+# Allow all search engines
+User-agent: *
+Allow: /
+Allow: /blog
+Allow: /blog/*
+Allow: /bio/*
+Allow: /about
+Allow: /contact
+Allow: /privacy-policy
+Allow: /disclaimer
+
+# Disallow admin and auth pages
+Disallow: /admin
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /profile/*
+
+# Crawl-delay for politeness
+Crawl-delay: 1
+
+# Google
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+# Bing
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
+User-agent: MSNBot
 Allow: /
 
+# Facebook
 User-agent: facebookexternalhit
 Allow: /
 
-User-agent: *
+# Twitter
+User-agent: Twitterbot
 Allow: /
+
+# LinkedIn
+User-agent: LinkedInBot
+Allow: /
+
+# Pinterest
+User-agent: Pinterest
+Allow: /
+
+# WhatsApp
+User-agent: WhatsApp
+Allow: /
+
+# Telegram
+User-agent: TelegramBot
+Allow: /
+
+# Sitemap location
+Sitemap: https://biocaptionbangla.com/sitemap.xml
+
+# Host
+Host: https://biocaptionbangla.com
