@@ -349,7 +349,7 @@ const Footer = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>((props
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center">
                   <ArrowRight className="w-4 h-4 text-primary-foreground" />
                 </div>
-                দ্রুত লিংক
+                গুরুত্বপূর্ণ পেজ লিংক
               </h4>
               <ul className="space-y-2">
                 {quickLinks.map((link) => (
