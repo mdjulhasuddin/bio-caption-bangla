@@ -63,7 +63,7 @@ User-agent: TelegramBot
 Allow: /
 
 # Sitemap location
-Sitemap: https://biocaptionbangla.com/sitemap.xml
+Sitemap: https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/sitemap?siteUrl=https://biocaptionbangla.com
 
 # Host
 Host: https://biocaptionbangla.com
