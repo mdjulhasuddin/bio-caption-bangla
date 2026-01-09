@@ -164,7 +164,7 @@ const BlogPost = () => {
   const ogImage = post.featured_image || `${siteUrl}/og-default.png`;
 
   // JSON-LD Structured Data for Article
-  const jsonLd = {
+  const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": post.title,
@@ -193,11 +193,46 @@ const BlogPost = () => {
     ...(tags.length > 0 && { "keywords": tags.map(t => t.name).join(", ") })
   };
 
+  // JSON-LD Structured Data for BreadcrumbList
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "হোম",
+        "item": siteUrl
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ব্লগ",
+        "item": `${siteUrl}/blog`
+      },
+      ...(category ? [{
+        "@type": "ListItem",
+        "position": 3,
+        "name": category.name,
+        "item": `${siteUrl}/blog?category=${category.slug}`
+      }] : []),
+      {
+        "@type": "ListItem",
+        "position": category ? 4 : 3,
+        "name": post.title,
+        "item": pageUrl
+      }
+    ]
+  };
+
   return <>
       <Helmet>
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
+          {JSON.stringify(articleJsonLd)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbJsonLd)}
         </script>
 
         {/* Basic Meta Tags */}
