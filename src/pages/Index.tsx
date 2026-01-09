@@ -6,9 +6,42 @@ import BlogPreview from "@/components/BlogPreview";
 import Footer from "@/components/Footer";
 
 const Index = () => {
+  // JSON-LD Structured Data for Organization & WebSite
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Bio Caption Bangla",
+    "url": "https://biocaptionbangla.com",
+    "logo": "https://biocaptionbangla.com/favicon.ico",
+    "description": "Facebook, Instagram, TikTok, YouTube সহ ১৬টি প্ল্যাটফর্মের জন্য বাংলায় আকর্ষণীয় বায়ো ও ক্যাপশন তৈরি করুন।",
+    "sameAs": []
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Bio Caption Bangla",
+    "url": "https://biocaptionbangla.com",
+    "description": "AI-পাওয়ার্ড বাংলা বায়ো ও ক্যাপশন জেনারেটর",
+    "inLanguage": "bn-BD",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://biocaptionbangla.com/blog?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  };
+
   return (
     <>
       <Helmet>
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify(organizationJsonLd)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(websiteJsonLd)}
+        </script>
+
         <title>Bio Caption Bangla | সোশ্যাল মিডিয়া বায়ো জেনারেটর</title>
         <meta name="description" content="Facebook, Instagram, TikTok, YouTube সহ ১৬টি প্ল্যাটফর্মের জন্য বাংলায় আকর্ষণীয় বায়ো ও ক্যাপশন তৈরি করুন। AI-পাওয়ার্ড ফ্রি টুল।" />
         <meta name="keywords" content="Bio Caption Bangla, বাংলা বায়ো, Facebook bio Bangla, Instagram bio Bangla, সোশ্যাল মিডিয়া বায়ো" />
