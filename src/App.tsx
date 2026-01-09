@@ -28,6 +28,7 @@ const Profile = lazy(() => import("./pages/Profile"));
 const PublicStatuses = lazy(() => import("./pages/PublicStatuses"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ImageGenerator = lazy(() => import("./pages/ImageGenerator"));
+const Sitemap = lazy(() => import("./pages/Sitemap"));
 
 // Optimized QueryClient with aggressive caching
 const queryClient = new QueryClient({
@@ -71,6 +72,7 @@ const App = () => (
                   <Route path="/profile/:userId" element={<Profile />} />
                   <Route path="/statuses" element={<PublicStatuses />} />
                   <Route path="/image-generator" element={<ImageGenerator />} />
+                  <Route path="/sitemap.xml" element={<Sitemap />} />
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
                 </Routes>
