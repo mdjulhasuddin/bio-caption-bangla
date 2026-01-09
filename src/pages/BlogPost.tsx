@@ -162,8 +162,44 @@ const BlogPost = () => {
   const metaTitle = post.meta_title || post.title;
   const metaDescription = post.meta_description || post.excerpt || post.content.substring(0, 160);
   const ogImage = post.featured_image || `${siteUrl}/og-default.png`;
+
+  // JSON-LD Structured Data for Article
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": post.title,
+    "description": metaDescription,
+    "image": ogImage,
+    "datePublished": post.published_at || post.created_at,
+    "dateModified": post.published_at || post.created_at,
+    "author": {
+      "@type": "Organization",
+      "name": "Bio Caption Bangla",
+      "url": siteUrl
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bio Caption Bangla",
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${siteUrl}/favicon.ico`
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": pageUrl
+    },
+    ...(category && { "articleSection": category.name }),
+    ...(tags.length > 0 && { "keywords": tags.map(t => t.name).join(", ") })
+  };
+
   return <>
       <Helmet>
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLd)}
+        </script>
+
         {/* Basic Meta Tags */}
         <title>{metaTitle} - Bio Caption Bangla</title>
         <meta name="description" content={metaDescription} />
