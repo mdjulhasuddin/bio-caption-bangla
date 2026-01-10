@@ -10,6 +10,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
 import PushAlertScript from "./components/PushAlertScript";
+import { AdSenseScript } from "./components/GoogleAdSense";
 import PageLoader from "./components/PageLoader";
 
 // Lazy load all pages for code splitting
@@ -56,6 +57,7 @@ const App = () => (
               <ScrollToTop />
               <BackToTop />
               <PushAlertScript />
+              <AdSenseScript />
               <Suspense fallback={<PageLoader />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
