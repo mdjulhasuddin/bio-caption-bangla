@@ -16,6 +16,7 @@ import TableOfContents from "@/components/blog/TableOfContents";
 import ReadingProgress from "@/components/blog/ReadingProgress";
 import StyledContent from "@/components/blog/StyledContent";
 import BlogPostSkeleton from "@/components/blog/BlogPostSkeleton";
+import { InContentAd } from "@/components/GoogleAdSense";
 interface Category {
   id: string;
   name: string;
@@ -327,10 +328,16 @@ const BlogPost = () => {
           {/* Table of Contents */}
           {post.show_toc && <TableOfContents content={post.content} />}
 
+          {/* In-Content Ad - Before Content */}
+          <InContentAd className="my-6" />
+
           {/* Post Content */}
           <div className="prose-container">
             <StyledContent content={post.content} />
           </div>
+
+          {/* In-Content Ad - After Content */}
+          <InContentAd className="my-8" />
 
           {/* Post Reactions */}
           <PostReactions postId={post.id} />
