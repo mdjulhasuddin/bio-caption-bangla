@@ -15,7 +15,7 @@ interface GoogleAdSenseProps {
   style?: React.CSSProperties;
 }
 
-// AdSense Script Loader - loads the main AdSense script
+// AdSense Script Loader - loads the main AdSense script with Auto Ads support
 export const AdSenseScript = () => {
   const { settings, isLoading } = useSiteSettingsMap();
   
@@ -24,6 +24,7 @@ export const AdSenseScript = () => {
     
     const isEnabled = settings.adsense_enabled === 'true';
     const publisherId = settings.adsense_publisher_id;
+    const autoAdsEnabled = settings.adsense_auto_ads === 'true';
     
     if (!isEnabled || !publisherId) return;
     
@@ -31,12 +32,31 @@ export const AdSenseScript = () => {
     const existingScript = document.querySelector(`script[src*="pagead2.googlesyndication.com"]`);
     if (existingScript) return;
     
-    // Create and append AdSense script
+    // Create and append AdSense script with Auto Ads support
     const script = document.createElement('script');
     script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`;
     script.async = true;
     script.crossOrigin = 'anonymous';
+    
+    // Enable Auto Ads if configured
+    if (autoAdsEnabled) {
+      script.setAttribute('data-overlays', 'bottom');
+    }
+    
     document.head.appendChild(script);
+    
+    // Initialize Auto Ads if enabled
+    if (autoAdsEnabled) {
+      const initScript = document.createElement('script');
+      initScript.innerHTML = `
+        (adsbygoogle = window.adsbygoogle || []).push({
+          google_ad_client: "${publisherId}",
+          enable_page_level_ads: true,
+          overlays: {bottom: true}
+        });
+      `;
+      document.head.appendChild(initScript);
+    }
     
     return () => {
       // Cleanup is not typically done for AdSense

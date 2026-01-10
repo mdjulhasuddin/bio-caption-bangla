@@ -419,6 +419,24 @@ const GeneralSettings = () => {
                   />
                 </div>
 
+                {/* Auto Ads Toggle */}
+                <div className="flex items-center justify-between p-4 border rounded-lg bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-950/20 dark:to-blue-950/20">
+                  <div>
+                    <Label htmlFor="adsense_auto_ads" className="flex items-center gap-2">
+                      Auto Ads সক্রিয়
+                      <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">প্রস্তাবিত</span>
+                    </Label>
+                    <p className="text-sm text-muted-foreground">Google কে স্বয়ংক্রিয়ভাবে সেরা জায়গায় বিজ্ঞাপন দেখাতে দিন</p>
+                  </div>
+                  <Switch
+                    checked={localSettings['adsense_auto_ads'] === 'true'}
+                    onCheckedChange={(checked) => {
+                      handleChange('adsense_auto_ads', checked ? 'true' : 'false');
+                      updateSetting.mutate({ key: 'adsense_auto_ads', value: checked ? 'true' : 'false' });
+                    }}
+                  />
+                </div>
+
                 {/* Publisher ID */}
                 <div className="space-y-2">
                   <Label htmlFor="adsense_publisher_id">AdSense Publisher ID</Label>
