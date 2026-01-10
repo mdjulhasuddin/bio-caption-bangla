@@ -17,87 +17,77 @@
 
     <!-- Preload CSS -->
     <link rel="preload" href="/assets/index-CWZIH6lp.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript>
-      <link rel="stylesheet" href="/assets/index-CWZIH6lp.css" />
-    </noscript>
+    <noscript><link rel="stylesheet" href="/assets/index-CWZIH6lp.css" /></noscript>
 
-    <!-- Primary Meta Tags -->
+    <!-- DEFAULT META (Fallback for bots) -->
     <title>Bio Caption Bangla</title>
-    <meta name="title" content="Bio Caption Bangla" />
     <meta
       name="description"
-      content="Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন। ১০০% ফ্রি AI টুল, রেজিস্ট্রেশন নেই।"
+      content="বাংলা ক্যাপশন, বায়ো ও সোশ্যাল মিডিয়া কনটেন্টের সেরা সংগ্রহ। ১০০% ফ্রি AI টুল।"
     />
-    <meta
-      name="keywords"
-      content="Bio Caption Bangla, বাংলা বাযো, Facebook bio Bangla, Instagram bio Bangla, TikTok bio বাংলা, YouTube bio, সোশ্যাল মিডিয়া বায়ো, বায়ো জেনারেটর, ক্যাপশন জেনারেটর, বাংলা ক্যাপশন, স্ট্যাটাস বাংলা, AI bio generator, free bio maker"
-    />
-    <meta name="author" content="Bio Caption Bangla" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="bingbot" content="index, follow" />
 
-    <!-- non-standard language meta) -->
-    <!-- <meta name="language" content="bn-BD" /> -->
-
-    <!-- Alternate Language (MATCHES html lang) -->
-    <link rel="alternate" hreflang="bn-BD" href="https://biocaptionbangla.com/" />
-    <link rel="alternate" hreflang="x-default" href="https://biocaptionbangla.com/" />
-
-    <!-- Open Graph -->
+    <!-- Open Graph Default -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://biocaptionbangla.com/" />
     <meta property="og:title" content="Bio Caption Bangla" />
-    <meta
-      property="og:description"
-      content="Facebook, Instagram, TikTok, YouTube সহ ১৬টি প্ল্যাটফর্মের জন্য বাংলায় আকর্ষণীয় বায়ো ও ক্যাপশন তৈরি করুন। AI-পাওয়ার্ড ফ্রি টুল।"
-    />
+    <meta property="og:description" content="বাংলা ক্যাপশন, বায়ো ও সোশ্যাল মিডিয়া কনটেন্টের সেরা সংগ্রহ।" />
     <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Bio Caption Bangla" />
-    <meta property="og:locale" content="bn_BD" />
     <meta property="og:site_name" content="Bio Caption Bangla" />
 
-    <!-- Twitter -->
+    <!-- Twitter Default -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://biocaptionbangla.com/" />
     <meta name="twitter:title" content="Bio Caption Bangla" />
-    <meta
-      name="twitter:description"
-      content="Facebook, Instagram, TikTok, YouTube সহ ১৬টি প্ল্যাটফর্মের জন্য বাংলায় আকর্ষণীয় বায়ো ও ক্যাপশন তৈরি করুন।"
-    />
+    <meta name="twitter:description" content="বাংলা ক্যাপশন, বায়ো ও সোশ্যাল মিডিয়া কনটেন্টের সেরা সংগ্রহ।" />
     <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
-    <meta name="twitter:site" content="@BioCaptionBangla" />
-    <meta name="twitter:creator" content="@BioCaptionBangla" />
 
-    <!-- Theme -->
-    <meta name="theme-color" content="#10B981" />
-    <meta name="msapplication-TileColor" content="#10B981" />
+    <!-- AUTO SEO (ALL PAGES / POSTS) -->
+    <script>
+      (function () {
+        const SITE_NAME = "Bio Caption Bangla";
+        const DEFAULT_DESC =
+          "বাংলা ক্যাপশন, বায়ো ও সোশ্যাল মিডিয়া কনটেন্টের সেরা সংগ্রহ। ১০০% ফ্রি AI টুল।";
 
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.maateen.me" />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        const path = window.location.pathname.replace(/\/$/, "");
+        const slug = path.split("/").pop();
 
-    <!-- Fonts -->
-    <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+        function formatSlug(text) {
+          return decodeURIComponent(text || "")
+            .replace(/[-_]/g, " ")
+            .replace(/\b\w/g, l => l.toUpperCase())
+            .trim();
+        }
 
-    <!-- JSON-LD Structured Data -->
+        const h1 = document.querySelector("h1")?.innerText?.trim();
+        const title = h1
+          ? `${h1} | ${SITE_NAME}`
+          : slug
+          ? `${formatSlug(slug)} | ${SITE_NAME}`
+          : SITE_NAME;
+
+        const firstP = document.querySelector("p")?.innerText?.trim();
+        const description = firstP ? firstP.substring(0, 160) : DEFAULT_DESC;
+
+        document.title = title;
+
+        function setMeta(attr, key, value) {
+          let tag = document.querySelector(`meta[${attr}="${key}"]`);
+          if (!tag) {
+            tag = document.createElement("meta");
+            tag.setAttribute(attr, key);
+            document.head.appendChild(tag);
+          }
+          tag.setAttribute("content", value);
+        }
+
+        setMeta("name", "description", description);
+        setMeta("property", "og:title", title);
+        setMeta("property", "og:description", description);
+        setMeta("property", "og:url", window.location.href);
+        setMeta("name", "twitter:title", title);
+        setMeta("name", "twitter:description", description);
+      })();
+    </script>
+
+    <!-- STRUCTURED DATA (SAFE – SITE WIDE) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -107,18 +97,9 @@
             "@id": "https://biocaptionbangla.com/#website",
             "url": "https://biocaptionbangla.com/",
             "name": "Bio Caption Bangla",
-            "description": "Facebook, Instagram, TikTok, YouTube সহ ১৬টি প্ল্যাটফর্মের জন্য বাংলায় আকর্ষণীয় বায়ো ও ক্যাপশন তৈরি করুন।",
             "inLanguage": "bn-BD",
             "publisher": {
               "@id": "https://biocaptionbangla.com/#organization"
-            },
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://biocaptionbangla.com/blog?search={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
             }
           },
           {
@@ -136,13 +117,7 @@
               "https://facebook.com/biocaptionbangla",
               "https://twitter.com/BioCaptionBangla",
               "https://instagram.com/biocaptionbangla"
-            ],
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "contactType": "customer service",
-              "email": "smjulhaskhan@gmail.com",
-              "availableLanguage": ["Bengali", "English"]
-            }
+            ]
           },
           {
             "@type": "SoftwareApplication",
@@ -154,68 +129,12 @@
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "BDT"
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "ratingCount": "150",
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "description": "AI-পাওয়ার্ড বাংলা বায়ো ও ক্যাপশন জেনারেটর। Facebook, Instagram, TikTok, YouTube সহ ১৬টি প্ল্যাটফর্মের জন্য।",
-            "featureList": [
-              "১৬+ সোশ্যাল মিডিয়া প্ল্যাটফর্ম সাপোর্ট",
-              "AI-পাওয়ার্ড বায়ো জেনারেশন",
-              "১০০% ফ্রি",
-              "কোন রেজিস্ট্রেশন লাগবে না",
-              "বাংলা ও ইংলিশ বায়ো"
-            ]
-          },
-          {
-            "@type": "BreadcrumbList",
-            "@id": "https://biocaptionbangla.com/#breadcrumb",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "হোম",
-                "item": "https://biocaptionbangla.com/"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://biocaptionbangla.com/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Bio Caption Bangla কি ফ্রি?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "হ্যাঁ, Bio Caption Bangla সম্পূর্ণ ফ্রি। আপনি বিনামূল্যে সব ফিচার ব্যবহার করতে পারবেন।"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "কোন কোন প্ল্যাটফর্মের জন্য বায়ো তৈরি করা যায়?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Facebook, Instagram, TikTok, YouTube, Twitter, LinkedIn, WhatsApp, Telegram সহ ১৬টি প্ল্যাটফর্মের জন্য বায়ো তৈরি করা যায়।"
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "রেজিস্ট্রেশন লাগবে কি?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "না, বায়ো তৈরি করতে কোন রেজিস্ট্রেশন লাগবে না। সরাসরি ব্যবহার করতে পারবেন।"
-                }
-              }
-            ]
+            }
           }
         ]
       }
     </script>
+
     <script type="module" crossorigin src="/assets/index-BOYhZy1U.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CWZIH6lp.css" />
   </head>
