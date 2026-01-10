@@ -1,5 +1,10 @@
-# Bio Caption Bangla - Robots.txt
-# https://biocaptionbangla.com/
+# robots.txt
+# Website: https://biocaptionbangla.com/
+# Global SEO & Social Media Indexing Configuration
+
+# ==================================================
+# Default Rule – All Search Engines Worldwide
+# ==================================================
 
 # Allow all search engines
 User-agent: *
@@ -12,37 +17,103 @@ Allow: /contact
 Allow: /privacy-policy
 Allow: /disclaimer
 
-# Disallow admin and auth pages
+User-agent: *
 Disallow: /admin
 Disallow: /auth
 Disallow: /dashboard
 Disallow: /profile/*
+Disallow: /index-url.php
+Disallow: /admin-index.php
+Allow: /
 
-# Crawl-delay for politeness
-Crawl-delay: 1
-
+# ==================================================
 # Google
+# ==================================================
 User-agent: Googlebot
 Allow: /
 
 User-agent: Googlebot-Image
 Allow: /
 
-User-agent: Googlebot-Mobile
+User-agent: Googlebot-News
 Allow: /
 
-# Bing
+User-agent: AdsBot-Google
+Allow: /
+
+# ==================================================
+# Bing / Yahoo / DuckDuckGo
+# ==================================================
 User-agent: Bingbot
 Allow: /
 
-User-agent: MSNBot
+# ==================================================
+# Yandex (Russia)
+# ==================================================
+User-agent: Yandex
 Allow: /
 
-# Facebook
+# ==================================================
+# Baidu (China)
+# ==================================================
+User-agent: Baiduspider
+Allow: /
+
+# ==================================================
+# Naver (South Korea)
+# ==================================================
+User-agent: Yeti
+Allow: /
+
+# ==================================================
+# Seznam (Czech Republic)
+# ==================================================
+User-agent: SeznamBot
+Allow: /
+
+# ==================================================
+# Brave Search
+# ==================================================
+User-agent: Bravebot
+Allow: /
+
+# ==================================================
+# Ecosia
+# ==================================================
+User-agent: Ecosia
+Allow: /
+
+# ==================================================
+# Qwant
+# ==================================================
+User-agent: Qwantify
+Allow: /
+
+# ==================================================
+# Startpage
+# ==================================================
+User-agent: Startpage
+Allow: /
+
+# ==================================================
+# Mojeek
+# ==================================================
+User-agent: MojeekBot
+Allow: /
+
+# ==================================================
+# Social Media Crawlers (All Major Platforms)
+# ==================================================
+
+# Facebook / Meta
 User-agent: facebookexternalhit
 Allow: /
 
-# Twitter
+# Instagram (Meta)
+User-agent: Instagram
+Allow: /
+
+# Twitter / X
 User-agent: Twitterbot
 Allow: /
 
@@ -62,8 +133,37 @@ Allow: /
 User-agent: TelegramBot
 Allow: /
 
-# Sitemap location
-Sitemap: https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/sitemap?siteUrl=https://biocaptionbangla.com
+# Discord
+User-agent: Discordbot
+Allow: /
 
-# Host
-Host: https://biocaptionbangla.com
+# Reddit
+User-agent: Redditbot
+Allow: /
+
+# Snapchat
+User-agent: Snapbot
+Allow: /
+
+# TikTok
+User-agent: TikTokSpider
+Allow: /
+
+# Quora
+User-agent: QuoraBot
+Allow: /
+
+# Slack
+User-agent: Slackbot
+Allow: /
+
+# Skype
+User-agent: SkypeUriPreview
+Allow: /
+
+# ==================================================
+# Sitemap
+# ==================================================
+Sitemap: https://biocaptionbangla.com/sitemap.php
+Sitemap: https://biocaptionbangla.com/sitemap.xml
+Sitemap: https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/sitemap?siteUrl=https://biocaptionbangla.com
