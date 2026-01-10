@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { useSiteSettings, useUpdateSiteSetting, SiteSetting } from '@/hooks/useSiteSettings';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { Settings, Palette, Layout, Globe, Upload, Save, Image, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, Linkedin, Bell } from 'lucide-react';
+import { Settings, Palette, Layout, Globe, Upload, Save, Image, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, Linkedin, Bell, DollarSign } from 'lucide-react';
 
 const GeneralSettings = () => {
   const { data: settings, isLoading } = useSiteSettings();
@@ -388,56 +388,71 @@ const GeneralSettings = () => {
 
         {/* Integrations Settings */}
         <TabsContent value="integrations">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Bell className="h-5 w-5" />
-                পুশ নোটিফিকেশন (PushAlert)
-              </CardTitle>
-              <CardDescription>
-                PushAlert ব্যবহার করে ওয়েব পুশ নোটিফিকেশন পাঠান।{' '}
-                <a href="https://pushalert.co" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                  PushAlert.co
-                </a> থেকে Website ID নিন।
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {getSettingsByGroup('integrations').map((setting) => {
-                if (setting.setting_type === 'boolean') {
-                  return (
-                    <div key={setting.setting_key} className="flex items-center justify-between p-4 border rounded-lg">
-                      <div>
-                        <Label htmlFor={setting.setting_key}>{setting.label}</Label>
-                        {setting.description && (
-                          <p className="text-sm text-muted-foreground">{setting.description}</p>
-                        )}
-                      </div>
-                      <Switch
-                        checked={localSettings[setting.setting_key] === 'true'}
-                        onCheckedChange={(checked) => {
-                          handleChange(setting.setting_key, checked ? 'true' : 'false');
-                          updateSetting.mutate({ key: setting.setting_key, value: checked ? 'true' : 'false' });
-                        }}
-                      />
-                    </div>
-                  );
-                }
-                
-                return (
-                  <div key={setting.setting_key} className="space-y-2">
-                    <Label htmlFor={setting.setting_key}>{setting.label}</Label>
-                    {setting.description && (
-                      <p className="text-sm text-muted-foreground">{setting.description}</p>
-                    )}
+          <div className="space-y-6">
+            {/* Google AdSense Section */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <DollarSign className="h-5 w-5" />
+                  Google AdSense
+                </CardTitle>
+                <CardDescription>
+                  Google AdSense ব্যবহার করে ওয়েবসাইটে বিজ্ঞাপন দেখান।{' '}
+                  <a href="https://adsense.google.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    AdSense
+                  </a> থেকে Publisher ID ও Ad Slot ID নিন।
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* AdSense Enabled Toggle */}
+                <div className="flex items-center justify-between p-4 border rounded-lg">
+                  <div>
+                    <Label htmlFor="adsense_enabled">Google AdSense সক্রিয়</Label>
+                    <p className="text-sm text-muted-foreground">Google AdSense বিজ্ঞাপন চালু/বন্ধ করুন</p>
+                  </div>
+                  <Switch
+                    checked={localSettings['adsense_enabled'] === 'true'}
+                    onCheckedChange={(checked) => {
+                      handleChange('adsense_enabled', checked ? 'true' : 'false');
+                      updateSetting.mutate({ key: 'adsense_enabled', value: checked ? 'true' : 'false' });
+                    }}
+                  />
+                </div>
+
+                {/* Publisher ID */}
+                <div className="space-y-2">
+                  <Label htmlFor="adsense_publisher_id">AdSense Publisher ID</Label>
+                  <p className="text-sm text-muted-foreground">আপনার Google AdSense Publisher ID (যেমন: ca-pub-XXXXXXXXXXXXXXXX)</p>
+                  <div className="flex gap-2">
+                    <Input
+                      id="adsense_publisher_id"
+                      value={localSettings['adsense_publisher_id'] || ''}
+                      onChange={(e) => handleChange('adsense_publisher_id', e.target.value)}
+                      placeholder="ca-pub-XXXXXXXXXXXXXXXX"
+                    />
+                    <Button 
+                      onClick={() => handleSave('adsense_publisher_id')}
+                      disabled={updateSetting.isPending}
+                      size="sm"
+                    >
+                      <Save className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Ad Slots */}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="adsense_ad_slot_header">Header Ad Slot ID</Label>
                     <div className="flex gap-2">
                       <Input
-                        id={setting.setting_key}
-                        value={localSettings[setting.setting_key] || ''}
-                        onChange={(e) => handleChange(setting.setting_key, e.target.value)}
-                        placeholder="আপনার PushAlert Website ID"
+                        id="adsense_ad_slot_header"
+                        value={localSettings['adsense_ad_slot_header'] || ''}
+                        onChange={(e) => handleChange('adsense_ad_slot_header', e.target.value)}
+                        placeholder="1234567890"
                       />
                       <Button 
-                        onClick={() => handleSave(setting.setting_key)}
+                        onClick={() => handleSave('adsense_ad_slot_header')}
                         disabled={updateSetting.isPending}
                         size="sm"
                       >
@@ -445,24 +460,161 @@ const GeneralSettings = () => {
                       </Button>
                     </div>
                   </div>
-                );
-              })}
-              
-              <div className="p-4 bg-muted rounded-lg space-y-3">
-                <h4 className="font-medium flex items-center gap-2">
-                  <Bell className="h-4 w-4" />
-                  সেটআপ গাইড
-                </h4>
-                <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
-                  <li><a href="https://pushalert.co" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">PushAlert.co</a> এ গিয়ে ফ্রি অ্যাকাউন্ট তৈরি করুন</li>
-                  <li>আপনার ওয়েবসাইট যোগ করুন এবং Website ID কপি করুন</li>
-                  <li>উপরের ফিল্ডে Website ID পেস্ট করুন</li>
-                  <li>"পুশ নোটিফিকেশন সক্রিয়" অন করুন</li>
-                  <li>PushAlert Dashboard থেকে নোটিফিকেশন পাঠান</li>
-                </ol>
-              </div>
-            </CardContent>
-          </Card>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="adsense_ad_slot_sidebar">Sidebar Ad Slot ID</Label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="adsense_ad_slot_sidebar"
+                        value={localSettings['adsense_ad_slot_sidebar'] || ''}
+                        onChange={(e) => handleChange('adsense_ad_slot_sidebar', e.target.value)}
+                        placeholder="1234567890"
+                      />
+                      <Button 
+                        onClick={() => handleSave('adsense_ad_slot_sidebar')}
+                        disabled={updateSetting.isPending}
+                        size="sm"
+                      >
+                        <Save className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="adsense_ad_slot_content">In-Content Ad Slot ID</Label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="adsense_ad_slot_content"
+                        value={localSettings['adsense_ad_slot_content'] || ''}
+                        onChange={(e) => handleChange('adsense_ad_slot_content', e.target.value)}
+                        placeholder="1234567890"
+                      />
+                      <Button 
+                        onClick={() => handleSave('adsense_ad_slot_content')}
+                        disabled={updateSetting.isPending}
+                        size="sm"
+                      >
+                        <Save className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="adsense_ad_slot_footer">Footer Ad Slot ID</Label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="adsense_ad_slot_footer"
+                        value={localSettings['adsense_ad_slot_footer'] || ''}
+                        onChange={(e) => handleChange('adsense_ad_slot_footer', e.target.value)}
+                        placeholder="1234567890"
+                      />
+                      <Button 
+                        onClick={() => handleSave('adsense_ad_slot_footer')}
+                        disabled={updateSetting.isPending}
+                        size="sm"
+                      >
+                        <Save className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-muted rounded-lg space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <DollarSign className="h-4 w-4" />
+                    AdSense সেটআপ গাইড
+                  </h4>
+                  <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
+                    <li><a href="https://adsense.google.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google AdSense</a> এ গিয়ে অ্যাকাউন্ট তৈরি/লগইন করুন</li>
+                    <li>আপনার ওয়েবসাইট যোগ করুন এবং Publisher ID (ca-pub-XXXX) কপি করুন</li>
+                    <li>উপরের Publisher ID ফিল্ডে পেস্ট করুন</li>
+                    <li>AdSense এ Ad Unit তৈরি করুন এবং Ad Slot ID গুলো সংগ্রহ করুন</li>
+                    <li>"Google AdSense সক্রিয়" অন করুন</li>
+                    <li><strong>গুরুত্বপূর্ণ:</strong> public/ads.txt ফাইলে আপনার Publisher ID আপডেট করুন</li>
+                  </ol>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* PushAlert Section */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Bell className="h-5 w-5" />
+                  পুশ নোটিফিকেশন (PushAlert)
+                </CardTitle>
+                <CardDescription>
+                  PushAlert ব্যবহার করে ওয়েব পুশ নোটিফিকেশন পাঠান।{' '}
+                  <a href="https://pushalert.co" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    PushAlert.co
+                  </a> থেকে Website ID নিন।
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {getSettingsByGroup('integrations')
+                  .filter(s => s.setting_key.startsWith('pushalert'))
+                  .map((setting) => {
+                  if (setting.setting_type === 'boolean') {
+                    return (
+                      <div key={setting.setting_key} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div>
+                          <Label htmlFor={setting.setting_key}>{setting.label}</Label>
+                          {setting.description && (
+                            <p className="text-sm text-muted-foreground">{setting.description}</p>
+                          )}
+                        </div>
+                        <Switch
+                          checked={localSettings[setting.setting_key] === 'true'}
+                          onCheckedChange={(checked) => {
+                            handleChange(setting.setting_key, checked ? 'true' : 'false');
+                            updateSetting.mutate({ key: setting.setting_key, value: checked ? 'true' : 'false' });
+                          }}
+                        />
+                      </div>
+                    );
+                  }
+                  
+                  return (
+                    <div key={setting.setting_key} className="space-y-2">
+                      <Label htmlFor={setting.setting_key}>{setting.label}</Label>
+                      {setting.description && (
+                        <p className="text-sm text-muted-foreground">{setting.description}</p>
+                      )}
+                      <div className="flex gap-2">
+                        <Input
+                          id={setting.setting_key}
+                          value={localSettings[setting.setting_key] || ''}
+                          onChange={(e) => handleChange(setting.setting_key, e.target.value)}
+                          placeholder="আপনার PushAlert Website ID"
+                        />
+                        <Button 
+                          onClick={() => handleSave(setting.setting_key)}
+                          disabled={updateSetting.isPending}
+                          size="sm"
+                        >
+                          <Save className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+                
+                <div className="p-4 bg-muted rounded-lg space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <Bell className="h-4 w-4" />
+                    সেটআপ গাইড
+                  </h4>
+                  <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
+                    <li><a href="https://pushalert.co" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">PushAlert.co</a> এ গিয়ে ফ্রি অ্যাকাউন্ট তৈরি করুন</li>
+                    <li>আপনার ওয়েবসাইট যোগ করুন এবং Website ID কপি করুন</li>
+                    <li>উপরের ফিল্ডে Website ID পেস্ট করুন</li>
+                    <li>"পুশ নোটিফিকেশন সক্রিয়" অন করুন</li>
+                    <li>PushAlert Dashboard থেকে নোটিফিকেশন পাঠান</li>
+                  </ol>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </TabsContent>
       </Tabs>
     </div>
