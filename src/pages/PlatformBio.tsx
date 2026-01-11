@@ -663,7 +663,7 @@ const PlatformBio = () => {
     }
   };
   return <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>{platform.label} বায়ো তৈরি করুন - Bio Caption Bangla</title>
         <meta name="description" content={`${platform.label} এর জন্য সুন্দর বাংলা বায়ো ও ক্যাপশন তৈরি করুন। ফ্রি AI-পাওয়ার্ড ${platform.name} bio generator।`} />
         <meta name="keywords" content={`${platform.label} বায়ো, ${platform.name} bio Bangla, ${platform.label} ক্যাপশন, সোশ্যাল মিডিয়া বায়ো`} />
