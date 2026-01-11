@@ -34,12 +34,12 @@ const Index = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
 
-        <title>Bio Caption Bangla</title>
+        <title>Bio Caption Bangla - বাংলায় বায়ো ও ক্যাপশন তৈরি করুন</title>
         <meta
           name="description"
           content="Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন। ১০০% ফ্রি AI টুল, রেজিস্ট্রেশন নেই।"
@@ -53,23 +53,27 @@ const Index = () => {
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://biocaptionbangla.com/" />
-        <meta property="og:title" content="Bio Caption Bangla" />
+        <meta property="og:title" content="Bio Caption Bangla - বাংলায় বায়ো ও ক্যাপশন তৈরি করুন" />
         <meta
           property="og:description"
           content="Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন। ১০০% ফ্রি AI টুল, রেজিস্ট্রেশন নেই।"
         />
         <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:locale" content="bn_BD" />
+        <meta property="og:site_name" content="Bio Caption Bangla" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://biocaptionbangla.com/" />
-        <meta name="twitter:title" content="Bio Caption Bangla" />
+        <meta name="twitter:title" content="Bio Caption Bangla - বাংলায় বায়ো ও ক্যাপশন তৈরি করুন" />
         <meta
           name="twitter:description"
           content="Facebook, Instagram, TikTok সহ ১৬টি প্ল্যাটফর্মের জন্য বাংলায় বায়ো তৈরি করুন।"
         />
         <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta name="twitter:site" content="@BioCaptionBangla" />
       </Helmet>
 
       <div className="min-h-screen bg-background">

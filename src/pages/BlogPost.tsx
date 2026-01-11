@@ -227,7 +227,7 @@ const BlogPost = () => {
   };
 
   return <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify(articleJsonLd)}
