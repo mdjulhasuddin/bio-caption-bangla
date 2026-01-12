@@ -297,6 +297,15 @@ const BlogPost = () => {
               {post.title}
             </h1>
 
+            {/* Post Description/Excerpt */}
+            {post.excerpt && (
+              <div className="mb-4 sm:mb-5 p-4 sm:p-5 bg-secondary/30 border border-border/50 rounded-xl">
+                <p className="text-base sm:text-lg text-muted-foreground font-bengali leading-relaxed">
+                  {post.excerpt}
+                </p>
+              </div>
+            )}
+
             {/* Meta Info */}
             <div className="flex flex-col gap-3 sm:gap-4">
               {/* Meta Info Row - Date, Time, Views, Bookmark (on mobile) */}
