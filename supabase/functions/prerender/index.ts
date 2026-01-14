@@ -45,10 +45,13 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Default meta data
-    let title = "বাংলা বায়ো জেনারেটর | AI দিয়ে সোশ্যাল মিডিয়া বায়ো তৈরি করুন";
-    let description = "বাংলা ভাষায় Facebook, Instagram, YouTube, TikTok ও অন্যান্য সোশ্যাল মিডিয়ার জন্য AI দিয়ে প্রফেশনাল বায়ো তৈরি করুন। সম্পূর্ণ বিনামূল্যে!";
-    let image = "https://gdgughttpsetlqplqmnn.supabase.co/storage/v1/object/public/public-assets/og-image.png";
-    let canonicalUrl = `https://bangla-bio.lovable.app${path}`;
+    const siteUrl = url.searchParams.get("siteUrl") || "https://biocaptionbangla.com";
+
+    let title = "Bio Caption Bangla | বাংলা বায়ো, ক্যাপশন ও স্ট্যাটাস";
+    let description =
+      "Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন।";
+    let image = `${siteUrl}/og-image.png`;
+    let canonicalUrl = `${siteUrl}${path}`;
     let type = "website";
 
     // Check if it's a blog post
@@ -60,14 +63,12 @@ serve(async (req) => {
         .select("title, excerpt, meta_description, meta_title, featured_image")
         .eq("slug", slug)
         .eq("status", "published")
-        .single();
+        .maybeSingle();
 
       if (post) {
         title = post.meta_title || post.title || title;
         description = post.meta_description || post.excerpt || description;
-        if (post.featured_image) {
-          image = post.featured_image;
-        }
+        if (post.featured_image) image = post.featured_image;
         type = "article";
       }
     }
@@ -75,38 +76,18 @@ serve(async (req) => {
     // Check if it's a platform bio page
     const platformMatch = path.match(/^\/bio\/([^\/]+)$/);
     if (platformMatch) {
-      const platformId = platformMatch[1];
+      const platformName = platformMatch[1];
       const { data: platform } = await supabase
         .from("platforms")
         .select("name, label")
-        .eq("id", platformId)
-        .single();
+        .eq("name", platformName)
+        .eq("is_active", true)
+        .maybeSingle();
 
       if (platform) {
-        title = `${platform.label} বায়ো জেনারেটর | ${platform.name} এর জন্য বাংলা বায়ো`;
-        description = `${platform.label} এর জন্য AI দিয়ে আকর্ষণীয় বাংলা বায়ো তৈরি করুন। বিভিন্ন মুড ও স্টাইলে প্রফেশনাল ${platform.name} বায়ো জেনারেট করুন বিনামূল্যে।`;
+        title = `${platform.label} বায়ো তৈরি করুন | Bio Caption Bangla`;
+        description = `${platform.label} এর জন্য AI দিয়ে আকর্ষণীয় বাংলা বায়ো তৈরি করুন। ফ্রি ${platform.name} bio generator।`;
       }
-    }
-
-    // Check for other pages
-    if (path === "/blog") {
-      title = "ব্লগ | বাংলা বায়ো জেনারেটর";
-      description = "সোশ্যাল মিডিয়া টিপস, বায়ো আইডিয়া এবং ডিজিটাল মার্কেটিং সম্পর্কে বাংলায় আর্টিকেল পড়ুন।";
-    } else if (path === "/about") {
-      title = "আমাদের সম্পর্কে | বাংলা বায়ো জেনারেটর";
-      description = "বাংলা বায়ো জেনারেটর সম্পর্কে জানুন - আমাদের মিশন, ভিশন এবং কীভাবে আমরা বাংলাদেশি ইউজারদের সাহায্য করছি।";
-    } else if (path === "/contact") {
-      title = "যোগাযোগ | বাংলা বায়ো জেনারেটর";
-      description = "আমাদের সাথে যোগাযোগ করুন। আপনার প্রশ্ন, সাজেশন বা ফিডব্যাক শেয়ার করুন।";
-    } else if (path === "/privacy-policy") {
-      title = "প্রাইভেসি পলিসি | বাংলা বায়ো জেনারেটর";
-      description = "বাংলা বায়ো জেনারেটর এর প্রাইভেসি পলিসি পড়ুন। আমরা কীভাবে আপনার ডেটা সংরক্ষণ ও ব্যবহার করি।";
-    } else if (path === "/disclaimer") {
-      title = "ডিসক্লেইমার | বাংলা বায়ো জেনারেটর";
-      description = "বাংলা বায়ো জেনারেটর ব্যবহারের শর্তাবলী ও ডিসক্লেইমার পড়ুন।";
-    } else if (path === "/image-generator") {
-      title = "বায়ো ইমেজ জেনারেটর | বাংলা বায়ো";
-      description = "আপনার বায়ো দিয়ে সুন্দর ইমেজ তৈরি করুন। বিভিন্ন থিম ও স্টাইলে বায়ো ইমেজ জেনারেট করুন।";
     }
 
     // Generate HTML response for bots
