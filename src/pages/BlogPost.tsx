@@ -130,40 +130,31 @@ const BlogPost = () => {
     }
     return count.toString();
   };
+  // Canonical base (used by Google/search + sharing previews)
+  const canonicalBase = "https://biocaptionbangla.com";
+  const siteUrl = canonicalBase;
 
-  // Get current page URL for OG tags
-  const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const siteUrl = typeof window !== 'undefined' ? window.location.origin : '';
-  if (loading) {
-    return <>
-        <Navbar />
-        <main className="min-h-screen bg-background pt-16 sm:pt-20">
-          <BlogPostSkeleton />
-        </main>
-        <Footer />
-      </>;
-  }
-  if (!post) {
-    return <>
-        <Navbar />
-        <main className="min-h-screen bg-background pt-20 flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-foreground mb-4">পোস্ট পাওয়া যায়নি</h1>
-            <Link to="/blog">
-              <Button variant="hero">
-                <ArrowLeft className="w-4 h-4" />
-                ব্লগে ফিরে যান
-              </Button>
-            </Link>
-          </div>
-        </main>
-        <Footer />
-      </>;
-  }
-  const metaTitle = post.meta_title || post.title;
-  const metaDescription = post.meta_description || post.excerpt || post.content.substring(0, 160);
-  const ogImage = post.featured_image || `${siteUrl}/og-default.png`;
+  const stripHtml = (html: string) =>
+    html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
+  const truncate = (text: string, max: number) =>
+    text.length > max ? text.slice(0, max - 1).trimEnd() + "…" : text;
+
+  const pageUrl = `${canonicalBase}/blog/${post?.slug ?? ""}`;
+
+  const rawTitle = (post.meta_title || post.title || "").trim();
+  const metaTitle = rawTitle.includes("Bio Caption Bangla")
+    ? rawTitle
+    : `${rawTitle} | Bio Caption Bangla`;
+
+  const rawDescription =
+    post.meta_description ||
+    post.excerpt ||
+    stripHtml(post.content) ||
+    "বাংলায় সেরা বায়ো, ক্যাপশন ও স্ট্যাটাস কালেকশন।";
+
+  const metaDescription = truncate(rawDescription, 155);
+  const ogImage = post.featured_image || `${canonicalBase}/og-image.png`;
   // JSON-LD Structured Data for Article
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -235,13 +226,11 @@ const BlogPost = () => {
         <script type="application/ld+json">
           {JSON.stringify(breadcrumbJsonLd)}
         </script>
-
         {/* Basic Meta Tags */}
-        <title>{metaTitle} - Bio Caption Bangla</title>
+        <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
         {post.focus_keyword && <meta name="keywords" content={post.focus_keyword} />}
         <link rel="canonical" href={pageUrl} />
-        
         {/* Open Graph Tags */}
         <meta property="og:type" content="article" />
         <meta property="og:title" content={metaTitle} />
