@@ -44,14 +44,11 @@ serve(async (req) => {
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    // Site base URL
-    const siteUrl = "https://biocaptionbangla.com";
-    
     // Default meta data
-    let title = "Bio Caption Bangla | বাংলায় সোশ্যাল মিডিয়া বায়ো ও ক্যাপশন তৈরি করুন";
-    let description = "Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন। ১০০% ফ্রি AI টুল, রেজিস্ট্রেশন নেই।";
-    let image = `${siteUrl}/og-image.png`;
-    let canonicalUrl = `${siteUrl}${path}`;
+    let title = "বাংলা বায়ো জেনারেটর | AI দিয়ে সোশ্যাল মিডিয়া বায়ো তৈরি করুন";
+    let description = "বাংলা ভাষায় Facebook, Instagram, YouTube, TikTok ও অন্যান্য সোশ্যাল মিডিয়ার জন্য AI দিয়ে প্রফেশনাল বায়ো তৈরি করুন। সম্পূর্ণ বিনামূল্যে!";
+    let image = "https://gdgughttpsetlqplqmnn.supabase.co/storage/v1/object/public/public-assets/og-image.png";
+    let canonicalUrl = `https://bangla-bio.lovable.app${path}`;
     let type = "website";
 
     // Check if it's a blog post
@@ -93,22 +90,22 @@ serve(async (req) => {
 
     // Check for other pages
     if (path === "/blog") {
-      title = "ব্লগ | Bio Caption Bangla - সোশ্যাল মিডিয়া টিপস";
-      description = "সোশ্যাল মিডিয়া বায়ো লেখার টিপস, আইডিয়া এবং গাইড পড়ুন। Facebook, Instagram, TikTok সহ সব প্ল্যাটফর্মের জন্য।";
+      title = "ব্লগ | বাংলা বায়ো জেনারেটর";
+      description = "সোশ্যাল মিডিয়া টিপস, বায়ো আইডিয়া এবং ডিজিটাল মার্কেটিং সম্পর্কে বাংলায় আর্টিকেল পড়ুন।";
     } else if (path === "/about") {
-      title = "আমাদের সম্পর্কে | Bio Caption Bangla";
-      description = "Bio Caption Bangla সম্পর্কে জানুন - আমাদের মিশন, ভিশন এবং কীভাবে আমরা বাংলাদেশি ইউজারদের সাহায্য করছি।";
+      title = "আমাদের সম্পর্কে | বাংলা বায়ো জেনারেটর";
+      description = "বাংলা বায়ো জেনারেটর সম্পর্কে জানুন - আমাদের মিশন, ভিশন এবং কীভাবে আমরা বাংলাদেশি ইউজারদের সাহায্য করছি।";
     } else if (path === "/contact") {
-      title = "যোগাযোগ | Bio Caption Bangla";
+      title = "যোগাযোগ | বাংলা বায়ো জেনারেটর";
       description = "আমাদের সাথে যোগাযোগ করুন। আপনার প্রশ্ন, সাজেশন বা ফিডব্যাক শেয়ার করুন।";
     } else if (path === "/privacy-policy") {
-      title = "প্রাইভেসি পলিসি | Bio Caption Bangla";
-      description = "Bio Caption Bangla এর প্রাইভেসি পলিসি পড়ুন। আমরা কীভাবে আপনার ডেটা সংরক্ষণ ও ব্যবহার করি।";
+      title = "প্রাইভেসি পলিসি | বাংলা বায়ো জেনারেটর";
+      description = "বাংলা বায়ো জেনারেটর এর প্রাইভেসি পলিসি পড়ুন। আমরা কীভাবে আপনার ডেটা সংরক্ষণ ও ব্যবহার করি।";
     } else if (path === "/disclaimer") {
-      title = "ডিসক্লেইমার | Bio Caption Bangla";
-      description = "Bio Caption Bangla ব্যবহারের শর্তাবলী ও ডিসক্লেইমার পড়ুন।";
+      title = "ডিসক্লেইমার | বাংলা বায়ো জেনারেটর";
+      description = "বাংলা বায়ো জেনারেটর ব্যবহারের শর্তাবলী ও ডিসক্লেইমার পড়ুন।";
     } else if (path === "/image-generator") {
-      title = "বায়ো ইমেজ জেনারেটর | Bio Caption Bangla";
+      title = "বায়ো ইমেজ জেনারেটর | বাংলা বায়ো";
       description = "আপনার বায়ো দিয়ে সুন্দর ইমেজ তৈরি করুন। বিভিন্ন থিম ও স্টাইলে বায়ো ইমেজ জেনারেট করুন।";
     }
 
@@ -129,7 +126,7 @@ serve(async (req) => {
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:image" content="${escapeHtml(image)}">
   <meta property="og:locale" content="bn_BD">
-  <meta property="og:site_name" content="Bio Caption Bangla">
+  <meta property="og:site_name" content="বাংলা বায়ো জেনারেটর">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -140,7 +137,7 @@ serve(async (req) => {
   
   <!-- Additional SEO -->
   <meta name="robots" content="index, follow">
-  <meta name="author" content="Bio Caption Bangla">
+  <meta name="author" content="বাংলা বায়ো জেনারেটর">
 </head>
 <body>
   <h1>${escapeHtml(title)}</h1>
