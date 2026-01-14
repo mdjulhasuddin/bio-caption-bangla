@@ -275,6 +275,46 @@ serve(async (req) => {
 
   try {
     const { platform, platformNameBn, mood, moodLabel, userInput } = await req.json();
+
+    // Input validation - prevent oversized inputs and potential abuse
+    const MAX_PLATFORM_LENGTH = 100;
+    const MAX_MOOD_LENGTH = 100;
+    const MAX_USER_INPUT_LENGTH = 2000;
+
+    if (platform && String(platform).length > MAX_PLATFORM_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "প্ল্যাটফর্ম নাম খুব বড়। সর্বোচ্চ ১০০ অক্ষর।" }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (platformNameBn && String(platformNameBn).length > MAX_PLATFORM_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "প্ল্যাটফর্ম নাম খুব বড়। সর্বোচ্চ ১০০ অক্ষর।" }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (mood && String(mood).length > MAX_MOOD_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "মুড নাম খুব বড়। সর্বোচ্চ ১০০ অক্ষর।" }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (moodLabel && String(moodLabel).length > MAX_MOOD_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "মুড লেবেল খুব বড়। সর্বোচ্চ ১০০ অক্ষর।" }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (userInput && String(userInput).length > MAX_USER_INPUT_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "ইনপুট খুব বড়। সর্বোচ্চ ২০০০ অক্ষর।" }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
     
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;

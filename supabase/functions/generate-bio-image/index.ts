@@ -324,9 +324,35 @@ serve(async (req) => {
 
     const { bioText, platform, mood, useGeminiTypography } = await req.json();
 
+    // Input validation - prevent oversized inputs and potential abuse
+    const MAX_BIO_LENGTH = 5000;
+    const MAX_PLATFORM_LENGTH = 100;
+    const MAX_MOOD_LENGTH = 100;
+
     if (!bioText) {
       return new Response(
         JSON.stringify({ error: "বায়ো টেক্সট প্রয়োজন" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (String(bioText).length > MAX_BIO_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "বায়ো টেক্সট খুব বড়। সর্বোচ্চ ৫০০০ অক্ষর।" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (platform && String(platform).length > MAX_PLATFORM_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "প্ল্যাটফর্ম নাম খুব বড়। সর্বোচ্চ ১০০ অক্ষর।" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (mood && String(mood).length > MAX_MOOD_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: "মুড নাম খুব বড়। সর্বোচ্চ ১০০ অক্ষর।" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
