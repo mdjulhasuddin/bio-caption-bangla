@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Sparkles, Copy, Check, RefreshCw, ArrowLeft, Bookmark, Loader2, ImageIcon, Download, Save, AlignCenter, AlignVerticalJustifyStart, AlignVerticalJustifyEnd, Palette, Share2, Info } from "lucide-react";
+import { Sparkles, Copy, Check, RefreshCw, ArrowLeft, Bookmark, Loader2, ImageIcon, Download, Save, AlignCenter, AlignVerticalJustifyStart, AlignVerticalJustifyEnd, Palette, Share2, Info, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import PlatformBioLoader from "@/components/PlatformBioLoader";
 import { Facebook, Twitter } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -17,6 +17,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useMoodsByPlatform } from "@/hooks/usePlatformsAndMoods";
 import { useQuery } from "@tanstack/react-query";
 import { useCustomFonts, getRandomFont, loadCustomFont, getFontFamily } from "@/hooks/useCustomFonts";
+import DOMPurify from "dompurify";
 
 // Platform colors for styling
 const platformColors: Record<string, string> = {
@@ -65,6 +66,7 @@ const PlatformBio = () => {
   const bioResultRef = useRef<HTMLDivElement>(null);
   const [textPosition, setTextPosition] = useState<"center" | "top" | "bottom">("center");
   const [selectedTheme, setSelectedTheme] = useState<"dark" | "neon" | "pastel" | "minimal" | "gemini-ai">("neon");
+  const [showCustomContent, setShowCustomContent] = useState(false);
 
   // Check if Gemini AI typography is selected
   const isGeminiTypography = selectedTheme === "gemini-ai";
@@ -1006,6 +1008,49 @@ const PlatformBio = () => {
                       </div>}
                   </div>}
               </div>}
+
+            {/* Custom Content Section */}
+            {platform.custom_content && (
+              <div className="mt-12 border-t pt-8">
+                <button
+                  onClick={() => setShowCustomContent(!showCustomContent)}
+                  className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl border border-primary/20 hover:border-primary/40 transition-all group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                      <BookOpen className="w-5 h-5 text-primary" />
+                    </div>
+                    <div className="text-left">
+                      <h3 className="font-semibold text-foreground">
+                        {platform.label} টুল গাইড ও বিস্তারিত তথ্য
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        কীভাবে ব্যবহার করবেন এবং টিপস দেখুন
+                      </p>
+                    </div>
+                  </div>
+                  {showCustomContent ? (
+                    <ChevronUp className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  )}
+                </button>
+
+                {showCustomContent && (
+                  <div className="mt-4 p-6 bg-card rounded-xl border animate-fade-in">
+                    <div 
+                      className="prose prose-sm dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary prose-strong:text-foreground prose-li:text-muted-foreground"
+                      dangerouslySetInnerHTML={{ 
+                        __html: DOMPurify.sanitize(platform.custom_content, {
+                          ADD_TAGS: ['iframe'],
+                          ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling']
+                        }) 
+                      }} 
+                    />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </main>
