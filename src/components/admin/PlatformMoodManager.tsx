@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, lazy, Suspense } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,9 +9,14 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Plus, Edit, Trash2, GripVertical, Layers, Palette, Upload, Link, ChevronUp, ChevronDown } from "lucide-react";
+import { Plus, Edit, Trash2, GripVertical, Layers, Palette, Upload, Link, ChevronUp, ChevronDown, FileText, Save, Loader2, Eye } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import DOMPurify from "dompurify";
+
+// Lazy load advanced editor for content editing
+const AdvancedEditor = lazy(() => import("./AdvancedEditor"));
 
 interface Platform {
   id: string;
@@ -20,6 +25,7 @@ interface Platform {
   icon: string | null;
   is_active: boolean;
   sort_order: number;
+  custom_content: string | null;
 }
 
 interface Mood {
@@ -48,6 +54,12 @@ export function PlatformMoodManager() {
   const [moodDialogOpen, setMoodDialogOpen] = useState(false);
   const [editingMood, setEditingMood] = useState<Mood | null>(null);
   const [moodForm, setMoodForm] = useState({ name: "", label: "", emoji: "✨", description: "" });
+
+  // Content editor state
+  const [contentPlatformId, setContentPlatformId] = useState<string | null>(null);
+  const [contentEditorValue, setContentEditorValue] = useState("");
+  const [isContentSaving, setIsContentSaving] = useState(false);
+  const [showContentPreview, setShowContentPreview] = useState(false);
 
   // Fetch platforms
   const { data: platforms, isLoading: platformsLoading } = useQuery({
@@ -379,9 +391,13 @@ export function PlatformMoodManager() {
       </CardHeader>
       <CardContent className="p-4 sm:p-6">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-4 w-full sm:w-auto grid grid-cols-2 sm:flex">
+          <TabsList className="mb-4 w-full sm:w-auto grid grid-cols-3 sm:flex">
             <TabsTrigger value="platforms" className="text-xs sm:text-sm">প্ল্যাটফর্ম ({platforms?.length || 0})</TabsTrigger>
             <TabsTrigger value="moods" className="text-xs sm:text-sm">মুড/টাইপ</TabsTrigger>
+            <TabsTrigger value="content" className="text-xs sm:text-sm">
+              <FileText className="w-3 h-3 mr-1" />
+              কন্টেন্ট
+            </TabsTrigger>
           </TabsList>
 
           {/* Platforms Tab */}
@@ -569,6 +585,146 @@ export function PlatformMoodManager() {
                 ))}
               </div>
             )}
+          </TabsContent>
+
+          {/* Content Editor Tab */}
+          <TabsContent value="content">
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row justify-between gap-4 mb-4">
+                <Select 
+                  value={contentPlatformId || ""} 
+                  onValueChange={(val) => {
+                    setContentPlatformId(val);
+                    const platform = platforms?.find(p => p.id === val);
+                    setContentEditorValue(platform?.custom_content || "");
+                    setShowContentPreview(false);
+                  }}
+                >
+                  <SelectTrigger className="w-full sm:w-64">
+                    <SelectValue placeholder="প্ল্যাটফর্ম সিলেক্ট করুন" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {platforms?.map((platform) => (
+                      <SelectItem key={platform.id} value={platform.id}>
+                        {platform.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                {contentPlatformId && (
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowContentPreview(!showContentPreview)}
+                    >
+                      <Eye className="w-4 h-4 mr-2" />
+                      {showContentPreview ? "এডিট করুন" : "প্রিভিউ"}
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={async () => {
+                        if (!contentPlatformId) return;
+                        setIsContentSaving(true);
+                        try {
+                          const { error } = await supabase
+                            .from("platforms")
+                            .update({ custom_content: contentEditorValue || null })
+                            .eq("id", contentPlatformId);
+                          
+                          if (error) throw error;
+                          
+                          queryClient.invalidateQueries({ queryKey: ["admin-platforms"] });
+                          queryClient.invalidateQueries({ queryKey: ["platforms"] });
+                          queryClient.invalidateQueries({ queryKey: ["platform"] });
+                          toast.success("কন্টেন্ট সেভ হয়েছে!");
+                        } catch (error: any) {
+                          toast.error("সেভ করতে সমস্যা: " + error.message);
+                        } finally {
+                          setIsContentSaving(false);
+                        }
+                      }}
+                      disabled={isContentSaving}
+                    >
+                      {isContentSaving ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          সেভ হচ্ছে...
+                        </>
+                      ) : (
+                        <>
+                          <Save className="w-4 h-4 mr-2" />
+                          সেভ করুন
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              {!contentPlatformId ? (
+                <div className="text-center py-12 bg-muted/30 rounded-lg border border-dashed">
+                  <FileText className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+                  <p className="text-muted-foreground">
+                    কন্টেন্ট এডিট করতে একটি প্ল্যাটফর্ম সিলেক্ট করুন
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    প্রতিটি প্ল্যাটফর্মের জন্য আলাদা নির্দেশিকা ও বিস্তারিত তথ্য যোগ করতে পারবেন
+                  </p>
+                </div>
+              ) : showContentPreview ? (
+                <div className="border rounded-lg p-6 bg-card min-h-[300px]">
+                  <h4 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <Eye className="w-5 h-5" />
+                    প্রিভিউ - {platforms?.find(p => p.id === contentPlatformId)?.label}
+                  </h4>
+                  {contentEditorValue ? (
+                    <div 
+                      className="prose prose-sm dark:prose-invert max-w-none"
+                      dangerouslySetInnerHTML={{ 
+                        __html: DOMPurify.sanitize(contentEditorValue, {
+                          ADD_TAGS: ['iframe'],
+                          ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling']
+                        }) 
+                      }} 
+                    />
+                  ) : (
+                    <p className="text-muted-foreground italic">কোনো কন্টেন্ট নেই</p>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                    <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">
+                      ℹ️ এখানে কী লিখবেন?
+                    </h4>
+                    <ul className="text-sm text-blue-800 dark:text-blue-200 list-disc list-inside space-y-1">
+                      <li>এই টুল কীভাবে ব্যবহার করতে হবে</li>
+                      <li>প্ল্যাটফর্ম সম্পর্কে বিস্তারিত তথ্য</li>
+                      <li>কিছু টিপস এবং ট্রিকস</li>
+                      <li>FAQ বা সাধারণ প্রশ্নোত্তর</li>
+                    </ul>
+                    <p className="text-xs text-blue-700 dark:text-blue-300 mt-2">
+                      💡 HTML কোড ব্যবহার করে কন্টেন্টকে সুন্দরভাবে সাজাতে পারবেন
+                    </p>
+                  </div>
+
+                  <Suspense fallback={
+                    <div className="border rounded-lg p-8 bg-muted/20 flex items-center justify-center">
+                      <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                      <span className="ml-2 text-muted-foreground">এডিটর লোড হচ্ছে...</span>
+                    </div>
+                  }>
+                    <AdvancedEditor
+                      content={contentEditorValue}
+                      onChange={setContentEditorValue}
+                      placeholder="এখানে প্ল্যাটফর্মের জন্য নির্দেশিকা ও বিস্তারিত তথ্য লিখুন..."
+                    />
+                  </Suspense>
+                </div>
+              )}
+            </div>
           </TabsContent>
         </Tabs>
 
