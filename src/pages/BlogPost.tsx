@@ -140,7 +140,40 @@ const BlogPost = () => {
   const truncate = (text: string, max: number) =>
     text.length > max ? text.slice(0, max - 1).trimEnd() + "…" : text;
 
-  const pageUrl = `${canonicalBase}/blog/${post?.slug ?? ""}`;
+  // Show loading skeleton while fetching
+  if (loading) {
+    return (
+      <>
+        <Navbar />
+        <BlogPostSkeleton />
+        <Footer />
+      </>
+    );
+  }
+
+  // Show not found if post doesn't exist
+  if (!post) {
+    return (
+      <>
+        <Navbar />
+        <main className="min-h-screen bg-background pt-16 sm:pt-20">
+          <div className="container mx-auto px-4 py-12 text-center">
+            <h1 className="text-2xl font-bold text-foreground mb-4">পোস্ট পাওয়া যায়নি</h1>
+            <p className="text-muted-foreground mb-6">দুঃখিত, এই পোস্টটি খুঁজে পাওয়া যায়নি।</p>
+            <Link to="/blog">
+              <Button variant="outline">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                সব পোস্ট দেখুন
+              </Button>
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  const pageUrl = `${canonicalBase}/blog/${post.slug}`;
 
   const rawTitle = (post.meta_title || post.title || "").trim();
   const metaTitle = rawTitle.includes("Bio Caption Bangla")
@@ -155,6 +188,7 @@ const BlogPost = () => {
 
   const metaDescription = truncate(rawDescription, 155);
   const ogImage = post.featured_image || `${canonicalBase}/og-image.png`;
+
   // JSON-LD Structured Data for Article
   const articleJsonLd = {
     "@context": "https://schema.org",
