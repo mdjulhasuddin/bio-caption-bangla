@@ -6,6 +6,201 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Platform icons (emoji-based for simplicity and reliability)
+const platformIcons: Record<string, string> = {
+  facebook: "📘",
+  instagram: "📸",
+  twitter: "🐦",
+  tiktok: "🎵",
+  youtube: "🎬",
+  linkedin: "💼",
+  pinterest: "📌",
+  snapchat: "👻",
+  whatsapp: "💬",
+  telegram: "✈️",
+  discord: "🎮",
+  reddit: "🤖",
+  threads: "🧵",
+  default: "✨"
+};
+
+// Platform colors
+const platformColors: Record<string, { primary: string; secondary: string }> = {
+  facebook: { primary: "#1877F2", secondary: "#42A5F5" },
+  instagram: { primary: "#E4405F", secondary: "#F77737" },
+  twitter: { primary: "#1DA1F2", secondary: "#0D8ECF" },
+  tiktok: { primary: "#000000", secondary: "#25F4EE" },
+  youtube: { primary: "#FF0000", secondary: "#CC0000" },
+  linkedin: { primary: "#0A66C2", secondary: "#0077B5" },
+  pinterest: { primary: "#E60023", secondary: "#BD081C" },
+  snapchat: { primary: "#FFFC00", secondary: "#FFF200" },
+  whatsapp: { primary: "#25D366", secondary: "#128C7E" },
+  telegram: { primary: "#0088CC", secondary: "#229ED9" },
+  discord: { primary: "#5865F2", secondary: "#7289DA" },
+  reddit: { primary: "#FF4500", secondary: "#FF5722" },
+  threads: { primary: "#000000", secondary: "#333333" },
+  default: { primary: "#8B5CF6", secondary: "#EC4899" }
+};
+
+function generatePlatformSVG(platformName: string, platformLabel: string): string {
+  const icon = platformIcons[platformName.toLowerCase()] || platformIcons.default;
+  const colors = platformColors[platformName.toLowerCase()] || platformColors.default;
+  
+  return `
+    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#1a1a2e;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:${colors.primary};stop-opacity:1" />
+          <stop offset="100%" style="stop-color:${colors.secondary};stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="20" result="coloredBlur"/>
+          <feMerge>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="shadow">
+          <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
+        </filter>
+      </defs>
+      
+      <!-- Background -->
+      <rect width="1200" height="630" fill="url(#bgGradient)"/>
+      
+      <!-- Decorative circles -->
+      <circle cx="100" cy="100" r="200" fill="${colors.primary}" opacity="0.1"/>
+      <circle cx="1100" cy="530" r="250" fill="${colors.secondary}" opacity="0.1"/>
+      <circle cx="600" cy="315" r="400" fill="${colors.primary}" opacity="0.05"/>
+      
+      <!-- Accent line at top -->
+      <rect x="0" y="0" width="1200" height="6" fill="url(#accentGradient)"/>
+      
+      <!-- Platform icon circle -->
+      <circle cx="600" cy="200" r="80" fill="url(#accentGradient)" filter="url(#glow)" opacity="0.9"/>
+      <text x="600" y="220" font-size="60" text-anchor="middle" fill="white">${icon}</text>
+      
+      <!-- Platform name -->
+      <text x="600" y="340" font-family="Arial, sans-serif" font-size="72" font-weight="bold" text-anchor="middle" fill="white" filter="url(#shadow)">${platformLabel}</text>
+      
+      <!-- Subtitle -->
+      <text x="600" y="400" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#9ca3af">বায়ো জেনারেটর</text>
+      
+      <!-- Description -->
+      <text x="600" y="470" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#d1d5db">AI দিয়ে তৈরি করুন আকর্ষণীয় বাংলা বায়ো</text>
+      
+      <!-- Brand -->
+      <rect x="420" y="520" width="360" height="50" rx="25" fill="url(#textGradient)" opacity="0.9"/>
+      <text x="600" y="555" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a2e">বাংলা বায়ো জেনারেটর</text>
+      
+      <!-- Corner decorations -->
+      <path d="M0 630 L0 580 Q0 630 50 630 Z" fill="${colors.primary}" opacity="0.3"/>
+      <path d="M1200 630 L1200 580 Q1200 630 1150 630 Z" fill="${colors.secondary}" opacity="0.3"/>
+      <path d="M0 0 L0 50 Q0 0 50 0 Z" fill="${colors.primary}" opacity="0.3"/>
+      <path d="M1200 0 L1200 50 Q1200 0 1150 0 Z" fill="${colors.secondary}" opacity="0.3"/>
+    </svg>
+  `;
+}
+
+function generateBlogPostSVG(title: string): string {
+  // Truncate title if too long
+  const displayTitle = title.length > 50 ? title.substring(0, 47) + "..." : title;
+  
+  return `
+    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#1a1a2e;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      
+      <!-- Background -->
+      <rect width="1200" height="630" fill="url(#bgGradient)"/>
+      
+      <!-- Decorative elements -->
+      <circle cx="100" cy="100" r="200" fill="#8B5CF6" opacity="0.1"/>
+      <circle cx="1100" cy="530" r="250" fill="#EC4899" opacity="0.1"/>
+      
+      <!-- Accent line -->
+      <rect x="0" y="0" width="1200" height="6" fill="url(#accentGradient)"/>
+      
+      <!-- Blog icon -->
+      <text x="600" y="180" font-size="80" text-anchor="middle">📝</text>
+      
+      <!-- Title -->
+      <text x="600" y="320" font-family="Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle" fill="white">${displayTitle}</text>
+      
+      <!-- Brand -->
+      <rect x="420" y="520" width="360" height="50" rx="25" fill="url(#textGradient)" opacity="0.9"/>
+      <text x="600" y="555" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a2e">বাংলা বায়ো জেনারেটর</text>
+    </svg>
+  `;
+}
+
+function generateDefaultSVG(): string {
+  return `
+    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#1a1a2e;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      
+      <!-- Background -->
+      <rect width="1200" height="630" fill="url(#bgGradient)"/>
+      
+      <!-- Decorative circles -->
+      <circle cx="100" cy="100" r="200" fill="#8B5CF6" opacity="0.1"/>
+      <circle cx="1100" cy="530" r="250" fill="#EC4899" opacity="0.1"/>
+      <circle cx="600" cy="315" r="400" fill="#8B5CF6" opacity="0.05"/>
+      
+      <!-- Accent line -->
+      <rect x="0" y="0" width="1200" height="6" fill="url(#accentGradient)"/>
+      
+      <!-- Main icon -->
+      <text x="600" y="200" font-size="100" text-anchor="middle">✨</text>
+      
+      <!-- Title -->
+      <text x="600" y="340" font-family="Arial, sans-serif" font-size="64" font-weight="bold" text-anchor="middle" fill="white">বাংলা বায়ো জেনারেটর</text>
+      
+      <!-- Subtitle -->
+      <text x="600" y="420" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#9ca3af">AI দিয়ে সোশ্যাল মিডিয়া বায়ো তৈরি করুন</text>
+      
+      <!-- Features -->
+      <text x="600" y="520" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#d1d5db">Facebook • Instagram • YouTube • TikTok • আরও অনেক কিছু</text>
+    </svg>
+  `;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -14,6 +209,7 @@ serve(async (req) => {
   try {
     const url = new URL(req.url);
     const path = url.searchParams.get("path") || "/";
+    const format = url.searchParams.get("format") || "json"; // json or image
     
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -23,10 +219,29 @@ serve(async (req) => {
     let meta = {
       title: "বাংলা বায়ো জেনারেটর | AI দিয়ে সোশ্যাল মিডিয়া বায়ো তৈরি করুন",
       description: "বাংলা ভাষায় Facebook, Instagram, YouTube, TikTok ও অন্যান্য সোশ্যাল মিডিয়ার জন্য AI দিয়ে প্রফেশনাল বায়ো তৈরি করুন।",
-      image: "https://gdgughttpsetlqplqmnn.supabase.co/storage/v1/object/public/public-assets/og-image.png",
+      image: `${supabaseUrl}/functions/v1/og-image?path=${encodeURIComponent(path)}&format=image`,
       url: `https://bangla-bio.lovable.app${path}`,
       type: "website"
     };
+
+    let svgContent = generateDefaultSVG();
+
+    // Platform bio page
+    const platformMatch = path.match(/^\/bio\/([^\/]+)$/);
+    if (platformMatch) {
+      const platformId = platformMatch[1];
+      const { data: platform } = await supabase
+        .from("platforms")
+        .select("name, label")
+        .eq("id", platformId)
+        .single();
+
+      if (platform) {
+        meta.title = `${platform.label} বায়ো জেনারেটর | ${platform.name} এর জন্য বাংলা বায়ো`;
+        meta.description = `${platform.label} এর জন্য AI দিয়ে আকর্ষণীয় বাংলা বায়ো তৈরি করুন। ১০০% ইউনিক ও কাস্টমাইজড বায়ো।`;
+        svgContent = generatePlatformSVG(platform.name, platform.label);
+      }
+    }
 
     // Blog post
     const blogMatch = path.match(/^\/blog\/([^\/]+)$/);
@@ -44,27 +259,25 @@ serve(async (req) => {
         meta.description = post.meta_description || post.excerpt || meta.description;
         if (post.featured_image) {
           meta.image = post.featured_image;
+        } else {
+          svgContent = generateBlogPostSVG(post.title || "ব্লগ পোস্ট");
         }
         meta.type = "article";
       }
     }
 
-    // Platform bio page
-    const platformMatch = path.match(/^\/bio\/([^\/]+)$/);
-    if (platformMatch) {
-      const platformId = platformMatch[1];
-      const { data: platform } = await supabase
-        .from("platforms")
-        .select("name, label")
-        .eq("id", platformId)
-        .single();
-
-      if (platform) {
-        meta.title = `${platform.label} বায়ো জেনারেটর | ${platform.name} এর জন্য বাংলা বায়ো`;
-        meta.description = `${platform.label} এর জন্য AI দিয়ে আকর্ষণীয় বাংলা বায়ো তৈরি করুন।`;
-      }
+    // Return image if format=image
+    if (format === "image") {
+      return new Response(svgContent, {
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "image/svg+xml",
+          "Cache-Control": "public, max-age=86400", // Cache for 24 hours
+        },
+      });
     }
 
+    // Return JSON metadata
     return new Response(JSON.stringify(meta), {
       headers: {
         ...corsHeaders,
