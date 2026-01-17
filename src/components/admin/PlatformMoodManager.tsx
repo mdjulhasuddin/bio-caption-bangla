@@ -23,6 +23,7 @@ interface Platform {
   name: string;
   label: string;
   icon: string | null;
+  og_image: string | null;
   is_active: boolean;
   sort_order: number;
   custom_content: string | null;
@@ -48,7 +49,7 @@ export function PlatformMoodManager() {
   // Platform state
   const [platformDialogOpen, setPlatformDialogOpen] = useState(false);
   const [editingPlatform, setEditingPlatform] = useState<Platform | null>(null);
-  const [platformForm, setPlatformForm] = useState({ name: "", label: "", icon: "" });
+  const [platformForm, setPlatformForm] = useState({ name: "", label: "", icon: "", og_image: "" });
   
   // Mood state
   const [moodDialogOpen, setMoodDialogOpen] = useState(false);
@@ -92,7 +93,7 @@ export function PlatformMoodManager() {
 
   // Platform mutations
   const createPlatformMutation = useMutation({
-    mutationFn: async (data: { name: string; label: string; icon?: string }) => {
+    mutationFn: async (data: { name: string; label: string; icon?: string; og_image?: string }) => {
       const maxOrder = platforms?.reduce((max, p) => Math.max(max, p.sort_order), 0) || 0;
       const payload = { ...data, name: normalizeKey(data.name), sort_order: maxOrder + 1 };
       const { error } = await supabase.from("platforms").insert([payload]);
@@ -108,7 +109,7 @@ export function PlatformMoodManager() {
   });
 
   const updatePlatformMutation = useMutation({
-    mutationFn: async ({ id, previousName, ...data }: { id: string; previousName: string; name: string; label: string; icon?: string }) => {
+    mutationFn: async ({ id, previousName, ...data }: { id: string; previousName: string; name: string; label: string; icon?: string; og_image?: string }) => {
       const nextName = normalizeKey(data.name);
       const { error } = await supabase.from("platforms").update({ ...data, name: nextName }).eq("id", id);
       if (error) throw error;
@@ -303,10 +304,15 @@ export function PlatformMoodManager() {
   const openPlatformDialog = (platform?: Platform) => {
     if (platform) {
       setEditingPlatform(platform);
-      setPlatformForm({ name: platform.name, label: platform.label, icon: platform.icon || "" });
+      setPlatformForm({ 
+        name: platform.name, 
+        label: platform.label, 
+        icon: platform.icon || "",
+        og_image: platform.og_image || ""
+      });
     } else {
       setEditingPlatform(null);
-      setPlatformForm({ name: "", label: "", icon: "" });
+      setPlatformForm({ name: "", label: "", icon: "", og_image: "" });
     }
     setPlatformDialogOpen(true);
   };
@@ -314,7 +320,7 @@ export function PlatformMoodManager() {
   const closePlatformDialog = () => {
     setPlatformDialogOpen(false);
     setEditingPlatform(null);
-    setPlatformForm({ name: "", label: "", icon: "" });
+    setPlatformForm({ name: "", label: "", icon: "", og_image: "" });
   };
 
   const openMoodDialog = (mood?: Mood) => {
@@ -811,6 +817,79 @@ export function PlatformMoodManager() {
                   </div>
                 )}
               </div>
+
+              {/* OG Image Field */}
+              <div>
+                <Label>OG Image (সোশ্যাল শেয়ার ব্যাকগ্রাউন্ড)</Label>
+                <p className="text-xs text-muted-foreground mb-2">
+                  সোশ্যাল মিডিয়াতে শেয়ার করার সময় এই ইমেজ ব্যাকগ্রাউন্ড হিসেবে দেখাবে
+                </p>
+                <div className="flex gap-2">
+                  <Input
+                    value={platformForm.og_image}
+                    onChange={(e) => setPlatformForm({ ...platformForm, og_image: e.target.value })}
+                    placeholder="https://example.com/og-background.jpg"
+                  />
+                  <label className="cursor-pointer">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        
+                        try {
+                          // Upload to Supabase Storage
+                          const fileName = `og-${Date.now()}-${file.name}`;
+                          const { data, error } = await supabase.storage
+                            .from('blog-images')
+                            .upload(`og-images/${fileName}`, file);
+                          
+                          if (error) throw error;
+                          
+                          const { data: urlData } = supabase.storage
+                            .from('blog-images')
+                            .getPublicUrl(`og-images/${fileName}`);
+                          
+                          setPlatformForm({ ...platformForm, og_image: urlData.publicUrl });
+                          toast.success("OG Image আপলোড হয়েছে!");
+                        } catch (err: any) {
+                          toast.error("আপলোড ব্যর্থ: " + err.message);
+                        }
+                      }}
+                    />
+                    <Button type="button" variant="outline" asChild>
+                      <span>
+                        <Upload className="h-4 w-4 mr-1" />
+                        আপলোড
+                      </span>
+                    </Button>
+                  </label>
+                </div>
+                {platformForm.og_image && (
+                  <div className="mt-2 flex items-center gap-2 p-2 border rounded-lg bg-muted/50">
+                    <img 
+                      src={platformForm.og_image} 
+                      alt="OG Preview" 
+                      className="w-24 h-14 object-cover rounded"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                    <span className="text-sm text-muted-foreground truncate flex-1">OG Image প্রিভিউ</span>
+                    <Button 
+                      type="button" 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => setPlatformForm({ ...platformForm, og_image: "" })}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                )}
+              </div>
+
               <div className="flex gap-2 justify-end">
                 <Button variant="outline" onClick={closePlatformDialog}>বাতিল</Button>
                 <Button onClick={handlePlatformSubmit}>
