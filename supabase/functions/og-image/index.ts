@@ -42,12 +42,31 @@ const platformColors: Record<string, { primary: string; secondary: string }> = {
   default: { primary: "#8B5CF6", secondary: "#EC4899" }
 };
 
-function generatePlatformSVG(platformName: string, platformLabel: string): string {
+function generatePlatformSVG(platformName: string, platformLabel: string, backgroundImage?: string): string {
   const icon = platformIcons[platformName.toLowerCase()] || platformIcons.default;
   const colors = platformColors[platformName.toLowerCase()] || platformColors.default;
   
+  // Background content - either custom image or gradient
+  const backgroundContent = backgroundImage 
+    ? `
+      <!-- Custom Background Image -->
+      <image href="${backgroundImage}" x="0" y="0" width="1200" height="630" preserveAspectRatio="xMidYMid slice"/>
+      <!-- Dark overlay for text readability -->
+      <rect width="1200" height="630" fill="rgba(0,0,0,0.6)"/>
+      <!-- Platform color overlay -->
+      <rect width="1200" height="630" fill="${colors.primary}" opacity="0.15"/>
+    `
+    : `
+      <!-- Gradient Background -->
+      <rect width="1200" height="630" fill="url(#bgGradient)"/>
+      <!-- Decorative circles -->
+      <circle cx="100" cy="100" r="200" fill="${colors.primary}" opacity="0.1"/>
+      <circle cx="1100" cy="530" r="250" fill="${colors.secondary}" opacity="0.1"/>
+      <circle cx="600" cy="315" r="400" fill="${colors.primary}" opacity="0.05"/>
+    `;
+  
   return `
-    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs>
         <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1" />
@@ -70,43 +89,39 @@ function generatePlatformSVG(platformName: string, platformLabel: string): strin
           </feMerge>
         </filter>
         <filter id="shadow">
-          <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
+          <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.7"/>
+        </filter>
+        <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.8"/>
         </filter>
       </defs>
       
-      <!-- Background -->
-      <rect width="1200" height="630" fill="url(#bgGradient)"/>
-      
-      <!-- Decorative circles -->
-      <circle cx="100" cy="100" r="200" fill="${colors.primary}" opacity="0.1"/>
-      <circle cx="1100" cy="530" r="250" fill="${colors.secondary}" opacity="0.1"/>
-      <circle cx="600" cy="315" r="400" fill="${colors.primary}" opacity="0.05"/>
+      ${backgroundContent}
       
       <!-- Accent line at top -->
       <rect x="0" y="0" width="1200" height="6" fill="url(#accentGradient)"/>
       
       <!-- Platform icon circle -->
-      <circle cx="600" cy="200" r="80" fill="url(#accentGradient)" filter="url(#glow)" opacity="0.9"/>
+      <circle cx="600" cy="200" r="80" fill="url(#accentGradient)" filter="url(#glow)" opacity="0.95"/>
       <text x="600" y="220" font-size="60" text-anchor="middle" fill="white">${icon}</text>
       
       <!-- Platform name -->
       <text x="600" y="340" font-family="Arial, sans-serif" font-size="72" font-weight="bold" text-anchor="middle" fill="white" filter="url(#shadow)">${platformLabel}</text>
       
       <!-- Subtitle -->
-      <text x="600" y="400" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#9ca3af">বায়ো জেনারেটর</text>
+      <text x="600" y="400" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="${backgroundImage ? '#e5e7eb' : '#9ca3af'}" filter="url(#textShadow)">বায়ো জেনারেটর</text>
       
       <!-- Description -->
-      <text x="600" y="470" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#d1d5db">AI দিয়ে তৈরি করুন আকর্ষণীয় বাংলা বায়ো</text>
+      <text x="600" y="470" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="${backgroundImage ? '#d1d5db' : '#d1d5db'}" filter="url(#textShadow)">AI দিয়ে তৈরি করুন আকর্ষণীয় বাংলা বায়ো</text>
       
-      <!-- Brand -->
-      <rect x="420" y="520" width="360" height="50" rx="25" fill="url(#textGradient)" opacity="0.9"/>
-      <text x="600" y="555" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a2e">বাংলা বায়ো জেনারেটর</text>
+      <!-- Brand footer -->
+      <rect x="0" y="530" width="1200" height="100" fill="rgba(0,0,0,0.5)"/>
+      <rect x="420" y="550" width="360" height="50" rx="25" fill="url(#textGradient)" opacity="0.95"/>
+      <text x="600" y="585" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Bio Caption Bangla</text>
       
       <!-- Corner decorations -->
-      <path d="M0 630 L0 580 Q0 630 50 630 Z" fill="${colors.primary}" opacity="0.3"/>
-      <path d="M1200 630 L1200 580 Q1200 630 1150 630 Z" fill="${colors.secondary}" opacity="0.3"/>
-      <path d="M0 0 L0 50 Q0 0 50 0 Z" fill="${colors.primary}" opacity="0.3"/>
-      <path d="M1200 0 L1200 50 Q1200 0 1150 0 Z" fill="${colors.secondary}" opacity="0.3"/>
+      <path d="M0 0 L0 50 Q0 0 50 0 Z" fill="${colors.primary}" opacity="0.4"/>
+      <path d="M1200 0 L1200 50 Q1200 0 1150 0 Z" fill="${colors.secondary}" opacity="0.4"/>
     </svg>
   `;
 }
@@ -275,14 +290,17 @@ serve(async (req) => {
       const platformId = platformMatch[1];
       const { data: platform } = await supabase
         .from("platforms")
-        .select("name, label")
-        .eq("id", platformId)
+        .select("name, label, icon")
+        .eq("name", platformId)
         .single();
+
+      // Check for custom background image parameter
+      const imageParam = url.searchParams.get("image");
 
       if (platform) {
         meta.title = `${platform.label} বায়ো জেনারেটর | ${platform.name} এর জন্য বাংলা বায়ো`;
         meta.description = `${platform.label} এর জন্য AI দিয়ে আকর্ষণীয় বাংলা বায়ো তৈরি করুন। ১০০% ইউনিক ও কাস্টমাইজড বায়ো।`;
-        svgContent = generatePlatformSVG(platform.name, platform.label);
+        svgContent = generatePlatformSVG(platform.name, platform.label, imageParam || undefined);
       }
     }
 
