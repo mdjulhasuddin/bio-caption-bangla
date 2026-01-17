@@ -187,8 +187,9 @@ const BlogPost = () => {
     "বাংলায় সেরা বায়ো, ক্যাপশন ও স্ট্যাটাস কালেকশন।";
 
   const metaDescription = truncate(rawDescription, 155);
-  // Dynamic OG Image - use edge function for blog posts
-  const dynamicOgImage = `https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/og-image?path=/blog/${post.slug}&title=${encodeURIComponent(post.title)}&format=image`;
+  // Dynamic OG Image - use edge function for blog posts with featured image as background
+  const featuredImageParam = post.featured_image ? `&image=${encodeURIComponent(post.featured_image)}` : '';
+  const dynamicOgImage = `https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/og-image?path=/blog/${post.slug}&title=${encodeURIComponent(post.title)}${featuredImageParam}&format=image`;
   const ogImage = dynamicOgImage;
 
   // JSON-LD Structured Data for Article
