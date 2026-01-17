@@ -111,12 +111,55 @@ function generatePlatformSVG(platformName: string, platformLabel: string): strin
   `;
 }
 
-function generateBlogPostSVG(title: string): string {
-  // Truncate title if too long
-  const displayTitle = title.length > 50 ? title.substring(0, 47) + "..." : title;
+function generateBlogPostSVG(title: string, featuredImage?: string): string {
+  // Truncate title if too long - split into multiple lines if needed
+  const maxCharsPerLine = 35;
+  const words = title.split(' ');
+  const lines: string[] = [];
+  let currentLine = '';
+  
+  for (const word of words) {
+    if ((currentLine + ' ' + word).trim().length <= maxCharsPerLine) {
+      currentLine = (currentLine + ' ' + word).trim();
+    } else {
+      if (currentLine) lines.push(currentLine);
+      currentLine = word;
+    }
+  }
+  if (currentLine) lines.push(currentLine);
+  
+  // Limit to 3 lines
+  if (lines.length > 3) {
+    lines.length = 3;
+    lines[2] = lines[2].substring(0, lines[2].length - 3) + '...';
+  }
+
+  // If featured image is provided, use it as background
+  const backgroundContent = featuredImage 
+    ? `
+      <!-- Featured Image Background -->
+      <image href="${featuredImage}" x="0" y="0" width="1200" height="630" preserveAspectRatio="xMidYMid slice"/>
+      <!-- Dark overlay for text readability -->
+      <rect width="1200" height="630" fill="rgba(0,0,0,0.65)"/>
+    `
+    : `
+      <!-- Gradient Background -->
+      <rect width="1200" height="630" fill="url(#bgGradient)"/>
+      <!-- Decorative elements -->
+      <circle cx="100" cy="100" r="200" fill="#8B5CF6" opacity="0.1"/>
+      <circle cx="1100" cy="530" r="250" fill="#EC4899" opacity="0.1"/>
+    `;
+
+  // Calculate title Y positions based on number of lines
+  const titleStartY = featuredImage ? 280 : 280;
+  const lineHeight = 60;
+  
+  const titleLines = lines.map((line, index) => 
+    `<text x="600" y="${titleStartY + (index * lineHeight)}" font-family="Arial, sans-serif" font-size="52" font-weight="bold" text-anchor="middle" fill="white" filter="url(#textShadow)">${line}</text>`
+  ).join('\n      ');
   
   return `
-    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+    <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs>
         <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1" />
@@ -131,27 +174,27 @@ function generateBlogPostSVG(title: string): string {
           <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
           <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
         </linearGradient>
+        <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.8"/>
+        </filter>
       </defs>
       
-      <!-- Background -->
-      <rect width="1200" height="630" fill="url(#bgGradient)"/>
-      
-      <!-- Decorative elements -->
-      <circle cx="100" cy="100" r="200" fill="#8B5CF6" opacity="0.1"/>
-      <circle cx="1100" cy="530" r="250" fill="#EC4899" opacity="0.1"/>
+      ${backgroundContent}
       
       <!-- Accent line -->
       <rect x="0" y="0" width="1200" height="6" fill="url(#accentGradient)"/>
       
-      <!-- Blog icon -->
-      <text x="600" y="180" font-size="80" text-anchor="middle">📝</text>
+      <!-- Blog badge -->
+      <rect x="500" y="140" width="200" height="40" rx="20" fill="url(#accentGradient)" opacity="0.9"/>
+      <text x="600" y="168" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="white">📝 ব্লগ পোস্ট</text>
       
       <!-- Title -->
-      <text x="600" y="320" font-family="Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle" fill="white">${displayTitle}</text>
+      ${titleLines}
       
-      <!-- Brand -->
-      <rect x="420" y="520" width="360" height="50" rx="25" fill="url(#textGradient)" opacity="0.9"/>
-      <text x="600" y="555" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a2e">বাংলা বায়ো জেনারেটর</text>
+      <!-- Brand footer -->
+      <rect x="0" y="530" width="1200" height="100" fill="rgba(0,0,0,0.5)"/>
+      <rect x="420" y="550" width="360" height="50" rx="25" fill="url(#textGradient)" opacity="0.95"/>
+      <text x="600" y="585" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Bio Caption Bangla</text>
     </svg>
   `;
 }
@@ -254,15 +297,23 @@ serve(async (req) => {
         .eq("status", "published")
         .single();
 
+      // Also check for image parameter (passed from frontend)
+      const imageParam = url.searchParams.get("image");
+      const titleParam = url.searchParams.get("title");
+
       if (post) {
         meta.title = post.meta_title || post.title || meta.title;
         meta.description = post.meta_description || post.excerpt || meta.description;
-        if (post.featured_image) {
-          meta.image = post.featured_image;
-        } else {
-          svgContent = generateBlogPostSVG(post.title || "ব্লগ পোস্ট");
-        }
+        
+        // Use featured image as background in SVG
+        const featuredImage = imageParam || post.featured_image;
+        const displayTitle = titleParam || post.title || "ব্লগ পোস্ট";
+        
+        svgContent = generateBlogPostSVG(displayTitle, featuredImage || undefined);
         meta.type = "article";
+      } else if (titleParam) {
+        // If post not found but title is provided via URL param
+        svgContent = generateBlogPostSVG(titleParam, imageParam || undefined);
       }
     }
 
