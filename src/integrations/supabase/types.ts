@@ -363,6 +363,7 @@ export type Database = {
           is_active: boolean
           label: string
           name: string
+          og_image: string | null
           sort_order: number
           updated_at: string
         }
@@ -374,6 +375,7 @@ export type Database = {
           is_active?: boolean
           label: string
           name: string
+          og_image?: string | null
           sort_order?: number
           updated_at?: string
         }
@@ -385,6 +387,7 @@ export type Database = {
           is_active?: boolean
           label?: string
           name?: string
+          og_image?: string | null
           sort_order?: number
           updated_at?: string
         }

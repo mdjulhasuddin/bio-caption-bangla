@@ -290,17 +290,20 @@ serve(async (req) => {
       const platformId = platformMatch[1];
       const { data: platform } = await supabase
         .from("platforms")
-        .select("name, label, icon")
+        .select("name, label, icon, og_image")
         .eq("name", platformId)
         .single();
 
-      // Check for custom background image parameter
+      // Check for custom background image parameter (URL param takes priority)
       const imageParam = url.searchParams.get("image");
 
       if (platform) {
         meta.title = `${platform.label} বায়ো জেনারেটর | ${platform.name} এর জন্য বাংলা বায়ো`;
         meta.description = `${platform.label} এর জন্য AI দিয়ে আকর্ষণীয় বাংলা বায়ো তৈরি করুন। ১০০% ইউনিক ও কাস্টমাইজড বায়ো।`;
-        svgContent = generatePlatformSVG(platform.name, platform.label, imageParam || undefined);
+        
+        // Use URL param first, then database og_image, then undefined
+        const backgroundImage = imageParam || platform.og_image || undefined;
+        svgContent = generatePlatformSVG(platform.name, platform.label, backgroundImage);
       }
     }
 
