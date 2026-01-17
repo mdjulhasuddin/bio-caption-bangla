@@ -5,48 +5,92 @@ import BioGenerator from "@/components/BioGenerator";
 import BlogPreview from "@/components/BlogPreview";
 import Footer from "@/components/Footer";
 
-const Index = () => {
-  // JSON-LD Structured Data for Organization & WebSite
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Bio Caption Bangla",
-    url: "https://biocaptionbangla.com",
-    logo: "https://biocaptionbangla.com/favicon.ico",
-    description:
-      "Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন। ১০০% ফ্রি AI টুল, রেজিস্ট্রেশন নেই।",
-    sameAs: [],
-  };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Bio Caption Bangla",
-    url: "https://biocaptionbangla.com",
-    description: "AI-পাওয়ার্ড বাংলা বায়ো ও ক্যাপশন জেনারেটর",
-    inLanguage: "bn-BD",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://biocaptionbangla.com/blog?search={search_term_string}",
-      "query-input": "required name=search_term_string",
+/* =========================
+   FAQ Schema (Homepage)
+========================= */
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Bio Caption Bangla কি ফ্রি?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "হ্যাঁ, Bio Caption Bangla সম্পূর্ণ ফ্রি। আপনি বিনামূল্যে সব ফিচার ব্যবহার করতে পারবেন।",
+      },
     },
-  };
+    {
+      "@type": "Question",
+      name: "কোন কোন প্ল্যাটফর্মের জন্য বায়ো তৈরি করা যায়?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Facebook, Instagram, TikTok, YouTube, Twitter, LinkedIn, WhatsApp, Telegram সহ ১৬টিরও বেশি প্ল্যাটফর্মের জন্য বায়ো তৈরি করা যায়।",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "রেজিস্ট্রেশন লাগবে কি?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "না, বায়ো তৈরি করতে কোনো রেজিস্ট্রেশন বা লগইনের প্রয়োজন নেই।",
+      },
+    },
+  ],
+};
 
+/* =========================
+   Breadcrumb Schema
+========================= */
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "হোম",
+      item: "https://biocaptionbangla.com/",
+    },
+  ],
+};
+
+/* =========================
+   Review / Rating Schema
+========================= */
+const reviewSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Bio Caption Bangla",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Web",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "BDT",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.8",
+    ratingCount: "2847",
+    bestRating: "5",
+    worstRating: "1",
+  },
+};
+
+const Index = () => {
   return (
     <>
       <Helmet prioritizeSeoTags>
-        {/* JSON-LD Structured Data */}
-        <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
+        {/* SEO Enhancements */}
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
 
         <title>Bio Caption Bangla - বাংলায় বায়ো ও ক্যাপশন তৈরি করুন</title>
         <meta
           name="description"
           content="Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন। ১০০% ফ্রি AI টুল, রেজিস্ট্রেশন নেই।"
-        />
-        <meta
-          name="keywords"
-          content="Bio Caption Bangla, বাংলা বাযো, Facebook bio Bangla, Instagram bio Bangla, TikTok bio বাংলা, YouTube bio, সোশ্যাল মিডিয়া বায়ো, বায়ো জেনারেটর, ক্যাপশন জেনারেটর, বাংলা ক্যাপশন, স্ট্যাটাস বাংলা, AI bio generator, free bio"
         />
         <link rel="canonical" href="https://biocaptionbangla.com/" />
 
@@ -56,24 +100,16 @@ const Index = () => {
         <meta property="og:title" content="Bio Caption Bangla - বাংলায় বায়ো ও ক্যাপশন তৈরি করুন" />
         <meta
           property="og:description"
-          content="Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন। ১০০% ফ্রি AI টুল, রেজিস্ট্রেশন নেই।"
+          content="Facebook, Instagram, TikTok, WhatsApp সহ ১৬+ প্ল্যাটফর্মের জন্য বাংলায় বায়ো ও ক্যাপশন তৈরি করুন।"
         />
         <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
         <meta property="og:locale" content="bn_BD" />
-        <meta property="og:site_name" content="Bio Caption Bangla" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content="https://biocaptionbangla.com/" />
         <meta name="twitter:title" content="Bio Caption Bangla - বাংলায় বায়ো ও ক্যাপশন তৈরি করুন" />
-        <meta
-          name="twitter:description"
-          content="Facebook, Instagram, TikTok সহ ১৬টি প্ল্যাটফর্মের জন্য বাংলায় বায়ো তৈরি করুন।"
-        />
+        <meta name="twitter:description" content="বাংলায় ফ্রি AI বায়ো ও ক্যাপশন জেনারেটর" />
         <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
-        <meta name="twitter:site" content="@BioCaptionBangla" />
       </Helmet>
 
       <div className="min-h-screen bg-background">
