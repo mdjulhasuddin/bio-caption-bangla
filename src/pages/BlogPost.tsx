@@ -187,7 +187,9 @@ const BlogPost = () => {
     "বাংলায় সেরা বায়ো, ক্যাপশন ও স্ট্যাটাস কালেকশন।";
 
   const metaDescription = truncate(rawDescription, 155);
-  const ogImage = post.featured_image || `${canonicalBase}/og-image.png`;
+  // Dynamic OG Image - use edge function for blog posts
+  const dynamicOgImage = `https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/og-image?path=/blog/${post.slug}&title=${encodeURIComponent(post.title)}&format=image`;
+  const ogImage = dynamicOgImage;
 
   // JSON-LD Structured Data for Article
   const articleJsonLd = {
