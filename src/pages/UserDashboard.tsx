@@ -235,11 +235,42 @@ const fetchStatuses = async () => {
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!user || !e.target.files || e.target.files.length === 0) return;
-    
+
     const file = e.target.files[0];
-    const fileExt = file.name.split(".").pop();
+
+    // Basic client-side guardrails (storage policies should still enforce this server-side)
+    if (!file.type.startsWith("image/")) {
+      toast({
+        title: "সমস্যা হয়েছে",
+        description: "শুধুমাত্র ছবি আপলোড করা যাবে",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // 2MB
+    if (file.size > MAX_AVATAR_BYTES) {
+      toast({
+        title: "ফাইল বড় হয়ে গেছে",
+        description: "অনুগ্রহ করে ২MB-এর কম ছবি আপলোড করুন",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const fileExt = file.name.split(".").pop()?.toLowerCase();
+    const allowedExt = new Set(["png", "jpg", "jpeg", "webp"]);
+    if (!fileExt || !allowedExt.has(fileExt)) {
+      toast({
+        title: "ফাইল টাইপ সাপোর্ট করে না",
+        description: "PNG, JPG, JPEG, WEBP ফাইল আপলোড করুন",
+        variant: "destructive",
+      });
+      return;
+    }
+
     const filePath = `${user.id}/${Date.now()}.${fileExt}`;
-    
+
     setIsUploading(true);
     try {
       const { error: uploadError } = await supabase.storage
