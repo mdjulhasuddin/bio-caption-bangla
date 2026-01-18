@@ -161,9 +161,11 @@ const Auth = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>{isLogin ? "লগইন" : "সাইন আপ"} - Bio Caption Bangla</title>
         <meta name="description" content="Bio Caption Bangla তে লগইন করুন" />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://biocaptionbangla.com/auth" />
       </Helmet>
 
       <Navbar />

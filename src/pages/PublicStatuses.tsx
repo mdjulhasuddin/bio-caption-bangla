@@ -183,13 +183,26 @@ const PublicStatuses = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>ইউজার স্ট্যাটাস - Bio Caption Bangla</title>
-        <meta 
-          name="description" 
-          content="আমাদের ইউজারদের তৈরি করা সেরা বায়ো, ক্যাপশন এবং স্ট্যাটাস দেখুন। বিভিন্ন সোশ্যাল মিডিয়া প্ল্যাটফর্মের জন্য অনুপ্রেরণামূলক কনটেন্ট।" 
+        <meta
+          name="description"
+          content="আমাদের ইউজারদের তৈরি করা সেরা বায়ো, ক্যাপশন এবং স্ট্যাটাস দেখুন। বিভিন্ন সোশ্যাল মিডিয়া প্ল্যাটফর্মের জন্য অনুপ্রেরণামূলক কনটেন্ট।"
         />
         <meta name="keywords" content="বাংলা স্ট্যাটাস, ফেসবুক বায়ো, ইনস্টাগ্রাম ক্যাপশন, ট্রেন্ডিং স্ট্যাটাস" />
+        <link rel="canonical" href="https://biocaptionbangla.com/statuses" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://biocaptionbangla.com/statuses" />
+        <meta property="og:title" content="ইউজার স্ট্যাটাস - Bio Caption Bangla" />
+        <meta property="og:description" content="আমাদের ইউজারদের তৈরি করা সেরা বায়ো, ক্যাপশন এবং স্ট্যাটাস দেখুন।" />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="ইউজার স্ট্যাটাস - Bio Caption Bangla" />
+        <meta name="twitter:description" content="ইউজারদের তৈরি করা সেরা স্ট্যাটাস দেখুন" />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
 
       <div className="min-h-screen bg-background">

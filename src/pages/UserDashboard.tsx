@@ -425,9 +425,11 @@ const handleDeleteStatus = async (statusId: string) => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>ড্যাশবোর্ড - Bio Caption Bangla</title>
         <meta name="description" content="আপনার Bio Caption Bangla ড্যাশবোর্ড" />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://biocaptionbangla.com/dashboard" />
       </Helmet>
 
       <Navbar />
