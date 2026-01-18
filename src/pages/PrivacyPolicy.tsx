@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
   
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>গোপনীয়তা নীতি | Bio Caption Bangla</title>
         <meta 
           name="description" 
@@ -16,6 +16,20 @@ const PrivacyPolicy = () => {
         />
         <meta name="keywords" content="গোপনীয়তা নীতি, Privacy Policy, Bio Caption Bangla, ডেটা সুরক্ষা" />
         <link rel="canonical" href="https://biocaptionbangla.com/privacy-policy" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://biocaptionbangla.com/privacy-policy" />
+        <meta property="og:title" content="গোপনীয়তা নীতি | Bio Caption Bangla" />
+        <meta property="og:description" content="Bio Caption Bangla-এর গোপনীয়তা নীতি। আপনার তথ্য কীভাবে সুরক্ষিত রাখি তা জানুন।" />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="গোপনীয়তা নীতি | Bio Caption Bangla" />
+        <meta name="twitter:description" content="Bio Caption Bangla-এর গোপনীয়তা নীতি।" />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
       
       <div className="min-h-screen bg-background">
