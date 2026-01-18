@@ -1,6 +1,7 @@
 import { memo, useCallback, useMemo } from "react";
 import { Sparkles, Zap, Star, Heart, Rocket, Crown, Users, FileText, Globe, TrendingUp } from "lucide-react";
 import FloatingSocialLogos from "./FloatingSocialLogos";
+import DeferredRender from "./DeferredRender";
 import { useCountUp } from "@/hooks/useCountUp";
 import { usePublicStats } from "@/hooks/usePublicStats";
 
@@ -106,47 +107,61 @@ const HeroSection = memo(() => {
 
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center gradient-hero overflow-hidden pt-24 pb-12">
-      {/* Floating Social Media Logos */}
-      <FloatingSocialLogos />
+      {/* Defer decorative/animated layers to reduce main-thread work during LCP */}
+      <DeferredRender strategy="idle" idleTimeoutMs={900}>
+        <>
+          {/* Floating Social Media Logos */}
+          <FloatingSocialLogos />
 
-      {/* Animated Background Particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Floating orbs with different animations */}
-        <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gradient-to-br from-primary/30 to-accent/20 blur-3xl animate-float" />
-        <div 
-          className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-accent/25 to-primary/15 blur-3xl animate-float" 
-          style={{ animationDelay: "2s" }} 
-        />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-gradient-radial from-primary/10 to-transparent blur-3xl animate-pulse-soft" />
-        
-        {/* Moving gradient rings */}
-        <div className="absolute top-1/4 right-1/4 w-32 h-32 rounded-full border border-primary/20 animate-spin" style={{ animationDuration: "20s" }} />
-        <div className="absolute bottom-1/4 left-1/4 w-48 h-48 rounded-full border border-accent/15 animate-spin" style={{ animationDuration: "25s", animationDirection: "reverse" }} />
-        
-        {/* Floating decorative icons */}
-        <div className="absolute top-16 left-[10%] animate-bounce" style={{ animationDuration: "3s" }}>
-          <Star className="w-6 h-6 text-yellow-400/40 drop-shadow-lg" fill="currentColor" />
-        </div>
-        <div className="absolute top-24 right-[15%] animate-bounce" style={{ animationDuration: "2.5s", animationDelay: "0.5s" }}>
-          <Heart className="w-5 h-5 text-pink-400/40 drop-shadow-lg" fill="currentColor" />
-        </div>
-        <div className="absolute top-1/3 left-[5%] animate-bounce" style={{ animationDuration: "4s", animationDelay: "1s" }}>
-          <Zap className="w-7 h-7 text-primary/30 drop-shadow-lg" fill="currentColor" />
-        </div>
-        <div className="absolute bottom-1/3 right-[8%] animate-bounce" style={{ animationDuration: "3.5s", animationDelay: "0.8s" }}>
-          <Sparkles className="w-6 h-6 text-accent/40 drop-shadow-lg" />
-        </div>
-        <div className="absolute bottom-24 left-[20%] animate-bounce" style={{ animationDuration: "2.8s", animationDelay: "1.2s" }}>
-          <Crown className="w-5 h-5 text-yellow-500/30 drop-shadow-lg" fill="currentColor" />
-        </div>
-        <div className="absolute top-1/2 right-[12%] animate-bounce" style={{ animationDuration: "3.2s", animationDelay: "0.3s" }}>
-          <Rocket className="w-6 h-6 text-primary/25 drop-shadow-lg rotate-45" />
-        </div>
+          {/* Animated Background Particles */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            {/* Floating orbs with different animations */}
+            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gradient-to-br from-primary/30 to-accent/20 blur-3xl animate-float" />
+            <div
+              className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-gradient-to-tr from-accent/25 to-primary/15 blur-3xl animate-float"
+              style={{ animationDelay: "2s" }}
+            />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-gradient-radial from-primary/10 to-transparent blur-3xl animate-pulse-soft" />
 
-        {/* Shimmer lines */}
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent animate-shimmer" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent animate-shimmer" style={{ animationDelay: "1s" }} />
-      </div>
+            {/* Moving gradient rings */}
+            <div
+              className="absolute top-1/4 right-1/4 w-32 h-32 rounded-full border border-primary/20 animate-spin"
+              style={{ animationDuration: "20s" }}
+            />
+            <div
+              className="absolute bottom-1/4 left-1/4 w-48 h-48 rounded-full border border-accent/15 animate-spin"
+              style={{ animationDuration: "25s", animationDirection: "reverse" }}
+            />
+
+            {/* Floating decorative icons */}
+            <div className="absolute top-16 left-[10%] animate-bounce" style={{ animationDuration: "3s" }}>
+              <Star className="w-6 h-6 text-yellow-400/40 drop-shadow-lg" fill="currentColor" />
+            </div>
+            <div className="absolute top-24 right-[15%] animate-bounce" style={{ animationDuration: "2.5s", animationDelay: "0.5s" }}>
+              <Heart className="w-5 h-5 text-pink-400/40 drop-shadow-lg" fill="currentColor" />
+            </div>
+            <div className="absolute top-1/3 left-[5%] animate-bounce" style={{ animationDuration: "4s", animationDelay: "1s" }}>
+              <Zap className="w-7 h-7 text-primary/30 drop-shadow-lg" fill="currentColor" />
+            </div>
+            <div className="absolute bottom-1/3 right-[8%] animate-bounce" style={{ animationDuration: "3.5s", animationDelay: "0.8s" }}>
+              <Sparkles className="w-6 h-6 text-accent/40 drop-shadow-lg" />
+            </div>
+            <div className="absolute bottom-24 left-[20%] animate-bounce" style={{ animationDuration: "2.8s", animationDelay: "1.2s" }}>
+              <Crown className="w-5 h-5 text-yellow-500/30 drop-shadow-lg" fill="currentColor" />
+            </div>
+            <div className="absolute top-1/2 right-[12%] animate-bounce" style={{ animationDuration: "3.2s", animationDelay: "0.3s" }}>
+              <Rocket className="w-6 h-6 text-primary/25 drop-shadow-lg rotate-45" />
+            </div>
+
+            {/* Shimmer lines */}
+            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent animate-shimmer" />
+            <div
+              className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent animate-shimmer"
+              style={{ animationDelay: "1s" }}
+            />
+          </div>
+        </>
+      </DeferredRender>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
@@ -219,20 +234,25 @@ const HeroSection = memo(() => {
           </div>
 
           {/* Stats Section with Counter Animation - Real Data */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mt-12 md:mt-16 animate-fade-up" style={{ animationDelay: "0.5s" }}>
-            {statsData.map((stat, index) => (
-              <StatCard
-                key={index}
-                icon={stat.icon}
-                value={stat.value}
-                suffix={stat.suffix}
-                label={stat.label}
-                delay={stat.delay}
-                iconColor={stat.iconColor}
-                isLoading={isLoading}
-              />
-            ))}
-          </div>
+          <DeferredRender strategy="idle" idleTimeoutMs={1200} fallback={<div className="h-24" />}>
+            <div
+              className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mt-12 md:mt-16 animate-fade-up"
+              style={{ animationDelay: "0.5s" }}
+            >
+              {statsData.map((stat, index) => (
+                <StatCard
+                  key={index}
+                  icon={stat.icon}
+                  value={stat.value}
+                  suffix={stat.suffix}
+                  label={stat.label}
+                  delay={stat.delay}
+                  iconColor={stat.iconColor}
+                  isLoading={isLoading}
+                />
+              ))}
+            </div>
+          </DeferredRender>
 
 
           {/* Scroll indicator */}
