@@ -165,4 +165,3 @@ Allow: /
 # Sitemap
 # ==================================================
 Sitemap: https://biocaptionbangla.com/sitemap.xml
-Sitemap: https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/sitemap?siteUrl=https://biocaptionbangla.com
