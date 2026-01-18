@@ -8,7 +8,7 @@ const Disclaimer = () => {
   
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>দাবিত্যাগ | Bio Caption Bangla</title>
         <meta 
           name="description" 
@@ -16,6 +16,20 @@ const Disclaimer = () => {
         />
         <meta name="keywords" content="দাবিত্যাগ, Disclaimer, Bio Caption Bangla, শর্তাবলী, আইনি তথ্য" />
         <link rel="canonical" href="https://biocaptionbangla.com/disclaimer" />
+        
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://biocaptionbangla.com/disclaimer" />
+        <meta property="og:title" content="দাবিত্যাগ | Bio Caption Bangla" />
+        <meta property="og:description" content="Bio Caption Bangla-এর দাবিত্যাগ ও ব্যবহারের শর্তাবলী জানুন।" />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="দাবিত্যাগ | Bio Caption Bangla" />
+        <meta name="twitter:description" content="Bio Caption Bangla-এর দাবিত্যাগ।" />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
       
       <div className="min-h-screen bg-background">
