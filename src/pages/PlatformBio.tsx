@@ -608,64 +608,78 @@ const PlatformBio = () => {
     setIsSavingImage(true);
     try {
       // Upload image to storage (use the complete composed image with text)
-      const imageData = generatedImage.startsWith("data:") ? generatedImage : await fetch(generatedImage).then(r => r.blob()).then(b => {
-        return new Promise<string>(resolve => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result as string);
-          reader.readAsDataURL(b);
-        });
-      });
+      const imageData = generatedImage.startsWith("data:")
+        ? generatedImage
+        : await fetch(generatedImage)
+            .then((r) => r.blob())
+            .then(
+              (b) =>
+                new Promise<string>((resolve) => {
+                  const reader = new FileReader();
+                  reader.onloadend = () => resolve(reader.result as string);
+                  reader.readAsDataURL(b);
+                })
+            );
+
+      const base64Data = imageData.split(",")[1];
+      if (!base64Data) {
+        throw new Error("Invalid image data");
+      }
 
       // Convert base64 to blob for upload
-      const base64Data = imageData.split(",")[1];
       const byteCharacters = atob(base64Data);
       const byteNumbers = new Array(byteCharacters.length);
       for (let i = 0; i < byteCharacters.length; i++) {
         byteNumbers[i] = byteCharacters.charCodeAt(i);
       }
       const byteArray = new Uint8Array(byteNumbers);
-      const blob = new Blob([byteArray], {
-        type: "image/png"
-      });
+      const blob = new Blob([byteArray], { type: "image/png" });
+
+      // Basic client-side guardrails (storage policies should still enforce this server-side)
+      const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB
+      if (blob.size > MAX_IMAGE_BYTES) {
+        toast({
+          title: "ফাইল বড় হয়ে গেছে",
+          description: "অনুগ্রহ করে ৫MB-এর কম ইমেজ সেভ করুন",
+          variant: "destructive",
+        });
+        return;
+      }
+
       const fileName = `${user.id}/${Date.now()}-bio-image.png`;
 
       // Upload to bio-images bucket (correct bucket for bio images)
-      const {
-        error: uploadError
-      } = await supabase.storage.from("bio-images").upload(fileName, blob, {
-        contentType: "image/png"
-      });
+      const { error: uploadError } = await supabase.storage
+        .from("bio-images")
+        .upload(fileName, blob, { contentType: "image/png" });
       if (uploadError) {
         throw uploadError;
       }
+
       const {
-        data: {
-          publicUrl
-        }
+        data: { publicUrl },
       } = supabase.storage.from("bio-images").getPublicUrl(fileName);
 
       // Insert a new record with the complete image (with text)
-      const {
-        error: insertError
-      } = await supabase.from("image_generations").insert({
+      const { error: insertError } = await supabase.from("image_generations").insert({
         user_id: user.id,
         bio_text: generatedBio,
         platform: platform?.name || null,
-        image_url: publicUrl
+        image_url: publicUrl,
       });
       if (insertError) {
         throw insertError;
       }
       toast({
         title: "সেভ হয়েছে!",
-        description: "ইমেজ আপনার প্রোফাইলে সেভ করা হয়েছে"
+        description: "ইমেজ আপনার প্রোফাইলে সেভ করা হয়েছে",
       });
     } catch (error) {
       console.error("Error saving image:", error);
       toast({
         title: "সমস্যা হয়েছে",
         description: "ইমেজ সেভ করতে সমস্যা হয়েছে",
-        variant: "destructive"
+        variant: "destructive",
       });
     } finally {
       setIsSavingImage(false);

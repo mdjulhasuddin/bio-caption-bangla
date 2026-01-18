@@ -130,23 +130,34 @@ async function uploadImageToStorage(
       console.error("Invalid base64 image format");
       return null;
     }
-    
-    const imageType = matches[1];
+
+    const imageType = matches[1]?.toLowerCase();
     const base64Content = matches[2];
-    
+
+    const allowedTypes = new Set(["png", "jpg", "jpeg", "webp"]);
+    if (!imageType || !allowedTypes.has(imageType)) {
+      console.error("Unsupported image type:", imageType);
+      return null;
+    }
+
     // Decode base64 to binary
     const binaryData = decode(base64Content);
-    
+
+    // Size guardrail (storage policies should still enforce this server-side)
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB
+    if (binaryData.byteLength > MAX_IMAGE_BYTES) {
+      console.error("Image too large:", binaryData.byteLength);
+      return null;
+    }
+
     // Generate unique filename
     const fileName = `${userId}/${Date.now()}-${Math.random().toString(36).substring(7)}.${imageType}`;
-    
+
     // Upload to storage
-    const { data, error } = await supabase.storage
-      .from("bio-images")
-      .upload(fileName, binaryData, {
-        contentType: `image/${imageType}`,
-        upsert: false
-      });
+    const { data, error } = await supabase.storage.from("bio-images").upload(fileName, binaryData, {
+      contentType: `image/${imageType}`,
+      upsert: false,
+    });
     
     if (error) {
       console.error("Storage upload error:", error);

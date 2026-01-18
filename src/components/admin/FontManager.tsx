@@ -48,15 +48,19 @@ export function FontManager() {
       if (fileExt !== "ttf" && fileExt !== "otf" && fileExt !== "woff" && fileExt !== "woff2") {
         throw new Error("শুধুমাত্র TTF, OTF, WOFF, WOFF2 ফন্ট ফাইল সাপোর্ট করে");
       }
-      
+
+      // Basic client-side guardrails (storage policies should still enforce this server-side)
+      const MAX_FONT_BYTES = 2 * 1024 * 1024; // 2MB
+      if (file.size > MAX_FONT_BYTES) {
+        throw new Error("ফন্ট ফাইলটি বড় হয়ে গেছে (২MB-এর কম হতে হবে)");
+      }
+
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
       const filePath = `${fileName}`;
 
-      const { error: uploadError } = await supabase.storage
-        .from("fonts")
-        .upload(filePath, file, {
-          contentType: `font/${fileExt === 'ttf' ? 'truetype' : fileExt === 'otf' ? 'opentype' : fileExt}`
-        });
+      const { error: uploadError } = await supabase.storage.from("fonts").upload(filePath, file, {
+        contentType: `font/${fileExt === "ttf" ? "truetype" : fileExt === "otf" ? "opentype" : fileExt}`,
+      });
 
       if (uploadError) throw uploadError;
 

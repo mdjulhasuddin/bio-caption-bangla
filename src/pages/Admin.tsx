@@ -210,10 +210,21 @@ const Admin = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Basic client-side guardrails (storage policies should still enforce this server-side)
     if (!file.type.startsWith("image/")) {
       toast({
         title: "সমস্যা হয়েছে",
         description: "শুধুমাত্র ছবি আপলোড করা যাবে",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB
+    if (file.size > MAX_IMAGE_BYTES) {
+      toast({
+        title: "ফাইল বড় হয়ে গেছে",
+        description: "অনুগ্রহ করে ৫MB-এর কম ছবি আপলোড করুন",
         variant: "destructive",
       });
       return;
