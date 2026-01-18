@@ -217,12 +217,9 @@ const PlatformBio = () => {
     }
   };
 
-  const handleStartNew = () => {
-    // Keep current result visible; just bring the input into view and focus it.
-    setTimeout(() => {
-      userInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      userInputRef.current?.focus();
-    }, 50);
+  const handleStartNew = async () => {
+    // Generate again using the same selected mood + current input, without forcing user to scroll up.
+    await handleGenerate();
   };
 
   const handleCopy = () => {
@@ -1011,10 +1008,11 @@ const PlatformBio = () => {
                           variant="outline"
                           size="sm"
                           onClick={handleStartNew}
+                          disabled={isGenerating || !selectedMood}
                           className="border-primary/30 hover:bg-primary/10 hover:border-primary"
                         >
                           <RefreshCw className="w-4 h-4 mr-2" />
-                          নতুন লিখুন
+                          নতুন করে তৈরি করুন
                         </Button>
 
                         <Button
@@ -1087,10 +1085,11 @@ const PlatformBio = () => {
                         variant="outline"
                         size="sm"
                         onClick={handleStartNew}
+                        disabled={isGenerating || !selectedMood}
                         className="border-primary/30 hover:bg-primary/10 hover:border-primary"
                       >
                         <RefreshCw className="w-4 h-4 mr-2" />
-                        নতুন লিখুন
+                        নতুন করে তৈরি করুন
                       </Button>
 
                       <Button
