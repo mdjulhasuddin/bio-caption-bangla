@@ -141,6 +141,10 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    /* Optimize text rendering */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -154,6 +158,34 @@
 
   input, textarea, select, button {
     font-family: 'Kalpurush', 'Poppins', sans-serif;
+  }
+
+  /* Optimize images for LCP */
+  img {
+    content-visibility: auto;
+  }
+
+  /* Reduce motion for accessibility and performance */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Optimize animations on mobile for better performance */
+  @media (max-width: 768px) {
+    .animate-float,
+    .animate-spin,
+    .animate-bounce,
+    .animate-pulse-soft {
+      animation-duration: 0.01ms !important;
+      animation: none !important;
+    }
   }
 }
 
