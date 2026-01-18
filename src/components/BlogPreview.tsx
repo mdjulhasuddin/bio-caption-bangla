@@ -37,8 +37,10 @@ const BlogPreview = memo(() => {
   };
 
   return (
-    <section className="pt-8 pb-20 bg-gradient-to-b from-secondary/30 via-background to-secondary/20">
-      <div className="container mx-auto px-4">
+    <section
+      className="pt-8 pb-20 bg-gradient-to-b from-secondary/30 via-background to-secondary/20"
+      style={{ contentVisibility: "auto", containIntrinsicSize: "1px 1200px" }}
+    >
         {/* Section Header - Beautiful Bengali Typography */}
         <div className="text-center mb-16">
           {/* Decorative Element */}

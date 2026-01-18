@@ -83,6 +83,7 @@ const OptimizedImage = memo(({
             isLoaded ? "opacity-100" : "opacity-0"
           )}
           loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onLoad={handleLoad}
           width={width}

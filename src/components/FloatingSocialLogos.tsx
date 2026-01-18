@@ -1,4 +1,5 @@
-import { memo } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
+import useReducedMotion from "@/hooks/useReducedMotion";
 
 // Official social media logos as SVG components
 const FacebookLogo = ({ className, style }: { className?: string; style?: React.CSSProperties }) => (
@@ -85,9 +86,33 @@ const floatingSocialConfig = [
 ];
 
 const FloatingSocialLogos = memo(() => {
+  const prefersReducedMotion = useReducedMotion();
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const update = () => setIsSmallScreen(mq.matches);
+    update();
+
+    // Safari fallback
+    if (mq.addEventListener) mq.addEventListener("change", update);
+    else mq.addListener(update);
+
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", update);
+      else mq.removeListener(update);
+    };
+  }, []);
+
+  const items = useMemo(() => {
+    // On low-power contexts, render fewer animated elements to improve INP/CPU
+    if (prefersReducedMotion || isSmallScreen) return floatingSocialConfig.slice(0, 4);
+    return floatingSocialConfig;
+  }, [prefersReducedMotion, isSmallScreen]);
+
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
-      {floatingSocialConfig.map((item, index) => (
+      {items.map((item, index) => (
         <div
           key={index}
           className="absolute animate-float-down-smooth"
@@ -98,7 +123,10 @@ const FloatingSocialLogos = memo(() => {
           }}
         >
           <div className="opacity-20 hover:opacity-40 transition-opacity drop-shadow-lg">
-            <item.Logo className={`w-${Math.floor(item.size / 4)} h-${Math.floor(item.size / 4)}`} style={{ width: item.size, height: item.size }} />
+            <item.Logo
+              className={`w-${Math.floor(item.size / 4)} h-${Math.floor(item.size / 4)}`}
+              style={{ width: item.size, height: item.size }}
+            />
           </div>
         </div>
       ))}
@@ -109,3 +137,4 @@ const FloatingSocialLogos = memo(() => {
 FloatingSocialLogos.displayName = "FloatingSocialLogos";
 
 export default FloatingSocialLogos;
+
