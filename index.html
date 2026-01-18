@@ -7,6 +7,18 @@
     <!-- Google verification -->
     <meta name="google-site-verification" content="w0DvALOl5e52qWft6Ci2Do-GPuWVglbd4SDD7th7Dw0" />
 
+    <!-- DNS Prefetch for external resources -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://fonts.maateen.me" />
+    <link rel="dns-prefetch" href="https://gdgughttpsetlqplqmnn.supabase.co" />
+
+    <!-- Preconnect for critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.maateen.me" crossorigin />
+    <link rel="preconnect" href="https://gdgughttpsetlqplqmnn.supabase.co" />
+
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -15,15 +27,38 @@
     <!-- Minimal fallback title (React Helmet will override) -->
     <title>Bio Caption Bangla</title>
 
-    <!-- Performance fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css" />
+    <!-- Critical CSS for initial render (prevents CLS) -->
+    <style>
+      /* Critical above-the-fold styles */
+      *,*::before,*::after{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+      body{margin:0;font-family:'Kalpurush',system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+      #root{min-height:100vh}
+      /* Prevent layout shift from navbar */
+      nav{height:64px}
+      /* Font loading optimization */
+      @font-face{font-family:'Kalpurush';font-display:swap;src:local('Kalpurush')}
+    </style>
 
+    <!-- Preload critical font -->
+    <link rel="preload" href="https://fonts.maateen.me/kalpurush/font.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css" /></noscript>
+
+    <!-- Defer non-critical JS -->
     <script type="module" src="/src/main.tsx"></script>
   </head>
 
   <body>
-    <div id="root"></div>
+    <!-- Initial loading skeleton to prevent CLS -->
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f8f7f4 0%,#f0ede8 100%)">
+        <div style="text-align:center">
+          <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2a9d8f,#1d7a6e);margin:0 auto 16px;display:flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275z"/></svg>
+          </div>
+          <div style="font-size:14px;color:#5a5a5a">লোড হচ্ছে...</div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

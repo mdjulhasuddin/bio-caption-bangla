@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, memo } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,9 +9,14 @@ import { ThemeProvider } from "next-themes";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
-import PushAlertScript from "./components/PushAlertScript";
-import { AdSenseScript } from "./components/GoogleAdSense";
 import PageLoader from "./components/PageLoader";
+
+// Lazy load non-critical components
+const PushAlertScript = lazy(() => import("./components/PushAlertScript"));
+const AdSenseScript = lazy(() => 
+  import("./components/GoogleAdSense").then(m => ({ default: m.AdSenseScript }))
+);
+const PerformanceMonitor = lazy(() => import("./components/PerformanceMonitor"));
 
 // Lazy load all pages for code splitting
 const Index = lazy(() => import("./pages/Index"));
@@ -45,19 +50,24 @@ const queryClient = new QueryClient({
   },
 });
 
-const App = () => (
+// Memoized App component for better performance
+const App = memo(() => (
   <ErrorBoundary>
     <HelmetProvider>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
         <QueryClientProvider client={queryClient}>
-          <TooltipProvider>
+          <TooltipProvider delayDuration={300}>
             <Toaster />
             <Sonner />
             <BrowserRouter>
               <ScrollToTop />
               <BackToTop />
-              <PushAlertScript />
-              <AdSenseScript />
+              {/* Lazy load non-critical scripts */}
+              <Suspense fallback={null}>
+                <PushAlertScript />
+                <AdSenseScript />
+                <PerformanceMonitor />
+              </Suspense>
               <Suspense fallback={<PageLoader />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
@@ -85,6 +95,7 @@ const App = () => (
       </ThemeProvider>
     </HelmetProvider>
   </ErrorBoundary>
-);
+));
 
+App.displayName = "App";
 export default App;
