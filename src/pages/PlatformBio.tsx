@@ -1009,7 +1009,7 @@ const PlatformBio = () => {
                           size="sm"
                           onClick={handleStartNew}
                           disabled={isGenerating || !selectedMood}
-                          className="border-primary/30 hover:bg-primary/10 hover:border-primary"
+                          className="border-primary/40 bg-background/70 backdrop-blur hover:bg-primary hover:text-primary-foreground hover:border-primary"
                         >
                           <RefreshCw className="w-4 h-4 mr-2" />
                           নতুন করে তৈরি করুন
@@ -1020,7 +1020,7 @@ const PlatformBio = () => {
                           size="sm"
                           onClick={handleSaveToProfile}
                           disabled={isSaving || saved}
-                          className="border-primary/30 hover:bg-primary/10 hover:border-primary"
+                          className="border-primary/40 bg-background/70 backdrop-blur hover:bg-primary hover:text-primary-foreground hover:border-primary"
                         >
                           {isSaving ? (
                             <>
@@ -1086,7 +1086,7 @@ const PlatformBio = () => {
                         size="sm"
                         onClick={handleStartNew}
                         disabled={isGenerating || !selectedMood}
-                        className="border-primary/30 hover:bg-primary/10 hover:border-primary"
+                        className="border-primary/40 bg-background/70 backdrop-blur hover:bg-primary hover:text-primary-foreground hover:border-primary"
                       >
                         <RefreshCw className="w-4 h-4 mr-2" />
                         নতুন করে তৈরি করুন
@@ -1097,7 +1097,7 @@ const PlatformBio = () => {
                         size="sm"
                         onClick={handleSaveToProfile}
                         disabled={isSaving || saved}
-                        className="border-primary/30 hover:bg-primary/10 hover:border-primary"
+                        className="border-primary/40 bg-background/70 backdrop-blur hover:bg-primary hover:text-primary-foreground hover:border-primary"
                       >
                         {isSaving ? (
                           <>
