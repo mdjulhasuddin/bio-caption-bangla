@@ -1,9 +1,12 @@
 import { Helmet } from "react-helmet-async";
+import { lazy, Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import BioGenerator from "@/components/BioGenerator";
-import BlogPreview from "@/components/BlogPreview";
-import Footer from "@/components/Footer";
+import DeferredRender from "@/components/DeferredRender";
+
+const BioGenerator = lazy(() => import("@/components/BioGenerator"));
+const BlogPreview = lazy(() => import("@/components/BlogPreview"));
+const Footer = lazy(() => import("@/components/Footer"));
 
 /* =========================
    FAQ Schema (Homepage)
@@ -116,10 +119,37 @@ const Index = () => {
         <Navbar />
         <main>
           <HeroSection />
-          <BioGenerator />
-          <BlogPreview />
+
+          {/* Keep anchor in DOM for instant scroll-to-generator */}
+          <div id="generator" />
+
+          {/* Lazy render heavy sections near viewport to improve LCP/INP */}
+          <DeferredRender
+            strategy="intersect"
+            rootMargin="900px"
+            fallback={<div className="container mx-auto px-4 py-12" />}
+          >
+            <Suspense fallback={<div className="container mx-auto px-4 py-12" />}>
+              <BioGenerator />
+            </Suspense>
+          </DeferredRender>
+
+          <DeferredRender
+            strategy="intersect"
+            rootMargin="900px"
+            fallback={<div className="container mx-auto px-4 py-12" />}
+          >
+            <Suspense fallback={<div className="container mx-auto px-4 py-12" />}>
+              <BlogPreview />
+            </Suspense>
+          </DeferredRender>
         </main>
-        <Footer />
+
+        <DeferredRender strategy="idle" fallback={null}>
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
+        </DeferredRender>
       </div>
     </>
   );
