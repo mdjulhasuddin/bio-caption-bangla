@@ -1139,163 +1139,161 @@ const PlatformBio = () => {
                   </div>
                 </div>
 
+
                 {/* Image Generation Section - Always show when enabled */}
                 {imageGenerationEnabled && (
-                  <div className="border-t border-border pt-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <h4 className="font-medium text-foreground flex items-center gap-2">
-                          <ImageIcon className="w-5 h-5" />
-                          ইমেজ তৈরি করুন
-                        </h4>
+                  <section
+                    className="mt-6 rounded-2xl border border-border bg-card/60 backdrop-blur-sm shadow-sm"
+                    aria-label="ইমেজ জেনারেশন"
+                  >
+                    <div className="p-5 sm:p-6 space-y-5">
+                      <header className="space-y-1">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+                          <ImageIcon className="h-3.5 w-3.5" />
+                          Bio → Image
+                        </div>
+                        <h4 className="text-base sm:text-lg font-semibold text-foreground">ইমেজ তৈরি করুন</h4>
                         <p className="text-sm text-muted-foreground">
-                          আপনার বায়ো দিয়ে সুন্দর ইমেজ তৈরি করুন
+                          আপনার তৈরি করা বায়ো/ক্যাপশন দিয়ে সুন্দর, শেয়ারযোগ্য ইমেজ বানান
                           {user && remainingImages !== null && (
                             <span className="ml-2 text-primary">(আজ বাকি: {remainingImages}টি)</span>
                           )}
                         </p>
-                      </div>
-                    </div>
+                      </header>
 
-                    {/* Login prompt for non-logged in users */}
-                    {!user && (
-                      <div className="bg-gradient-to-r from-primary/10 to-primary/5 border border-primary/20 p-4 rounded-lg mb-4">
-                        <p className="text-sm text-foreground mb-2">🔐 ইমেজ তৈরি করতে অ্যাকাউন্ট প্রয়োজন</p>
-                        <div className="flex flex-wrap gap-2">
-                          <Link to="/auth">
-                            <Button size="sm" variant="default" className="gap-2">
-                              লগইন করুন
-                            </Button>
-                          </Link>
-                          <Link to="/auth">
-                            <Button size="sm" variant="outline" className="gap-2">
-                              নতুন অ্যাকাউন্ট তৈরি করুন
-                            </Button>
-                          </Link>
+                      {/* Login prompt for non-logged in users */}
+                      {!user && (
+                        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
+                          <p className="text-sm text-foreground mb-3">🔐 ইমেজ তৈরি করতে অ্যাকাউন্ট প্রয়োজন</p>
+                          <div className="flex flex-wrap gap-2">
+                            <Link to="/auth">
+                              <Button size="sm" variant="default" className="gap-2">
+                                লগইন করুন
+                              </Button>
+                            </Link>
+                            <Link to="/auth">
+                              <Button size="sm" variant="outline" className="gap-2">
+                                নতুন অ্যাকাউন্ট তৈরি করুন
+                              </Button>
+                            </Link>
+                          </div>
                         </div>
-                      </div>
-                    )}
-
-                    {/* Customization Options */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 p-4 bg-secondary/30 rounded-lg">
-                      {/* Theme Selection */}
-                      <div className="space-y-2">
-                        <label className="flex items-center gap-2 text-sm font-medium text-foreground">
-                          <Palette className="w-4 h-4" />
-                          থিম
-                        </label>
-                        <Select value={selectedTheme} onValueChange={(v) => setSelectedTheme(v as typeof selectedTheme)}>
-                          <SelectTrigger className="w-full">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="gemini-ai">🤖 Gemini AI Typography</SelectItem>
-                            <SelectItem value="dark">🌙 Dark</SelectItem>
-                            <SelectItem value="neon">✨ Neon</SelectItem>
-                            <SelectItem value="pastel">🌸 Pastel</SelectItem>
-                            <SelectItem value="minimal">◻️ Minimal</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        {isGeminiTypography && (
-                          <p className="text-xs text-muted-foreground">Gemini AI নিজেই সুন্দর টাইপোগ্রাফি করবে</p>
-                        )}
-                      </div>
-
-                      {/* Text Position - disabled for Gemini AI */}
-                      <div className="space-y-2">
-                        <label className={`text-sm font-medium ${isGeminiTypography ? "text-muted-foreground" : "text-foreground"}`}>
-                          টেক্সট পজিশন
-                        </label>
-                        <div className="flex gap-1">
-                          <Button
-                            variant={textPosition === "top" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setTextPosition("top")}
-                            className="flex-1"
-                            title="Top"
-                            disabled={isGeminiTypography}
-                          >
-                            <AlignVerticalJustifyStart className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            variant={textPosition === "center" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setTextPosition("center")}
-                            className="flex-1"
-                            title="Center"
-                            disabled={isGeminiTypography}
-                          >
-                            <AlignCenter className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            variant={textPosition === "bottom" ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setTextPosition("bottom")}
-                            className="flex-1"
-                            title="Bottom"
-                            disabled={isGeminiTypography}
-                          >
-                            <AlignVerticalJustifyEnd className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Generate Button */}
-                    <Button onClick={handleGenerateImage} disabled={isGeneratingImage || !user} className="w-full mb-4" variant="outline">
-                      {isGeneratingImage ? (
-                        <>
-                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                          ইমেজ তৈরি হচ্ছে...
-                        </>
-                      ) : (
-                        <>
-                          <ImageIcon className="w-4 h-4 mr-2" />
-                          ইমেজ তৈরি করুন
-                        </>
                       )}
-                    </Button>
 
-                    {/* Generated Image Display */}
-                    {generatedImage && (
-                      <div className="mt-4 space-y-4">
-                        <div className="relative rounded-lg overflow-hidden border border-border">
-                          <img src={generatedImage} alt="Generated bio image" className="w-full h-auto" />
+                      {/* Customization Options */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-border/60 bg-background/40 p-4">
+                        <div className="space-y-2">
+                          <label className="flex items-center gap-2 text-sm font-medium text-foreground">
+                            <Palette className="w-4 h-4" />
+                            থিম
+                          </label>
+                          <Select value={selectedTheme} onValueChange={(v) => setSelectedTheme(v as typeof selectedTheme)}>
+                            <SelectTrigger className="w-full">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="gemini-ai">🤖 Gemini AI Typography</SelectItem>
+                              <SelectItem value="dark">🌙 Dark</SelectItem>
+                              <SelectItem value="neon">✨ Neon</SelectItem>
+                              <SelectItem value="pastel">🌸 Pastel</SelectItem>
+                              <SelectItem value="minimal">◻️ Minimal</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          {isGeminiTypography && (
+                            <p className="text-xs text-muted-foreground">Gemini AI নিজেই সুন্দর টাইপোগ্রাফি করবে</p>
+                          )}
                         </div>
 
-                        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
-                          <Button onClick={handleDownloadImage} variant="outline" className="flex-1 w-full sm:w-auto">
-                            <Download className="w-4 h-4 mr-2" />
-                            ডাউনলোড করুন
-                          </Button>
-                          <Button
-                            onClick={handleSaveImageToProfile}
-                            disabled={isSavingImage}
-                            variant="outline"
-                            className="flex-1 w-full sm:w-auto"
-                          >
-                            {isSavingImage ? (
-                              <>
-                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                সেভ হচ্ছে...
-                              </>
-                            ) : (
-                              <>
-                                <Save className="w-4 h-4 mr-2" />
-                                প্রোফাইলে সেভ
-                              </>
-                            )}
-                          </Button>
+                        <div className="space-y-2">
+                          <label className={`text-sm font-medium ${isGeminiTypography ? "text-muted-foreground" : "text-foreground"}`}>
+                            টেক্সট পজিশন
+                          </label>
+                          <div className="flex gap-1 rounded-lg bg-background p-1 border border-border/60">
+                            <Button
+                              variant={textPosition === "top" ? "default" : "ghost"}
+                              size="sm"
+                              onClick={() => setTextPosition("top")}
+                              className="flex-1"
+                              title="Top"
+                              disabled={isGeminiTypography}
+                            >
+                              <AlignVerticalJustifyStart className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant={textPosition === "center" ? "default" : "ghost"}
+                              size="sm"
+                              onClick={() => setTextPosition("center")}
+                              className="flex-1"
+                              title="Center"
+                              disabled={isGeminiTypography}
+                            >
+                              <AlignCenter className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant={textPosition === "bottom" ? "default" : "ghost"}
+                              size="sm"
+                              onClick={() => setTextPosition("bottom")}
+                              className="flex-1"
+                              title="Bottom"
+                              disabled={isGeminiTypography}
+                            >
+                              <AlignVerticalJustifyEnd className="w-4 h-4" />
+                            </Button>
+                          </div>
                         </div>
-
-                        {/* Share Buttons */}
                       </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
 
+                      <Button onClick={handleGenerateImage} disabled={isGeneratingImage || !user} className="w-full" variant="hero">
+                        {isGeneratingImage ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            ইমেজ তৈরি হচ্ছে...
+                          </>
+                        ) : (
+                          <>
+                            <ImageIcon className="w-4 h-4 mr-2" />
+                            ইমেজ তৈরি করুন
+                          </>
+                        )}
+                      </Button>
+
+                      {generatedImage && (
+                        <div className="space-y-4">
+                          <div className="relative rounded-lg overflow-hidden border border-border">
+                            <img src={generatedImage} alt="Generated bio image" className="w-full h-auto" />
+                          </div>
+
+                          <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                            <Button onClick={handleDownloadImage} variant="outline" className="flex-1 w-full sm:w-auto">
+                              <Download className="w-4 h-4 mr-2" />
+                              ডাউনলোড করুন
+                            </Button>
+                            <Button
+                              onClick={handleSaveImageToProfile}
+                              disabled={isSavingImage}
+                              variant="outline"
+                              className="flex-1 w-full sm:w-auto"
+                            >
+                              {isSavingImage ? (
+                                <>
+                                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                  সেভ হচ্ছে...
+                                </>
+                              ) : (
+                                <>
+                                  <Save className="w-4 h-4 mr-2" />
+                                  প্রোফাইলে সেভ
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                )}
+            </div>
+            )}
 
             {/* Custom Content Section - Direct Display */}
             {platform.custom_content && (
