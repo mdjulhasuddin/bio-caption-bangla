@@ -390,12 +390,25 @@ const ImageGenerator = () => {
 
   return (
     <>
-      <Helmet>
-        <title>ইমেজ জেনারেটর - বায়ো ও ক্যাপশন দিয়ে সুন্দর ইমেজ তৈরি করুন</title>
+      <Helmet prioritizeSeoTags>
+        <title>ইমেজ জেনারেটর - বায়ো দিয়ে ইমেজ তৈরি করুন</title>
         <meta
           name="description"
           content="আপনার বায়ো, ক্যাপশন বা স্ট্যাটাস দিয়ে সুন্দর ও প্রফেশনাল ইমেজ তৈরি করুন। AI দিয়ে অটোমেটিক ব্যাকগ্রাউন্ড জেনারেট হবে।"
         />
+        <link rel="canonical" href="https://biocaptionbangla.com/image-generator" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://biocaptionbangla.com/image-generator" />
+        <meta property="og:title" content="ইমেজ জেনারেটর - বায়ো দিয়ে ইমেজ তৈরি করুন" />
+        <meta property="og:description" content="বায়ো/ক্যাপশন দিয়ে সুন্দর ইমেজ তৈরি করুন।" />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="ইমেজ জেনারেটর" />
+        <meta name="twitter:description" content="বায়ো দিয়ে ইমেজ তৈরি করুন" />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
 
       <Navbar />

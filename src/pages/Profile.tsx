@@ -86,9 +86,22 @@ const Profile = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>{profile.display_name || "প্রোফাইল"} - Bio Caption Bangla</title>
         <meta name="description" content={profile.bio || `${profile.display_name || "ইউজার"} এর প্রোফাইল`} />
+        <link rel="canonical" href={`https://biocaptionbangla.com/profile/${userId}`} />
+
+        <meta property="og:type" content="profile" />
+        <meta property="og:url" content={`https://biocaptionbangla.com/profile/${userId}`} />
+        <meta property="og:title" content={`${profile.display_name || "প্রোফাইল"} - Bio Caption Bangla`} />
+        <meta property="og:description" content={profile.bio || `${profile.display_name || "ইউজার"} এর প্রোফাইল`} />
+        <meta property="og:image" content="https://biocaptionbangla.com/og-image.png" />
+        <meta property="og:locale" content="bn_BD" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${profile.display_name || "প্রোফাইল"} - Bio Caption Bangla`} />
+        <meta name="twitter:description" content={profile.bio || "Bio Caption Bangla প্রোফাইল"} />
+        <meta name="twitter:image" content="https://biocaptionbangla.com/og-image.png" />
       </Helmet>
 
       <Navbar />
