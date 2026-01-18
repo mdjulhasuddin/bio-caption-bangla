@@ -160,10 +160,12 @@
     font-family: 'Kalpurush', 'Poppins', sans-serif;
   }
 
-  /* Optimize images for LCP */
-  img {
+  /* Optimize images for performance */
+  img[loading="lazy"] {
     content-visibility: auto;
+    contain-intrinsic-size: 1px 600px;
   }
+
 
   /* Reduce motion for accessibility and performance */
   @media (prefers-reduced-motion: reduce) {
@@ -180,9 +182,11 @@
   /* Optimize animations on mobile for better performance */
   @media (max-width: 768px) {
     .animate-float,
+    .animate-float-down-smooth,
     .animate-spin,
     .animate-bounce,
-    .animate-pulse-soft {
+    .animate-pulse-soft,
+    .animate-color-sweep {
       animation-duration: 0.01ms !important;
       animation: none !important;
     }
