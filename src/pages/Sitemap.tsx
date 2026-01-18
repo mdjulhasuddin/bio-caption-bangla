@@ -2,8 +2,8 @@ import { useEffect } from "react";
 
 const Sitemap = () => {
   useEffect(() => {
-    // Redirect to the edge function sitemap
-    window.location.href = "https://gdgughttpsetlqplqmnn.supabase.co/functions/v1/sitemap?siteUrl=https://biocaptionbangla.com";
+    // Redirect to the backend sitemap generator
+    window.location.href = "https://jtezbchqdpqzpwaugwxj.supabase.co/functions/v1/sitemap?siteUrl=https://biocaptionbangla.com";
   }, []);
 
   return (
