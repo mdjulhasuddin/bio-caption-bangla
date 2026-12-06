@@ -1,73 +1,66 @@
-# Welcome to your Lovable project
+# Bio Caption Bangla
 
-## Project info
+Bio Caption Bangla is a Bangla-language web app for creating social media bios, captions, and status text. It helps Bangla-speaking users generate platform-ready text for Facebook, Instagram, TikTok, YouTube, WhatsApp, X, LinkedIn, Telegram, and other social platforms.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Features
 
-## How can I edit this code?
+- Platform-specific Bangla bio generation
+- Caption and status text generation for social media
+- Public statuses with platform and mood badges
+- Shareable image generation from bio, caption, or status text
+- Blog, profile, dashboard, and admin pages
+- Bangla-first interface using bn-BD language settings
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- React 18
+- TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+- shadcn-ui and Radix UI components
+- Supabase and Supabase Edge Functions
+- React Query
+- React Hook Form and Zod
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+Install dependencies:
 
-**Use your preferred IDE**
+```bash
+npm install
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Start the development server:
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Build for production:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+Preview the production build:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+npm run preview
+```
 
-## What technologies are used for this project?
+## Scripts
 
-This project is built with:
+- `npm run dev` starts the Vite development server.
+- `npm run build` creates a production build.
+- `npm run build:dev` creates a development-mode build.
+- `npm run lint` runs ESLint.
+- `npm run preview` previews the production build.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Backend
 
-## How can I deploy this project?
+The app uses Supabase for data and Edge Functions, including bio generation, bio image generation, public statuses, contact email, notifications, and sitemap-related functions. Configure your own Supabase project and environment variables before deploying a copy of this app.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## License
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+This project is licensed under the MIT License. See the LICENSE file for details.
