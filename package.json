@@ -1,7 +1,9 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "bio-caption-bangla",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Bangla social media bio, caption, and status generator built with React, TypeScript, Vite, Tailwind CSS, and Supabase.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
